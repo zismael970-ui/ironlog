@@ -192,11 +192,11 @@ button,input,select,textarea{touch-action:manipulation}summary{cursor:pointer;pa
     </div>
 
     <div class="card analytics-section" id="unifiedPerformance"><div class="chart-card-head"><div><div class="eyebrow">PROGRESO PERSONAL</div><h2>Tu rendimiento</h2><p>Una sola gráfica para explorar regiones y músculos. Índice 100 = referencia personal.</p></div></div>
-<div class="formgrid two" style="margin-top:14px"><div class="field"><label>Región</label><select id="unifiedRegion"><option>Pierna</option><option>Tirón</option><option>Empuje</option></select></div><div class="field"><label>Detalle</label><select id="unifiedTarget"></select></div></div>
+<div class="formgrid two" style="margin-top:14px"><div class="field"><label>Región</label><select id="unifiedRegion"><option>Global</option><option>Pierna</option><option>Tirón</option><option>Empuje</option></select></div><div class="field"><label>Detalle</label><select id="unifiedTarget"></select></div></div>
 <div class="analytics-mini-grid" style="margin-top:12px"><div class="analytics-mini"><div class="statlabel">Índice personal</div><div class="statvalue" id="unifiedValue">—</div><div class="statnote" id="unifiedChange">Sin referencia</div></div><div class="analytics-mini"><div class="statlabel">Cobertura</div><div class="statvalue" id="unifiedCoverage">—</div><div class="statnote" id="unifiedCoverageNote">Sin datos comparables</div></div></div>
-<div class="chartbox" id="unifiedChartWrap" hidden><canvas id="unifiedChart"></canvas></div><p class="chart-empty-note" id="unifiedNote"></p><p class="hint">Azul: sesión · Amarillo: media móvil de 3 sesiones · Línea discontinua: referencia 100 · Cuadrado gris: sin comparación</p><details><summary>Detalle de todas las sesiones</summary><div id="unifiedSessionDetails"></div></details>
-<details><summary>Ver un ejercicio concreto</summary><div class="formgrid two" style="margin-top:12px"><div class="field"><label>Ejercicio</label><select id="unifiedExercise"></select></div><div class="field"><label>Medida</label><select id="unifiedExerciseMetric"><option value="e1rm">Fuerza estimada</option><option value="load">Carga</option><option value="reps">Repeticiones</option><option value="volume">Volumen</option></select></div></div><div class="chartbox"><canvas id="unifiedExerciseChart"></canvas></div></details>
-<details><summary>Cómo se interpreta</summary><p class="hint">Cada ejercicio se compara consigo mismo (máquina y ajustes iguales). Primero se promedian ejercicios por músculo y después músculos por región para evitar que uno domine por tener más ejercicios. Los movimientos multiarticulares se asignan a una región principal. Solo se usan referencias comparables; la cobertura indica lo que falta. El índice es descriptivo, no una medición directa de hipertrofia ni de fuerza máxima. El RIR y otras variables opcionales no son necesarios.</p></details></div><div class="card analytics-section" id="musclePerformancePanel" style="display:none">
+<div class="chartbox" id="unifiedChartWrap" hidden><canvas id="unifiedChart"></canvas></div><p class="chart-empty-note" id="unifiedNote"></p><p class="hint">Azul: sesión · Amarillo: media móvil de 3 sesiones · Línea discontinua: referencia 100 · Punto gris: referencia inicial · Cuadrado gris: sin datos</p><details><summary>Detalle de todas las sesiones</summary><div id="unifiedSessionDetails"></div></details>
+<details><summary>Ver un ejercicio concreto</summary><div class="formgrid two" style="margin-top:12px"><div class="field"><label>Ejercicio</label><select id="unifiedExercise"></select></div><div class="field"><label>Medida</label><select id="unifiedExerciseMetric"><option value="normalized">Rendimiento normalizado (base 100)</option><option value="load">Carga</option><option value="reps">Repeticiones</option><option value="volume">Volumen</option></select></div></div><div class="chartbox"><canvas id="unifiedExerciseChart"></canvas></div></details>
+<details><summary>Cómo se interpreta</summary><p class="hint">Cada ejercicio se compara consigo mismo (máquina y ajustes iguales). Primero se promedian ejercicios por músculo y después músculos por región para evitar que uno domine por tener más ejercicios. Los movimientos multiarticulares se asignan a una región principal. Los ejercicios nuevos puntúan 100; la cobertura indica cuántos tienen referencia anterior. La carga y repeticiones se combinan mediante una estimación tipo Epley (orientativa, especialmente en series largas). En peso corporal y asistencia se usa el peso registrado cuando existe; sin él se usan indicadores relativos separados. No se mezclan equipos ni convenciones de carga. El índice es descriptivo, no una medición directa de hipertrofia ni de fuerza máxima. El RIR y otras variables opcionales no son necesarios.</p></details></div><div class="card analytics-section" id="musclePerformancePanel" style="display:none">
       <div class="chart-card-head"><div><div class="eyebrow">TU EVOLUCIÓN</div><h2 style="margin-top:5px">Rendimiento por músculo</h2><p>Compara tu evolución aunque cambies de ejercicio, sin mezclar kilos de máquinas distintas.</p></div></div>
       <div class="formgrid two" style="margin-top:14px"><div class="field"><label>Grupo muscular</label><select id="musclePerformanceGroup"></select></div><div class="field"><label>Ver</label><select id="musclePerformanceMode"><option value="relative">Evolución relativa</option><option value="absolute">Fuerza por ejercicio</option><option value="compare">Comparación externa (pendiente)</option></select></div></div>
       <div class="analytics-mini-grid" style="margin-top:12px"><div class="analytics-mini"><div class="statlabel">Evolución personal</div><div class="statvalue" id="musclePerformanceValue">—</div><div class="statnote" id="musclePerformanceChange">Sin referencia</div></div><div class="analytics-mini"><div class="statlabel">Fiabilidad</div><div class="statvalue" id="musclePerformanceTrust">—</div><div class="statnote" id="musclePerformanceCount">Historial insuficiente</div></div></div>
@@ -572,54 +572,70 @@ function drawSessionPerformance(canvas,points){
  ctx.strokeStyle='#5ed7cb';ctx.lineWidth=2;ctx.beginPath();let prev=false;
  points.forEach((p,i)=>{if(p.value===null){prev=false;return}if(prev)ctx.lineTo(x(i),y(p.value));else ctx.moveTo(x(i),y(p.value));prev=true});ctx.stroke();
  const step=Math.max(1,Math.ceil(points.length/Math.max(2,Math.floor((w-l-r)/55))));
- points.forEach((p,i)=>{if(p.value!==null){ctx.beginPath();ctx.arc(x(i),y(p.value),3.5,0,Math.PI*2);ctx.fillStyle='#8cb2ff';ctx.fill()}else{ctx.fillStyle='#91a4c4';ctx.fillRect(x(i)-2,h-b-2,4,4)}if(i%step===0||i===points.length-1){ctx.fillStyle='#91a4c4';ctx.textAlign='center';ctx.fillText(p.date.slice(5),x(i),h-10)}});
+ points.forEach((p,i)=>{if(p.value!==null){ctx.beginPath();ctx.arc(x(i),y(p.value),3.5,0,Math.PI*2);ctx.fillStyle=p.isReference?'#91a4c4':'#8cb2ff';ctx.fill()}else{ctx.fillStyle='#91a4c4';ctx.fillRect(x(i)-2,h-b-2,4,4)}if(i%step===0||i===points.length-1){ctx.fillStyle='#91a4c4';ctx.textAlign='center';ctx.fillText(p.date.slice(5),x(i),h-10)}});
  const moving=points.map((p,i)=>{if(p.value===null)return null;const a=points.slice(Math.max(0,i-2),i+1).filter(q=>q.value!==null);return a.reduce((s,q)=>s+q.value,0)/a.length});
  ctx.strokeStyle='#e6b65b';ctx.lineWidth=1.5;ctx.beginPath();prev=false;moving.forEach((v,i)=>{if(v===null){prev=false;return}if(prev)ctx.lineTo(x(i),y(v));else ctx.moveTo(x(i),y(v));prev=true});ctx.stroke();
 }
-function renderUnifiedPerformance(){
- const region=$('unifiedRegion').value,select=$('unifiedTarget'),old=select.value;
- const opts=['General',...UNIFIED_GROUPS[region]];
- select.innerHTML=opts.map(v=>'<option value="'+escapeHtml(v)+'">'+escapeHtml(v==='General'?region+' completo':v)+'</option>').join('');
- select.value=opts.includes(old)?old:'General';
- const target=select.value,muscles=target==='General'?UNIFIED_GROUPS[region]:[target];
- const split={Pierna:'legs','Tirón':'pull',Empuje:'push'}[region];
- const bySession=new Map();
- for(const series of Object.values(collectExerciseHistory())){
-  const first=series.find(x=>Number.isFinite(x.best)&&x.best>0);
-  if(!first)continue;
-  for(const entry of series){
-   if(!Number.isFinite(entry.best)||entry.best<=0)continue;
-   const muscle=unifiedMuscle(entry);
-   if(!muscles.includes(muscle))continue;
-   if(!bySession.has(entry.sessionId))bySession.set(entry.sessionId,[]);
-   bySession.get(entry.sessionId).push({muscle,name:entry.name,score:100*entry.best/first.best,isReference:entry===first,assisted:entry.assisted});
+function normalizedHistory(sessions){
+ const map={};
+ for(const s of [...sessions].sort((a,b)=>a.date.localeCompare(b.date))){
+  for(const e of s.exercises||[]){
+   const basis=normExercise(e.loadBasis),assisted=basis.includes('asistencia'),body=basis==='peso corporal',weight=Number(s.bodyWeight);
+   const knownWeight=Number.isFinite(weight)&&weight>0;
+   const mode=assisted?(knownWeight?'assisted-net':'assisted-proxy'):body?(knownWeight?'body-net':'body-reps'):'external';
+   const key=JSON.stringify([e.machineId,normExercise(e.name),normExercise(e.setup),basis,mode]);
+   const sets=(e.sets||[]).filter(t=>t.type!=='warmup'&&Number(t.reps)>0&&t.load!==''&&t.load!=null&&Number.isFinite(Number(t.load))&&Number(t.load)>=0).map(t=>{
+    const load=Number(t.load),reps=Number(t.reps),factor=1+reps/30;
+    const score=assisted?(knownWeight?Math.max(0,weight-load)*factor:factor/(1+load)):body?(knownWeight?(weight+load)*factor:factor):load*factor;
+    return {load,reps,score,volume:load*reps};
+   });
+   if(!sets.length)continue;
+   const best=sets.reduce((a,b)=>b.score>a.score?b:a);
+   const metric=best.score>0?best.score:1+Math.max(...sets.map(t=>t.reps))/30;
+   const k=key+(best.score>0?'':'::zero-load');
+   const series=map[k]??=[];
+   const entry={date:s.date,sessionId:s.id,name:e.name,machineId:e.machineId,setup:e.setup||'',loadBasis:e.loadBasis||'',muscle:unifiedMuscle(e)||'Otros',mode,metric,load:best.load,reps:best.reps,volume:sets.reduce((a,t)=>a+t.volume,0)};
+   const existing=series.findIndex(x=>x.sessionId===s.id);
+   if(existing<0)series.push(entry);else if(entry.metric>series[existing].metric)series[existing]=entry;
   }
  }
- const points=[...data.sessions].filter(s=>s.split===split).sort((a,b)=>a.date.localeCompare(b.date)).map(s=>{
-  const rows=bySession.get(s.id)||[];
-  const compared=rows.filter(x=>!x.isReference&&!x.assisted);
-  const groups=muscles.map(m=>compared.filter(x=>x.muscle===m)).filter(x=>x.length);
-  const value=groups.length?groups.reduce((sum,g)=>sum+g.reduce((a,x)=>a+x.score,0)/g.length,0)/groups.length:null;
-  return {date:s.date,value,rows,compared};
+ for(const series of Object.values(map))series.forEach((e,i)=>{e.value=100*e.metric/series[0].metric;e.isReference=i===0});
+ return map;
+}
+function normalizedSessionPoints(sessions,history,split,target){
+ const bySession=new Map();
+ for(const series of Object.values(history))for(const e of series){if(!bySession.has(e.sessionId))bySession.set(e.sessionId,[]);bySession.get(e.sessionId).push(e)}
+ return [...sessions].filter(s=>!split||s.split===split).sort((a,b)=>a.date.localeCompare(b.date)).map(s=>{
+  const rows=(bySession.get(s.id)||[]).filter(e=>target==='General'||e.muscle===target);
+  const groups=[...new Set(rows.map(e=>e.muscle))].map(m=>rows.filter(e=>e.muscle===m));
+  return {date:s.date,value:groups.length?groups.reduce((sum,g)=>sum+g.reduce((a,e)=>a+e.value,0)/g.length,0)/groups.length:null,rows,compared:rows.filter(e=>!e.isReference),isReference:rows.length>0&&rows.every(e=>e.isReference)};
  });
- const valid=points.filter(p=>p.value!==null),last=valid[valid.length-1];
+}
+function renderUnifiedPerformance(){
+ const region=$('unifiedRegion').value,select=$('unifiedTarget'),old=select.value;
+ const opts=['General',...(UNIFIED_GROUPS[region]||[...new Set(Object.values(UNIFIED_GROUPS).flat().concat(['Core','Otros']))])];
+ select.innerHTML=opts.map(v=>'<option value="'+escapeHtml(v)+'">'+escapeHtml(v==='General'?region+' completo':v)+'</option>').join('');
+ select.value=opts.includes(old)?old:'General';
+ const history=normalizedHistory(data.sessions),split={Pierna:'legs','Tirón':'pull',Empuje:'push'}[region];
+ const points=normalizedSessionPoints(data.sessions,history,split,select.value),valid=points.filter(p=>p.value!==null),last=valid[valid.length-1];
  $('unifiedChartWrap').hidden=!points.length;
  $('unifiedValue').textContent=last?fmt(last.value):'—';
- $('unifiedChange').textContent=last?(last.value>=100?'+':'')+fmt(last.value-100)+' puntos vs. referencias personales':'Sin comparaciones todavía';
+ $('unifiedChange').textContent=last?(last.isReference?'Referencia inicial, no demuestra progreso':(last.value>=100?'+':'')+fmt(last.value-100)+' puntos vs. referencias personales'):'Sin datos válidos';
  $('unifiedCoverage').textContent=last?last.compared.length+'/'+last.rows.length:'—';
- $('unifiedCoverageNote').textContent='ejercicios comparados en la última sesión válida';
- $('unifiedNote').textContent=valid.length+' de '+points.length+' sesiones con índice comparable. Los huecos son sesiones sin comparación; los ejercicios nuevos no alteran el índice. La composición puede variar.';
+ $('unifiedCoverageNote').textContent='ejercicios con referencia anterior';
+ $('unifiedNote').textContent=valid.length+' de '+points.length+' sesiones con puntuación. Los ejercicios nuevos entran con 100 puntos; una cobertura baja limita la comparación.';
  if(points.length)drawSessionPerformance($('unifiedChart'),points);
- $('unifiedSessionDetails').innerHTML=points.slice().reverse().map(p=>'<details><summary>'+escapeHtml(dateFmt(p.date))+' · '+(p.value===null?'Sin comparación':fmt(p.value)+' puntos')+' · '+p.compared.length+'/'+p.rows.length+' ejercicios</summary><p class="hint">'+(p.rows.length?p.rows.map(x=>escapeHtml(x.name)+': '+(x.assisted?'asistencia no comparable':x.isReference?'referencia inicial':fmt(x.score)+' puntos')).join('<br>'):'Sin ejercicios válidos para esta selección')+'</p></details>').join('');
- const exercise=$('unifiedExercise'),previous=exercise.value,hist=collectExerciseHistory();
- const entries=Object.entries(hist).sort((a,b)=>a[1][0].name.localeCompare(b[1][0].name));
- exercise.innerHTML=entries.map(([key,x])=>'<option value="'+escapeHtml(key)+'">'+escapeHtml(x[0].name)+'</option>').join('');
+ $('unifiedSessionDetails').innerHTML=points.slice().reverse().map(p=>'<details><summary>'+escapeHtml(dateFmt(p.date))+' · '+(p.value===null?'Sin datos':fmt(p.value)+' puntos')+' · '+p.compared.length+'/'+p.rows.length+' comparados</summary><p class="hint">'+p.rows.map(e=>escapeHtml(e.name)+': '+fmt(e.value)+' puntos'+(e.isReference?' (referencia inicial)':'')+' · '+fmt(e.load)+' kg × '+fmt(e.reps)).join('<br>')+'</p></details>').join('');
+ const exercise=$('unifiedExercise'),previous=exercise.value;
+ const entries=Object.entries(history).sort((a,b)=>a[1][0].name.localeCompare(b[1][0].name));
+ exercise.innerHTML=entries.map(([key,x])=>'<option value="'+escapeHtml(key)+'">'+escapeHtml(x[0].name+' · '+x[0].loadBasis+' · '+x[0].machineId+(x[0].setup?' · '+x[0].setup:''))+'</option>').join('');
  if(entries.some(([key])=>key===previous))exercise.value=previous;
  renderUnifiedExercise();
 }
 function renderUnifiedExercise(){
- const key=$('unifiedExercise').value,metric=$('unifiedExerciseMetric').value,series=collectExerciseHistory()[key]||[];
- drawChart($('unifiedExerciseChart'),series,metric);
+ const series=normalizedHistory(data.sessions)[$('unifiedExercise').value]||[],metric=$('unifiedExerciseMetric').value;
+ if(metric==='normalized')drawSessionPerformance($('unifiedExerciseChart'),series);
+ else drawChart($('unifiedExerciseChart'),series,metric);
 }
 $('unifiedRegion').onchange=()=>{$('unifiedTarget').value='General';renderUnifiedPerformance()};
 $('unifiedTarget').onchange=renderUnifiedPerformance;
