@@ -572,13 +572,28 @@ function drawSessionPerformance(canvas,points,ips=false,redraw=false){
   const sel=controls.querySelector('select'),check=controls.querySelector('input'),buttons=controls.querySelectorAll('button'),info=controls.querySelector('span');
   state={controls,sel,check,buttons,info,offset:0,points:[],ips:false};ipsChartState.set(canvas,state);
   const paint=()=>drawSessionPerformance(canvas,state.points,state.ips,true);
-  sel.onchange=()=>{state.offset=0;paint()};check.onchange=paint;
-  buttons[0].onclick=()=>{state.offset=Math.min(Math.max(0,state.points.length-(+sel.value||state.points.length)),state.offset+(+sel.value||state.points.length));paint()};
-  buttons[1].onclick=()=>{state.offset=Math.max(0,state.offset-(+sel.value||state.points.length));paint()};
-  buttons[2].onclick=()=>{sel.value='0';check.checked=false;state.offset=0;paint()};
+  canvas.style.touchAction='none';
+  const fingers=new Map();let gesture=null;
+  const count=()=>state.windowSize||+sel.value||state.points.length;
+  const zoom=(factor,anchor=.5,base=count(),offset=state.offset)=>{
+   const total=state.points.length;if(total<2)return;
+   const n=Math.max(2,Math.min(total,Math.round(base*factor)));
+   state.windowSize=n;state.offset=Math.max(0,Math.min(total-n,Math.round(offset+(base-n)*(1-anchor))));paint();
+  };
+  const pos=e=>({x:e.clientX,y:e.clientY});
+  canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture(e.pointerId);fingers.set(e.pointerId,pos(e));const a=[...fingers.values()];gesture={x:a[0].x,y:a[0].y,offset:state.offset,n:count(),distance:a.length===2?Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y):0,moved:false};});
+  canvas.addEventListener('pointermove',e=>{if(!fingers.has(e.pointerId)||!gesture)return;fingers.set(e.pointerId,pos(e));const a=[...fingers.values()],rect=canvas.getBoundingClientRect();if(a.length===2&&gesture.distance>0){const d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);if(d>0){gesture.moved=true;zoom(gesture.distance/d,Math.max(0,Math.min(1,((a[0].x+a[1].x)/2-rect.left)/rect.width)),gesture.n,gesture.offset)}}else if(a.length===1){const dx=a[0].x-gesture.x;if(Math.abs(dx)>5)gesture.moved=true;if(gesture.moved){state.offset=Math.max(0,Math.min(state.points.length-count(),gesture.offset+Math.round(dx/Math.max(1,rect.width-61)*Math.max(1,count()-1))));paint()}}});
+  const release=e=>{if(!fingers.has(e.pointerId))return; if(e.type==='pointerup'&&fingers.size===1&&gesture&&!gesture.moved){const rect=canvas.getBoundingClientRect(),n=count(),end=state.points.length-state.offset,start=Math.max(0,end-n),i=Math.max(start,Math.min(end-1,start+Math.round((e.clientX-rect.left-45)/Math.max(1,rect.width-61)*Math.max(0,end-start-1))));const p=state.points[i];if(p)info.textContent=p.date+' · '+(p.value===null?'Sin datos':fmt(p.value)+(state.ips?' IPS':''));}fingers.delete(e.pointerId);gesture=null;};
+  canvas.addEventListener('pointerup',release);canvas.addEventListener('pointercancel',release);
+  canvas.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();const rect=canvas.getBoundingClientRect();zoom(Math.exp(e.deltaY*.005),Math.max(0,Math.min(1,(e.clientX-rect.left)/rect.width)))},{passive:false});
+  sel.onchange=()=>{state.windowSize=0;state.offset=0;paint()};check.onchange=paint;
+  buttons[0].onclick=()=>{state.offset=Math.min(Math.max(0,state.points.length-(state.windowSize||+sel.value||state.points.length)),state.offset+(state.windowSize||+sel.value||state.points.length));paint()};
+  buttons[1].onclick=()=>{state.offset=Math.max(0,state.offset-(state.windowSize||+sel.value||state.points.length));paint()};
+  buttons[2].onclick=()=>{sel.value='0';state.windowSize=0;check.checked=false;state.offset=0;paint()};
  }
  state.points=points;state.ips=ips;state.controls.hidden=false;
- const total=points.length,n=+state.sel.value||total;
+ const total=points.length,n=Math.min(total,state.windowSize||+state.sel.value||total);
+ const fullMoving=points.map((p,i)=>{if(p.value===null)return null;const a=points.slice(Math.max(0,i-2),i+1).filter(q=>q.value!==null);return a.reduce((s,q)=>s+q.value,0)/a.length});
  state.offset=Math.min(state.offset,Math.max(0,total-n));
  const end=total-state.offset,start=Math.max(0,end-n);
  points=points.slice(start,end);
@@ -589,7 +604,7 @@ function drawSessionPerformance(canvas,points,ips=false,redraw=false){
  canvas.width=w*dpr;canvas.height=h*dpr;const ctx=canvas.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);
  const vals=points.filter(p=>p.value!==null).map(p=>p.value).concat(ips?[0,100]:[100]);
  let min=Math.min(...vals),max=Math.max(...vals);const spread=Math.max(3,(max-min)*.15);min=ips?0:min-spread;max=ips?100:max+spread;
- if(state.check.checked){const visible=points.filter(p=>Number.isFinite(p.value)).map(p=>p.value);if(visible.length){const lo=Math.min(...visible),hi=Math.max(...visible),pad=Math.max(1,(hi-lo)*.2);min=ips?Math.max(0,lo-pad):lo-pad;max=ips?Math.min(100,hi+pad):hi+pad}}
+ if(state.check.checked){const visible=points.filter(p=>Number.isFinite(p.value)).map(p=>p.value).concat(fullMoving.slice(start,end).filter(Number.isFinite));if(visible.length){const lo=Math.min(...visible),hi=Math.max(...visible),pad=Math.max(1,(hi-lo)*.2);min=ips?Math.max(0,lo-pad):lo-pad;max=ips?Math.min(100,hi+pad):hi+pad}}
  const l=45,r=16,t=18,b=32,x=i=>l+(points.length===1?0:i*(w-l-r)/(points.length-1)),y=v=>t+(max-v)*(h-t-b)/(max-min);
  if(ips){for(const [lo,hi,name,color] of IPS_RANKS){const a=Math.max(min,lo),z=Math.min(max,hi);if(z<=a)continue;ctx.fillStyle=color+'26';ctx.fillRect(l,y(z),w-l-r,y(a)-y(z));ctx.fillStyle=color;ctx.font='10px system-ui';ctx.textAlign='right';if(y(a)-y(z)>16)ctx.fillText(name,w-r-5,(y(a)+y(z))/2+3)}}
  ctx.font='10px system-ui';ctx.textAlign='right';ctx.fillStyle='#91a4c4';ctx.strokeStyle='#293c5d';
@@ -599,7 +614,7 @@ function drawSessionPerformance(canvas,points,ips=false,redraw=false){
  points.forEach((p,i)=>{if(p.value===null){prev=false;return}if(prev)ctx.lineTo(x(i),y(p.value));else ctx.moveTo(x(i),y(p.value));prev=true});ctx.stroke();
  const step=Math.max(1,Math.ceil(points.length/Math.max(2,Math.floor((w-l-r)/55))));
  points.forEach((p,i)=>{if(p.value!==null){ctx.beginPath();ctx.arc(x(i),y(p.value),3.5,0,Math.PI*2);ctx.fillStyle=ips?ipsRank(p.value)[3]:p.isReference?'#91a4c4':'#8cb2ff';ctx.fill()}else{ctx.fillStyle='#91a4c4';ctx.fillRect(x(i)-2,h-b-2,4,4)}if(i%step===0||i===points.length-1){ctx.fillStyle='#91a4c4';ctx.textAlign='center';ctx.fillText(p.date.slice(5),x(i),h-10)}});
- const moving=points.map((p,i)=>{if(p.value===null)return null;const a=points.slice(Math.max(0,i-2),i+1).filter(q=>q.value!==null);return a.reduce((s,q)=>s+q.value,0)/a.length});
+ const moving=fullMoving.slice(start,end);
  ctx.strokeStyle='#e6b65b';ctx.lineWidth=1.5;ctx.beginPath();prev=false;moving.forEach((v,i)=>{if(v===null){prev=false;return}if(prev)ctx.lineTo(x(i),y(v));else ctx.moveTo(x(i),y(v));prev=true});ctx.stroke();
 }
 const IPS_REFS={"Press de banca":1,"Press inclinado":0.85,"Press declinado":1.05,"Aperturas":0.36,"Cruces de poleas":0.38,"Fondos":1.05,"Flexiones":0.85,"Dominadas":1.05,"Jalón al pecho":0.85,"Remo":0.85,"Pullover":0.38,"Peso muerto":1.65,"Hiperextensiones":0.65,"Press militar":0.6,"Elevaciones laterales":0.22,"Elevaciones frontales":0.25,"Pájaros":0.22,"Face pull":0.35,"Remo al mentón":0.45,"Press Arnold":0.5,"Curl de bíceps":0.4,"Curl predicador":0.35,"Curl martillo":0.4,"Curl inclinado":0.34,"Curl concentrado":0.3,"Curl bayesiano":0.32,"Curl inverso":0.3,"Extensión de tríceps":0.42,"Extensión de tríceps tras nuca":0.38,"Extensión de tríceps por encima de la cabeza":0.38,"Extensión de tríceps unilateral":0.38,"Extensión de tríceps tumbado":0.4,"Press francés":0.4,"Press de banca cerrado":0.85,"Fondos de tríceps":1,"Patada de tríceps":0.2,"Sentadilla":1.25,"Sentadilla con potencia":1.25,"Prensa de piernas":2.2,"Extensión de cuádriceps":0.75,"Zancadas":0.65,"Step-up":0.6,"Sissy squat":0.8,"Curl femoral":0.65,"Peso muerto rumano":1.2,"Buenos días":0.65,"Pull-through":0.65,"Hip thrust":1.5,"Puente de glúteos":1,"Patada de glúteo":0.45,"Abducción de caderas":0.65,"Aducción de caderas":0.7,"Sentadilla sumo":1.1,"Elevación de gemelos":1.1,"Elevación de sóleo":0.65,"Tibiales":0.25,"Crunch abdominal":0.4,"Elevación de piernas":0.45,"Plancha":0.5,"Rueda abdominal":0.65,"Pallof press":0.25,"Rotación de tronco":0.35,"Encogimiento inverso":0.4,"Curl de muñeca":0.22,"Curl inverso de muñeca":0.16,"Paseo del granjero":0.85,"Agarre estático":0.85};
