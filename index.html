@@ -191,11 +191,11 @@ button,input,select,textarea{touch-action:manipulation}summary{cursor:pointer;pa
       <p class="chart-empty-note" id="bodyChartNote">Introduce medidas fechadas desde Perfil y medidas. No se interpolan datos ni se inventan valores.</p>
     </div>
 
-    <div class="card analytics-section" id="unifiedPerformance"><div class="chart-card-head"><div><div class="eyebrow">PROGRESO PERSONAL</div><h2>Tu rendimiento</h2><p>Una sola gráfica para explorar regiones y músculos. Índice 100 = referencia personal.</p></div></div>
-<div class="formgrid two" style="margin-top:14px"><div class="field"><label>Región</label><select id="unifiedRegion"><option>Global</option><option>Pierna</option><option>Tirón</option><option>Empuje</option></select></div><div class="field"><label>Detalle</label><select id="unifiedTarget"></select></div></div>
-<div class="analytics-mini-grid" style="margin-top:12px"><div class="analytics-mini"><div class="statlabel">Índice personal</div><div class="statvalue" id="unifiedValue">—</div><div class="statnote" id="unifiedChange">Sin referencia</div></div><div class="analytics-mini"><div class="statlabel">Cobertura</div><div class="statvalue" id="unifiedCoverage">—</div><div class="statnote" id="unifiedCoverageNote">Sin datos comparables</div></div></div>
+    <div class="card analytics-section" id="unifiedPerformance"><div class="chart-card-head"><div><div class="eyebrow">PROGRESO PERSONAL</div><h2>Tu rendimiento</h2><p>Una sola gráfica para explorar regiones y músculos. IPS: estándares internos estimados. También puedes consultar tu evolución personal.</p></div></div>
+<div class="field"><label>Modo de rendimiento</label><select id="ipsMode"><option value="ips">Estandarizado · IPS</option><option value="personal">Personal · base 100</option></select></div><div class="formgrid two" style="margin-top:14px"><div class="field"><label>Región</label><select id="unifiedRegion"><option>Global</option><option>Pierna</option><option>Tirón</option><option>Empuje</option></select></div><div class="field"><label>Detalle</label><select id="unifiedTarget"></select></div></div>
+<div class="analytics-mini-grid" style="margin-top:12px"><div class="analytics-mini"><div class="statlabel" id="ipsLabel">IPS / 100</div><div class="statvalue" id="unifiedValue">—</div><div class="statnote" id="unifiedChange">Sin referencia</div></div><div class="analytics-mini"><div class="statlabel">Cobertura</div><div class="statvalue" id="unifiedCoverage">—</div><div class="statnote" id="unifiedCoverageNote">Sin datos comparables</div></div></div>
 <div class="chartbox" id="unifiedChartWrap" hidden><canvas id="unifiedChart"></canvas></div><p class="chart-empty-note" id="unifiedNote"></p><p class="hint">Azul: sesión · Amarillo: media móvil de 3 sesiones · Línea discontinua: referencia 100 · Punto gris: referencia inicial · Cuadrado gris: sin datos</p><details><summary>Detalle de todas las sesiones</summary><div id="unifiedSessionDetails"></div></details>
-<details><summary>Ver un ejercicio concreto</summary><div class="formgrid two" style="margin-top:12px"><div class="field"><label>Ejercicio</label><select id="unifiedExercise"></select></div><div class="field"><label>Medida</label><select id="unifiedExerciseMetric"><option value="normalized">Rendimiento normalizado (base 100)</option><option value="load">Carga</option><option value="reps">Repeticiones</option><option value="volume">Volumen</option></select></div></div><div class="chartbox"><canvas id="unifiedExerciseChart"></canvas></div></details>
+<details><summary>Ver un ejercicio concreto</summary><div class="formgrid two" style="margin-top:12px"><div class="field"><label>Ejercicio</label><select id="unifiedExercise"></select></div><div class="field"><label>Medida</label><select id="unifiedExerciseMetric"><option value="ips">IPS estandarizado</option><option value="normalized">Rendimiento normalizado (base 100)</option><option value="load">Carga</option><option value="reps">Repeticiones</option><option value="volume">Volumen</option></select></div></div><div class="chartbox"><canvas id="unifiedExerciseChart"></canvas></div></details>
 <details><summary>Cómo se interpreta</summary><p class="hint">Cada ejercicio se compara consigo mismo (máquina y ajustes iguales). Primero se promedian ejercicios por músculo y después músculos por región para evitar que uno domine por tener más ejercicios. Los movimientos multiarticulares se asignan a una región principal. Los ejercicios nuevos puntúan 100; la cobertura indica cuántos tienen referencia anterior. La carga y repeticiones se combinan mediante una estimación tipo Epley (orientativa, especialmente en series largas). En peso corporal y asistencia se usa el peso registrado cuando existe; sin él la asistencia conserva una referencia neutra de 100, sin inferir mejoras. No se mezclan equipos ni convenciones de carga. El índice es descriptivo, no una medición directa de hipertrofia ni de fuerza máxima. El RIR y otras variables opcionales no son necesarios.</p></details></div><div class="card analytics-section" id="musclePerformancePanel" style="display:none">
       <div class="chart-card-head"><div><div class="eyebrow">TU EVOLUCIÓN</div><h2 style="margin-top:5px">Rendimiento por músculo</h2><p>Compara tu evolución aunque cambies de ejercicio, sin mezclar kilos de máquinas distintas.</p></div></div>
       <div class="formgrid two" style="margin-top:14px"><div class="field"><label>Grupo muscular</label><select id="musclePerformanceGroup"></select></div><div class="field"><label>Ver</label><select id="musclePerformanceMode"><option value="relative">Evolución relativa</option><option value="absolute">Fuerza por ejercicio</option><option value="compare">Comparación externa (pendiente)</option></select></div></div>
@@ -560,21 +560,78 @@ function unifiedMuscle(e){
  const g=muscleGroupForExercise(e);
  return g==='Core'?null:g;
 }
-function drawSessionPerformance(canvas,points){
+function drawSessionPerformance(canvas,points,ips=false){
  const rect=canvas.getBoundingClientRect(),dpr=window.devicePixelRatio||1,w=Math.max(280,rect.width),h=Math.max(150,rect.height);
  canvas.width=w*dpr;canvas.height=h*dpr;const ctx=canvas.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);
- const vals=points.filter(p=>p.value!==null).map(p=>p.value).concat(100);
- let min=Math.min(...vals),max=Math.max(...vals);const spread=Math.max(3,(max-min)*.15);min-=spread;max+=spread;
+ const vals=points.filter(p=>p.value!==null).map(p=>p.value).concat(ips?[0,100]:[100]);
+ let min=Math.min(...vals),max=Math.max(...vals);const spread=Math.max(3,(max-min)*.15);min=ips?0:min-spread;max=ips?100:max+spread;
  const l=45,r=16,t=18,b=32,x=i=>l+(points.length===1?0:i*(w-l-r)/(points.length-1)),y=v=>t+(max-v)*(h-t-b)/(max-min);
  ctx.font='10px system-ui';ctx.textAlign='right';ctx.fillStyle='#91a4c4';ctx.strokeStyle='#293c5d';
  for(let i=0;i<4;i++){const v=min+(max-min)*i/3;ctx.beginPath();ctx.moveTo(l,y(v));ctx.lineTo(w-r,y(v));ctx.stroke();ctx.fillText(fmt(v),l-5,y(v)+3)}
- ctx.save();ctx.setLineDash([5,4]);ctx.strokeStyle='#91a4c4';ctx.beginPath();ctx.moveTo(l,y(100));ctx.lineTo(w-r,y(100));ctx.stroke();ctx.restore();
+ ctx.save();ctx.setLineDash([5,4]);ctx.strokeStyle='#91a4c4';ctx.beginPath();ctx.moveTo(l,y(ips?50:100));ctx.lineTo(w-r,y(ips?50:100));ctx.stroke();ctx.restore();
  ctx.strokeStyle='#5ed7cb';ctx.lineWidth=2;ctx.beginPath();let prev=false;
  points.forEach((p,i)=>{if(p.value===null){prev=false;return}if(prev)ctx.lineTo(x(i),y(p.value));else ctx.moveTo(x(i),y(p.value));prev=true});ctx.stroke();
  const step=Math.max(1,Math.ceil(points.length/Math.max(2,Math.floor((w-l-r)/55))));
  points.forEach((p,i)=>{if(p.value!==null){ctx.beginPath();ctx.arc(x(i),y(p.value),3.5,0,Math.PI*2);ctx.fillStyle=p.isReference?'#91a4c4':'#8cb2ff';ctx.fill()}else{ctx.fillStyle='#91a4c4';ctx.fillRect(x(i)-2,h-b-2,4,4)}if(i%step===0||i===points.length-1){ctx.fillStyle='#91a4c4';ctx.textAlign='center';ctx.fillText(p.date.slice(5),x(i),h-10)}});
  const moving=points.map((p,i)=>{if(p.value===null)return null;const a=points.slice(Math.max(0,i-2),i+1).filter(q=>q.value!==null);return a.reduce((s,q)=>s+q.value,0)/a.length});
  ctx.strokeStyle='#e6b65b';ctx.lineWidth=1.5;ctx.beginPath();prev=false;moving.forEach((v,i)=>{if(v===null){prev=false;return}if(prev)ctx.lineTo(x(i),y(v));else ctx.moveTo(x(i),y(v));prev=true});ctx.stroke();
+}
+const IPS_REFS={"Press de banca":1,"Press inclinado":0.85,"Press declinado":1.05,"Aperturas":0.36,"Cruces de poleas":0.38,"Fondos":1.05,"Flexiones":0.85,"Dominadas":1.05,"Jalón al pecho":0.85,"Remo":0.85,"Pullover":0.38,"Peso muerto":1.65,"Hiperextensiones":0.65,"Press militar":0.6,"Elevaciones laterales":0.22,"Elevaciones frontales":0.25,"Pájaros":0.22,"Face pull":0.35,"Remo al mentón":0.45,"Press Arnold":0.5,"Curl de bíceps":0.4,"Curl predicador":0.35,"Curl martillo":0.4,"Curl inclinado":0.34,"Curl concentrado":0.3,"Curl bayesiano":0.32,"Curl inverso":0.3,"Extensión de tríceps":0.42,"Extensión de tríceps tras nuca":0.38,"Extensión de tríceps por encima de la cabeza":0.38,"Extensión de tríceps unilateral":0.38,"Extensión de tríceps tumbado":0.4,"Press francés":0.4,"Press de banca cerrado":0.85,"Fondos de tríceps":1,"Patada de tríceps":0.2,"Sentadilla":1.25,"Sentadilla con potencia":1.25,"Prensa de piernas":2.2,"Extensión de cuádriceps":0.75,"Zancadas":0.65,"Step-up":0.6,"Sissy squat":0.8,"Curl femoral":0.65,"Peso muerto rumano":1.2,"Buenos días":0.65,"Pull-through":0.65,"Hip thrust":1.5,"Puente de glúteos":1,"Patada de glúteo":0.45,"Abducción de caderas":0.65,"Aducción de caderas":0.7,"Sentadilla sumo":1.1,"Elevación de gemelos":1.1,"Elevación de sóleo":0.65,"Tibiales":0.25,"Crunch abdominal":0.4,"Elevación de piernas":0.45,"Plancha":0.5,"Rueda abdominal":0.65,"Pallof press":0.25,"Rotación de tronco":0.35,"Encogimiento inverso":0.4,"Curl de muñeca":0.22,"Curl inverso de muñeca":0.16,"Paseo del granjero":0.85,"Agarre estático":0.85};
+function ipsStandard(e){
+ const n=normExercise(e.name),exact=EXERCISE_CATALOG.find(x=>normExercise(x.name)===n);
+ const base=exact?.base||Object.keys(IPS_REFS).sort((a,b)=>b.length-a.length).find(x=>n.includes(normExercise(x)))||(/curl.*arana|curl.*biceps/.test(n)?'Curl de bíceps':/jalon/.test(n)?'Jalón al pecho':/triceps/.test(n)?'Extensión de tríceps':/gemelo/.test(n)?'Elevación de gemelos':null);
+ if(!base)return null;
+ let ref=IPS_REFS[base],v=normExercise(exact?.variant||n);
+ if(/inclinado|arana|predicador/.test(v)&&base==='Curl de bíceps')ref*=.85;
+ if(/frontal/.test(v)&&base==='Sentadilla')ref*=.8;
+ if(/goblet|bulgara/.test(v)&&base==='Sentadilla')ref*=.55;
+ if(/hack/.test(v)&&base==='Sentadilla')ref*=1.25;
+ if(/horizontal/.test(v)&&base==='Prensa de piernas')ref*=.75;
+ if(/vertical/.test(v)&&base==='Prensa de piernas')ref*=.8;
+ if(/mancuerna/.test(v)&&/press|remo|peso muerto/i.test(base))ref*=.85;
+ if(/unilateral/.test(v)&&/prensa|extension de cuadriceps|curl femoral|hip thrust/i.test(base))ref*=.85;
+ if(/banda|fitball|plancha|paseo del granjero|agarre estatico/.test(n))return {ref,base,unsupported:true};
+ return {ref,base,exact:!!exact};
+}
+function ipsExercise(e,s,profile){
+ const standard=ipsStandard(e);if(!standard||standard.unsupported)return null;
+ const n=normExercise(e.name),basis=normExercise(e.loadBasis),bw=Number(s.bodyWeight);
+ if(!(bw>0))return null;
+ const body=/dominadas|fondos|flexiones|sissy squat|rueda abdominal|elevacion de piernas|encogimiento inverso|hiperextensiones|nordico/.test(n)||basis==='peso corporal';
+ const assisted=basis.includes('asistencia')||/asistid/.test(n);
+ const dumb=basis.includes('mancuerna')||(/mancuerna/.test(n)&&basis.includes('torre'));
+ const single=/unilateral|alterno|concentrado|bayesiano|cruzado/.test(n);
+ const female=/^(f|female|mujer|femenino)$/.test(normExercise(profile.sex||profile.gender));
+ const ref=standard.ref*bw*(female?.70:1);
+ let best=null;
+ for(const t of e.sets||[]){
+  const load=Number(t.load),reps=Number(t.reps);
+  if(t.type==='warmup'||t.load===''||t.load==null||!Number.isFinite(load)||load<0||!Number.isFinite(reps)||reps<=0)continue;
+  let effective=load;
+  if(assisted)effective=Math.max(0,bw-load);
+  else if(body){const fraction=/flexiones/.test(n)?.65:/hiperextensiones|encogimiento inverso|elevacion de piernas/.test(n)?.45:/rueda abdominal/.test(n)?.65:1;effective=bw*fraction+(basis==='peso corporal'&&load>=bw*.8&&load<=bw*1.2?0:load);}
+  else if(dumb||basis.includes('por lado')||single)effective=load*2;
+  const ratio=effective*(1+Math.min(reps,30)/30)/ref;
+  const score=Math.max(0,Math.min(100,100*ratio/(1+ratio)));
+  if(!best||score>best.value)best={value:score,load,reps,estimated:!standard.exact||/torre|maquina|polea|asist/.test(basis+' '+n)};
+ }
+ return best;
+}
+function ipsLevel(v){return v<20?'Muy bajo':v<40?'Bajo':v<60?'Intermedio':v<75?'Bueno':v<90?'Muy bueno':v<98?'Excelente':'Excepcional'}
+function ipsHistory(sessions,profile){
+ const map={};
+ for(const s of [...sessions].sort((a,b)=>a.date.localeCompare(b.date)))for(const e of s.exercises||[]){
+  const p=ipsExercise(e,s,profile),key=JSON.stringify([e.machineId,normExercise(e.name),normExercise(e.setup),normExercise(e.loadBasis)]);
+  const entry={date:s.date,sessionId:s.id,name:e.name,machineId:e.machineId,setup:e.setup||'',loadBasis:e.loadBasis||'',muscle:unifiedMuscle(e)||'Otros',value:p?.value??null,load:p?.load??0,reps:p?.reps??0,estimated:p?.estimated??true,isReference:false};
+  const series=map[key]??=[];const i=series.findIndex(x=>x.sessionId===s.id);if(i<0)series.push(entry);else if((entry.value??-1)>(series[i].value??-1))series[i]=entry;
+ }
+ return map;
+}
+function ipsPoints(sessions,history,split,target){
+ return [...sessions].filter(s=>!split||s.split===split).sort((a,b)=>a.date.localeCompare(b.date)).map(s=>{
+ const rows=Object.values(history).flat().filter(e=>e.sessionId===s.id&&(target==='General'||e.muscle===target)),compared=rows.filter(e=>e.value!==null),groups=[...new Set(compared.map(e=>e.muscle))].map(m=>compared.filter(e=>e.muscle===m));
+ return {date:s.date,rows,compared,value:groups.length?groups.reduce((a,g)=>a+g.reduce((b,e)=>b+e.value,0)/g.length,0)/groups.length:null,isReference:false};
+ });
 }
 function normalizedHistory(sessions){
  const map={};
@@ -619,16 +676,17 @@ function renderUnifiedPerformance(){
  const opts=['General',...(UNIFIED_GROUPS[region]||[...new Set(Object.values(UNIFIED_GROUPS).flat().concat(['Core','Otros']))])];
  select.innerHTML=opts.map(v=>'<option value="'+escapeHtml(v)+'">'+escapeHtml(v==='General'?region+' completo':v)+'</option>').join('');
  select.value=opts.includes(old)?old:'General';
- const history=normalizedHistory(data.sessions),split={Pierna:'legs','Tirón':'pull',Empuje:'push'}[region];
- const points=normalizedSessionPoints(data.sessions,history,split,select.value),valid=points.filter(p=>p.value!==null),last=valid[valid.length-1];
+ const ips=$('ipsMode').value==='ips',history=ips?ipsHistory(data.sessions,data.profile):normalizedHistory(data.sessions),split={Pierna:'legs','Tirón':'pull',Empuje:'push'}[region];
+ const points=(ips?ipsPoints:normalizedSessionPoints)(data.sessions,history,split,select.value),valid=points.filter(p=>p.value!==null),last=valid[valid.length-1];
  $('unifiedChartWrap').hidden=!points.length;
  $('unifiedValue').textContent=last?fmt(last.value):'—';
- $('unifiedChange').textContent=last?(last.isReference?'Referencia inicial, no demuestra progreso':(last.value>=100?'+':'')+fmt(last.value-100)+' puntos vs. referencias personales'):'Sin datos válidos';
+ $('ipsLabel').textContent=ips?'IPS / 100':'Índice personal';
+ $('unifiedChange').textContent=ips?(last?ipsLevel(last.value)+' · estimación interna':'Sin datos válidos'):last?(last.isReference?'Referencia inicial, no demuestra progreso':(last.value>=100?'+':'')+fmt(last.value-100)+' puntos vs. referencias personales'):'Sin datos válidos';
  $('unifiedCoverage').textContent=last?last.compared.length+'/'+last.rows.length:'—';
- $('unifiedCoverageNote').textContent='ejercicios con referencia anterior';
- $('unifiedNote').textContent=valid.length+' de '+points.length+' sesiones con puntuación. Los ejercicios nuevos entran con 100 puntos; una cobertura baja limita la comparación.';
- if(points.length)drawSessionPerformance($('unifiedChart'),points);
- $('unifiedSessionDetails').innerHTML=points.slice().reverse().map(p=>'<details><summary>'+escapeHtml(dateFmt(p.date))+' · '+(p.value===null?'Sin datos':fmt(p.value)+' puntos')+' · '+p.compared.length+'/'+p.rows.length+' comparados</summary><p class="hint">Índice de ejercicios con histórico: '+(p.comparableValue===null?'Sin comparación válida':fmt(p.comparableValue)+' puntos')+'</p><p class="hint">'+p.rows.map(e=>escapeHtml(e.name)+': '+(e.mode==='assisted-proxy'?'Sin peso corporal: referencia neutra, no comparable':fmt(e.value)+' puntos'+(e.isReference?' (referencia inicial)':''))+' · '+fmt(e.load)+' kg × '+fmt(e.reps)).join('<br>')+'</p></details>').join('');
+ $('unifiedCoverageNote').textContent=ips?'ejercicios con IPS calculable':'ejercicios con referencia anterior';
+ $('unifiedNote').textContent=ips?valid.length+' de '+points.length+' sesiones con IPS. Escala interna estimada, no percentil. Máquinas y variantes pueden diferir. Línea discontinua: 50.':valid.length+' de '+points.length+' sesiones con puntuación. Los ejercicios nuevos entran con 100 puntos; una cobertura baja limita la comparación.';
+ if(points.length)drawSessionPerformance($('unifiedChart'),points,ips);
+ $('unifiedSessionDetails').innerHTML=points.slice().reverse().map(p=>'<details><summary>'+escapeHtml(dateFmt(p.date))+' · '+(p.value===null?'Sin datos':fmt(p.value)+' puntos')+' · '+p.compared.length+'/'+p.rows.length+' comparados</summary><p class="hint">Índice de ejercicios con histórico: '+(ips?'No aplica en IPS':p.comparableValue===null?'Sin comparación válida':fmt(p.comparableValue)+' puntos')+'</p><p class="hint">'+p.rows.map(e=>escapeHtml(e.name)+': '+(ips?(e.value===null?'Sin estándar calculable':fmt(e.value)+' IPS · '+ipsLevel(e.value)):e.mode==='assisted-proxy'?'Sin peso corporal: referencia neutra, no comparable':fmt(e.value)+' puntos'+(e.isReference?' (referencia inicial)':''))+' · '+fmt(e.load)+' kg × '+fmt(e.reps)).join('<br>')+'</p></details>').join('');
  const exercise=$('unifiedExercise'),previous=exercise.value;
  const entries=Object.entries(history).sort((a,b)=>a[1][0].name.localeCompare(b[1][0].name));
  exercise.innerHTML=entries.map(([key,x])=>'<option value="'+escapeHtml(key)+'">'+escapeHtml(x[0].name+' · '+x[0].loadBasis+' · '+x[0].machineId+(x[0].setup?' · '+x[0].setup:''))+'</option>').join('');
@@ -636,10 +694,13 @@ function renderUnifiedPerformance(){
  renderUnifiedExercise();
 }
 function renderUnifiedExercise(){
- const series=normalizedHistory(data.sessions)[$('unifiedExercise').value]||[],metric=$('unifiedExerciseMetric').value;
+ const metric=$('unifiedExerciseMetric').value, key=$('unifiedExercise').value;
+ if(metric==='ips'){const series=ipsHistory(data.sessions,data.profile)[key]||[];drawSessionPerformance($('unifiedExerciseChart'),series,true);return}
+ const series=Object.values(normalizedHistory(data.sessions)).find(x=>JSON.stringify([x[0].machineId,normExercise(x[0].name),normExercise(x[0].setup),normExercise(x[0].loadBasis)])===key)||normalizedHistory(data.sessions)[key]||[];
  if(metric==='normalized')drawSessionPerformance($('unifiedExerciseChart'),series);
  else drawChart($('unifiedExerciseChart'),series,metric);
 }
+$('ipsMode').onchange=renderUnifiedPerformance;
 $('unifiedRegion').onchange=()=>{$('unifiedTarget').value='General';renderUnifiedPerformance()};
 $('unifiedTarget').onchange=renderUnifiedPerformance;
 $('unifiedExercise').onchange=renderUnifiedExercise;
