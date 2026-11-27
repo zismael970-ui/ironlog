@@ -171,7 +171,7 @@ button,input,select,textarea{touch-action:manipulation}summary{cursor:pointer;pa
   </section>
 
   <section class="page" id="page-progress">
-    <div class="analytics-hero">
+    <div class="filters" role="group" aria-label="Apartados de rendimiento" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:16px"><button class="filterbtn active" data-performance-tab="ips" aria-pressed="true">IPS</button><button class="filterbtn" data-performance-tab="analysis" aria-pressed="false">Análisis</button><button class="filterbtn" data-performance-tab="stats" aria-pressed="false">Estadísticas</button></div><div data-performance-panel="stats" hidden><div class="analytics-hero">
       <div class="card analytics-highlight">
         <div><div class="eyebrow">TU EVOLUCIÓN · VISIÓN GLOBAL</div><div class="bigline" id="progressHeadline">Tu progreso empieza aquí</div><p id="progressSummary">Registra entrenamientos y medidas para construir un histórico visual de fuerza, composición corporal y constancia.</p></div>
         <div class="bodymap" style="margin-top:14px"><span class="tag">Rendimiento</span><span class="tag">Antropometría</span><span class="tag">Constancia</span></div>
@@ -191,7 +191,7 @@ button,input,select,textarea{touch-action:manipulation}summary{cursor:pointer;pa
       <p class="chart-empty-note" id="bodyChartNote">Introduce medidas fechadas desde Perfil y medidas. No se interpolan datos ni se inventan valores.</p>
     </div>
 
-    <div class="card analytics-section" id="unifiedPerformance"><div class="chart-card-head"><div><div class="eyebrow">PROGRESO PERSONAL</div><h2>Tu rendimiento</h2><p>Una sola gráfica para explorar regiones y músculos. IPS: estándares internos estimados. También puedes consultar tu evolución personal.</p></div></div>
+    </div><div data-performance-panel="analysis" hidden><div class="card analytics-section"><h2>Análisis del rendimiento</h2><p class="hint">Observaciones de tus registros y próximos pasos. Se actualizan al guardar entrenamientos.</p><div id="trainingAnalysis" aria-live="polite"></div></div></div><div data-performance-panel="ips"><div class="card analytics-section" id="unifiedPerformance"><div class="chart-card-head"><div><div class="eyebrow">PROGRESO PERSONAL</div><h2>Tu rendimiento</h2><p>Una sola gráfica para explorar regiones y músculos. IPS: estándares internos estimados. También puedes consultar tu evolución personal.</p></div></div>
 <div class="field"><label>Modo de rendimiento</label><select id="ipsMode"><option value="ips">Estandarizado · IPS</option><option value="personal">Personal · base 100</option></select></div><div class="formgrid two" style="margin-top:14px"><div class="field"><label>Región</label><select id="unifiedRegion"><option>Global</option><option>Pierna</option><option>Tirón</option><option>Empuje</option></select></div><div class="field"><label>Detalle</label><select id="unifiedTarget"></select></div></div>
 <div class="analytics-mini-grid" style="margin-top:12px"><div class="analytics-mini"><div class="statlabel" id="ipsLabel">IPS / 100</div><div class="statvalue" id="unifiedValue">—</div><div class="statnote" id="unifiedChange">Sin referencia</div></div><div class="analytics-mini"><div class="statlabel">Cobertura</div><div class="statvalue" id="unifiedCoverage">—</div><div class="statnote" id="unifiedCoverageNote">Sin datos comparables</div></div></div>
 <div class="chartbox" id="unifiedChartWrap" hidden><canvas id="unifiedChart"></canvas></div><p class="chart-empty-note" id="unifiedNote"></p><div id="ipsRankLegend" style="display:flex;flex-wrap:wrap;gap:8px;margin:8px 0"><span style="color:#dc6262;font-size:12px;border:1px solid #dc6262;border-radius:8px;padding:4px 7px">Hierro 0–19</span><span style="color:#b77c48;font-size:12px;border:1px solid #b77c48;border-radius:8px;padding:4px 7px">Bronce 20–39</span><span style="color:#9ca9bb;font-size:12px;border:1px solid #9ca9bb;border-radius:8px;padding:4px 7px">Plata 40–59</span><span style="color:#d8b43e;font-size:12px;border:1px solid #d8b43e;border-radius:8px;padding:4px 7px">Oro 60–74</span><span style="color:#37b99b;font-size:12px;border:1px solid #37b99b;border-radius:8px;padding:4px 7px">Platino 75–89</span><span style="color:#479de8;font-size:12px;border:1px solid #479de8;border-radius:8px;padding:4px 7px">Diamante 90–97</span><span style="color:#ad79e8;font-size:12px;border:1px solid #ad79e8;border-radius:8px;padding:4px 7px">Maestro 98–100</span></div><p class="hint">Puntos: sesiones · Amarillo: media móvil de 3 sesiones · Línea discontinua: 50 IPS o 100 personal · Cuadrado gris: sin datos</p><details><summary>Detalle de todas las sesiones</summary><div id="unifiedSessionDetails"></div></details>
@@ -213,7 +213,7 @@ button,input,select,textarea{touch-action:manipulation}summary{cursor:pointer;pa
       <div class="chart-kpis"><div class="analytics-mini"><div class="statlabel">Mejor marca estimada</div><div class="statvalue" id="bestMark">—</div><div class="statnote">No sustituye a un 1RM probado</div></div><div class="analytics-mini"><div class="statlabel">Última exposición</div><div class="statvalue" id="lastMark">—</div><div class="statnote">Mismo ejercicio / equipo</div></div><div class="analytics-mini"><div class="statlabel">Cambio desde inicio</div><div class="statvalue" id="changeMark">—</div><div class="statnote">Métrica seleccionada</div></div></div>
     </div>
 
-    <div class="card analytics-section" style="display:none">
+    </div><div data-performance-panel="stats" hidden><div class="card analytics-section">
       <div class="chart-card-head"><div><div class="eyebrow">DIMENSIÓN DE CARGA DE ENTRENAMIENTO</div><h2 style="margin-top:5px">Constancia y series efectivas por semana</h2><p>Volumen de series no calentamiento, útil para observar la distribución de trabajo.</p></div></div>
       <div class="chartbox"><canvas id="volumeChart"></canvas></div>
       <p class="chart-empty-note" id="volumeChartNote">El número de series permite observar la carga de trabajo sin sumar kilos de máquinas mecánicamente distintas.</p>
@@ -222,7 +222,7 @@ button,input,select,textarea{touch-action:manipulation}summary{cursor:pointer;pa
     <div style="display:none"><div class="sectionhead"><div><h2>Lectura del entrenamiento</h2><p>Feedback orientativo: una tendencia no equivale por sí sola a una conclusión.</p></div></div>
     <div class="grid" id="progressInsights" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="empty">Registra al menos dos exposiciones del mismo ejercicio para empezar a comparar.</div></div>
     <p class="footnote">El 1RM estimado utiliza Epley y pierde precisión con series largas, técnica variable o esfuerzos alejados del fallo. Las cargas no son directamente comparables entre marcas, máquinas o relaciones de poleas. Los perímetros requieren condiciones de medición consistentes. La aplicación describe tendencias, no diagnostica.</p></div>
-  </section>
+</div></section>
 
 <section class="page" id="page-wellness"><div class="card analytics-section"><div class="chart-card-head"><div><div class="eyebrow">DATOS OPCIONALES</div><h2>Bienestar y recuperación</h2><p>Consulta las sensaciones que hayas registrado antes o después de entrenar. No hace falta rellenar nada para usar IRONLOG.</p></div></div>
 <div class="field" style="margin-top:14px"><label>Qué quieres ver</label><select id="wellnessMetric"><option value="sleep">Sueño (horas)</option><option value="energy">Energía (1–5)</option><option value="fatigue">Fatiga previa (1–5)</option><option value="pain">Molestias (0–10)</option><option value="rpe">Esfuerzo de la sesión (1–10)</option></select></div>
@@ -768,7 +768,70 @@ function renderWellness(){
 }
 $('wellnessMetric').onchange=renderWellness;
 
-function renderProgress(){renderUnifiedPerformance();renderMusclePerformance();renderBodyProgress();renderWorkloadProgress();const hist=collectExerciseHistory(),sel=$('progressExercise');const old=sel.value;const entries=Object.entries(hist).sort((a,b)=>a[1][0].name.localeCompare(b[1][0].name));sel.innerHTML=entries.length?entries.map(([k,v])=>`<option value="${escapeHtml(k)}">${escapeHtml(v[0].name)} · ${escapeHtml(machineById(v[0].machineId).brand)}${v[0].setup?' · '+escapeHtml(v[0].setup):''}</option>`).join(''):'<option value="">Registra ejercicios primero</option>';if(entries.some(([k])=>k===old))sel.value=old;updateProgressChart();}
+
+let performanceTab='ips';
+function selectPerformanceTab(tab){
+ performanceTab=tab;
+ document.querySelectorAll('[data-performance-panel]').forEach(p=>{p.hidden=p.dataset.performancePanel!==tab;p.style.display=p.hidden?'none':''});
+ document.querySelectorAll('[data-performance-tab]').forEach(b=>{const on=b.dataset.performanceTab===tab;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});
+ renderProgress();
+}
+document.querySelectorAll('[data-performance-tab]').forEach(b=>b.onclick=()=>selectPerformanceTab(b.dataset.performanceTab));
+function trainingFeedback(sessions,profile){
+ const out=[],add=(priority,title,evidence,action,confidence)=>out.push({priority,title,evidence,action,confidence});
+ const valid=(v,min,max)=>v!==''&&v!=null&&Number.isFinite(Number(v))&&Number(v)>=min&&Number(v)<=max;
+ const avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
+ const ss=[...sessions].sort((a,b)=>a.date.localeCompare(b.date));
+ const recent=ss.slice(-12), hist=ipsHistory(ss,profile);
+ const points=ipsPoints(ss,hist,null,'General');
+ const byId=new Map(ss.map((s,i)=>[s.id,points[i]]));
+ const pain=recent.filter(s=>valid(s.pain,0,10)&&Number(s.pain)>=5);
+ if(pain.length&&pain.some(s=>ss.slice(-3).includes(s)))add(100,'Molestias que conviene revisar',pain.length+' sesiones recientes con molestias de 5/10 o más.','Evita movimientos que agraven el dolor; si persiste o limita tu actividad, consulta a un profesional.','Registro directo');
+ const sleep=recent.filter(s=>valid(s.sleep,0,24));
+ if(sleep.length>=3&&avg(sleep.map(s=>Number(s.sleep)))<7)add(75,'Prioriza el descanso','Media de '+fmt(avg(sleep.map(s=>Number(s.sleep))))+' h en '+sleep.length+' sesiones con sueño registrado.','Intenta dormir 7–9 horas y observa tu respuesta.','Orientativa');
+ for(const [field,label,lo,hi,cut,action] of [['sleep','Sueño',0,24,7,'Prioriza noches de descanso suficiente.'],['fatigue','Fatiga',1,5,4,'Revisa la recuperación y la distribución de las sesiones.'],['energy','Energía',1,5,3,'Revisa descanso y alimentación antes de entrenar.']]){
+  const pairs=[];
+  for(const split of new Set(recent.map(s=>s.split))){
+   const rows=recent.filter(s=>s.split===split&&valid(s[field],lo,hi)&&byId.get(s.id)?.value!=null&&byId.get(s.id).compared.length>=3);
+   const bad=rows.filter(s=>field==='fatigue'?Number(s[field])>=cut:Number(s[field])<cut),good=rows.filter(s=>!bad.includes(s));
+   if(bad.length>=3&&good.length>=3){const delta=avg(good.map(s=>byId.get(s.id).value))-avg(bad.map(s=>byId.get(s.id).value));if(delta>=3)pairs.push({split,delta,n:rows.length})}
+  }
+  if(pairs.length){const p=pairs.sort((a,b)=>b.delta-a.delta)[0];add(65,label+' y rendimiento',splitName(p.split)+': diferencia media de '+fmt(p.delta)+' puntos IPS en '+p.n+' sesiones con datos válidos.',' '+action+' Es una asociación, no una causa demostrada.','Exploratoria')}
+ }
+ const series=new Map();
+ for(const s of ss)for(const e of s.exercises||[]){
+  const key=JSON.stringify([e.machineId,normExercise(e.name),normExercise(e.setup),normExercise(e.loadBasis)]);
+  const work=(e.sets||[]).filter(t=>t.type!=='warmup'&&valid(t.load,0,9999)&&valid(t.reps,1,1000));
+  if(!work.length)continue;
+  const arr=series.get(key)||[];arr.push({s,e,work});series.set(key,arr);
+ }
+ for(const arr of series.values()){
+  if(arr.length<2||!recent.includes(arr[arr.length-1].s))continue;
+  const a=arr[arr.length-2],b=arr[arr.length-1];
+  if(a.s.id===b.s.id)continue;
+  const x=a.work[0],y=b.work[0];
+  if(Number(x.load)===Number(y.load)&&Number(x.reps)===Number(y.reps)&&valid(x.rir,0,10)&&valid(y.rir,0,10)&&Number(y.rir)-Number(x.rir)>=1)add(45,'Más margen en '+b.e.name,'Primera serie: misma carga y repeticiones, RIR '+x.rir+' → '+y.rir+'.','Confirma la tendencia antes de subir la carga.','Orientativa');
+  if(arr.length>=4&&!normExercise(b.e.loadBasis).includes('asistencia')){
+   const last=arr.slice(-4),scores=last.map(z=>Math.max(...z.work.filter(t=>Number(t.reps)<=15).map(t=>Number(t.load)*(1+Number(t.reps)/30))));
+   if(scores.every(v=>Number.isFinite(v)&&v>0)&&Math.max(...scores)/Math.min(...scores)<=1.025)add(35,'Marca estable: '+b.e.name,'Cuatro exposiciones comparables con una variación inferior al 2,5 % en la mejor marca estimada.','Revisa técnica, RIR y descansos; no cambies el programa solo por esta señal.','Orientativa');
+  }
+ }
+ const restPairs=[];
+ for(const arr of series.values())for(const z of arr.filter(z=>recent.includes(z.s)))for(let i=1;i<z.work.length;i++){
+  const a=z.work[i-1],b=z.work[i];if(Number(a.load)>0&&Number(a.load)===Number(b.load)&&valid(a.rest,1,3600))restPairs.push({short:Number(a.rest)<90,drop:1-Number(b.reps)/Number(a.reps),key:JSON.stringify([z.e.machineId,normExercise(z.e.name),normExercise(z.e.setup),normExercise(z.e.loadBasis)])});
+ }
+ for(const key of new Set(restPairs.map(x=>x.key))){const rows=restPairs.filter(x=>x.key===key),a=rows.filter(x=>x.short),b=rows.filter(x=>!x.short);if(a.length>=4&&b.length>=4&&avg(a.map(x=>x.drop))-avg(b.map(x=>x.drop))>=.15){add(55,'Descansos entre series','En un mismo ejercicio, la caída media de repeticiones es mayor con pausas inferiores a 90 s ('+rows.length+' transiciones).','Prueba descansos más largos y compara series equivalentes.','Exploratoria');break}}
+ return out.sort((a,b)=>b.priority-a.priority);
+}
+function renderTrainingAnalysis(){
+ const root=$('trainingAnalysis');if(!root)return;
+ const items=trainingFeedback(data.sessions,data.profile);
+ const render=x=>'<article style="border-top:1px solid #34445a;padding:14px 0"><strong>'+escapeHtml(x.title)+'</strong><p style="margin:6px 0">'+escapeHtml(x.evidence)+'</p><p style="margin:6px 0;color:#67d2cb">'+escapeHtml(x.action)+'</p><span class="hint">'+escapeHtml(x.confidence)+'</span></article>';
+ root.innerHTML=items.length?items.slice(0,3).map(render).join('')+(items.length>3?'<details><summary>Más observaciones ('+(items.length-3)+')</summary>'+items.slice(3).map(render).join('')+'</details>':''):'<div class="empty"><b>Sin señales destacadas por ahora</b>Continúa registrando sesiones. La falta de datos no significa que todo esté bien ni que exista un problema.</div>';
+ root.innerHTML+='<details><summary>Cómo se analiza</summary><p class="hint">Solo datos registrados. Las asociaciones son exploratorias, no causales. Las comparaciones de marcas requieren el mismo equipo y ajustes. Los umbrales son orientativos, no diagnósticos. El IPS no cambia.</p></details>';
+}
+
+function renderProgress(){renderTrainingAnalysis();renderUnifiedPerformance();renderMusclePerformance();renderBodyProgress();renderWorkloadProgress();const hist=collectExerciseHistory(),sel=$('progressExercise');const old=sel.value;const entries=Object.entries(hist).sort((a,b)=>a[1][0].name.localeCompare(b[1][0].name));sel.innerHTML=entries.length?entries.map(([k,v])=>`<option value="${escapeHtml(k)}">${escapeHtml(v[0].name)} · ${escapeHtml(machineById(v[0].machineId).brand)}${v[0].setup?' · '+escapeHtml(v[0].setup):''}</option>`).join(''):'<option value="">Registra ejercicios primero</option>';if(entries.some(([k])=>k===old))sel.value=old;updateProgressChart();}
 function updateProgressChart(){const series=getSelectedSeries();let metric=$('progressMetric').value;if(series.length&&series[0].assisted&&metric==='e1rm'){$('progressMetric').value='reps';metric='reps';}drawChart($('progressChart'),series,metric);const vals=series.map(x=>metricVal(x,metric));$('bestMark').textContent=vals.length?fmt(Math.max(...vals))+(metric==='volume'?' kg':metric==='reps'?' reps':' kg'):'—';$('lastMark').textContent=vals.length?fmt(vals[vals.length-1])+(metric==='reps'?' reps':' kg'):'—';const delta=vals.length>1?changePct(vals[0],vals[vals.length-1]):null;$('changeMark').textContent=delta===null?'—':`${delta>0?'+':''}${fmt(delta)}%`;$('changeMark').style.color=delta===null?'var(--text)':delta>=0?'var(--green)':'var(--red)';renderInsights();}
 $('progressExercise').onchange=updateProgressChart;$('progressMetric').onchange=updateProgressChart;$('progressWindow').onchange=updateProgressChart;window.addEventListener('resize',()=>{if($('page-progress').classList.contains('active')){renderUnifiedPerformance();updateProgressChart();renderMusclePerformance();renderBodyProgress();renderWorkloadProgress()}});
 function renderInsights(){const key=$('progressExercise').value;const all=collectExerciseHistory()[key]||[];const x=all.slice(-4);const root=$('progressInsights');if(x.length<2){root.innerHTML='<div class="empty">Necesitas al menos dos exposiciones registradas del mismo ejercicio y equipo para comparar.</div>';return}const last=x[x.length-1],prev=x[x.length-2],pct=changePct(prev.best,last.best);let headline,body,tag;if(pct>2){headline='Tendencia positiva';tag='green';body=`La mejor serie registrada ha subido aproximadamente ${fmt(pct)}% en e1RM estimado respecto a la exposición anterior. Mantén el criterio técnico y confirma un RIR similar.`}else if(pct< -2){headline='Rendimiento a la baja';tag='orange';body=`La última exposición cae ${fmt(Math.abs(pct))}% respecto a la anterior. Una sesión aislada no implica pérdida de fuerza: revisa sueño, fatiga, orden del ejercicio, técnica y ajustes de máquina.`}else{headline='Rendimiento estable';tag='orange';body=`La variación entre las dos últimas exposiciones es pequeña (${fmt(pct)}%). Observa 2–3 sesiones más y utiliza progresión doble: primero suma repeticiones dentro del rango; después aumenta la carga mínima disponible.`}if(last.assisted){headline='Progresión en máquina asistida';tag='green';body=`La evolución se interpreta principalmente por repeticiones, no por 1RM estimado. En este tipo de máquina, normalmente una menor asistencia representa más carga efectiva; registra siempre la asistencia y las repeticiones con el mismo ajuste.`;}root.innerHTML=`<div class="card"><span class="tag ${tag}">${headline}</span><p style="font-size:12px;line-height:1.6;color:#c1cfe5">${body}</p></div><div class="card"><span class="tag">Calidad del dato</span><p style="font-size:12px;line-height:1.6;color:#c1cfe5">Se han encontrado ${all.length} exposiciones para este ejercicio. La comparación solo es razonable si mantienes máquina, ajustes, recorrido, técnica, convención de carga y proximidad al fallo similares. La torre de una marca no equivale a la de otra.</p></div>`;}
