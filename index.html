@@ -618,21 +618,25 @@ function drawSessionPerformance(canvas,points,ips=false,redraw=false){
  ctx.strokeStyle='#e6b65b';ctx.lineWidth=1.5;ctx.beginPath();prev=false;moving.forEach((v,i)=>{if(v===null){prev=false;return}if(prev)ctx.lineTo(x(i),y(v));else ctx.moveTo(x(i),y(v));prev=true});ctx.stroke();
 }
 const IPS_REFS={"Press de banca":1,"Press inclinado":0.85,"Press declinado":1.05,"Aperturas":0.36,"Cruces de poleas":0.38,"Fondos":1.05,"Flexiones":0.85,"Dominadas":1.05,"Jalón al pecho":0.85,"Remo":0.85,"Pullover":0.38,"Peso muerto":1.65,"Hiperextensiones":0.65,"Press militar":0.6,"Elevaciones laterales":0.22,"Elevaciones frontales":0.25,"Pájaros":0.22,"Face pull":0.35,"Remo al mentón":0.45,"Press Arnold":0.5,"Curl de bíceps":0.4,"Curl predicador":0.35,"Curl martillo":0.4,"Curl inclinado":0.34,"Curl concentrado":0.3,"Curl bayesiano":0.32,"Curl inverso":0.3,"Extensión de tríceps":0.42,"Extensión de tríceps tras nuca":0.38,"Extensión de tríceps por encima de la cabeza":0.38,"Extensión de tríceps unilateral":0.38,"Extensión de tríceps tumbado":0.4,"Press francés":0.4,"Press de banca cerrado":0.85,"Fondos de tríceps":1,"Patada de tríceps":0.2,"Sentadilla":1.25,"Sentadilla con potencia":1.25,"Prensa de piernas":2.2,"Extensión de cuádriceps":0.75,"Zancadas":0.65,"Step-up":0.6,"Sissy squat":0.8,"Curl femoral":0.65,"Peso muerto rumano":1.2,"Buenos días":0.65,"Pull-through":0.65,"Hip thrust":1.5,"Puente de glúteos":1,"Patada de glúteo":0.45,"Abducción de caderas":0.65,"Aducción de caderas":0.7,"Sentadilla sumo":1.1,"Elevación de gemelos":1.1,"Elevación de sóleo":0.65,"Tibiales":0.25,"Crunch abdominal":0.4,"Elevación de piernas":0.45,"Plancha":0.5,"Rueda abdominal":0.65,"Pallof press":0.25,"Rotación de tronco":0.35,"Encogimiento inverso":0.4,"Curl de muñeca":0.22,"Curl inverso de muñeca":0.16,"Paseo del granjero":0.85,"Agarre estático":0.85};
+const IPS_VARIANT_FACTORS={"Press de banca":[1,0.42,0.95,0.9,0.85],"Press inclinado":[1,0.42,0.95,0.9],"Press declinado":[1,0.42,0.95],"Aperturas":[0.5,0.45,0.65,0.6,1.1],"Cruces de poleas":[0.65,0.65,0.6],"Fondos":[1,1,1],"Flexiones":[1,0.85,1.1,0.95,1],"Dominadas":[1,0.98,1,1,1],"Jalón al pecho":[1,0.95,0.95,0.95,0.48],"Remo":[1,1.1,0.45,0.45,1,0.95,1,0.48,0.9],"Pullover":[1,0.85,1.1],"Peso muerto":[1,1.03,0.8,1.05],"Hiperextensiones":[1,1,1],"Press militar":[1,0.95,0.42,0.95,0.95],"Elevaciones laterales":[0.5,0.28,0.28,0.85],"Elevaciones frontales":[0.5,1,0.85,0.55],"Pájaros":[0.5,0.95,0.35],"Face pull":[1,0.95],"Remo al mentón":[1,0.45,0.85],"Press Arnold":[0.5],"Curl de bíceps":[1,0.95,0.45,0.45,0.85,0.75,0.9,0.95],"Curl predicador":[1,0.45,0.95,0.8],"Curl martillo":[0.5,0.85,0.48],"Curl inclinado":[0.5],"Curl concentrado":[0.5],"Curl bayesiano":[0.4],"Curl inverso":[1,1,0.8],"Extensión de tríceps":[1,1.05,1.05,0.45,0.9,0.95,1.1],"Extensión de tríceps tras nuca":[0.85,0.85,0.9,1,0.45],"Extensión de tríceps por encima de la cabeza":[0.85,0.85,0.9,1,0.45,1],"Extensión de tríceps unilateral":[0.5,0.45,0.5],"Extensión de tríceps tumbado":[1,1,0.45,0.85],"Press francés":[1,0.45,0.85],"Press de banca cerrado":[1,0.95],"Fondos de tríceps":[1,0.65,1],"Patada de tríceps":[0.5,0.4],"Sentadilla":[1,0.8,0.95,0.45,1.25,0.25,0.55,1],"Sentadilla con potencia":[1,1],"Prensa de piernas":[1,0.75,0.8,0.45],"Extensión de cuádriceps":[1,0.45],"Zancadas":[0.45,1,0.95,0.45],"Step-up":[0.45,1],"Sissy squat":[1,1],"Curl femoral":[1,0.9,0.45,1,1],"Peso muerto rumano":[1,0.45,0.95],"Buenos días":[1,0.95],"Pull-through":[1],"Hip thrust":[1,0.95,1,0.45],"Puente de glúteos":[1,1],"Patada de glúteo":[0.75,1],"Abducción de caderas":[1,0.4,1],"Aducción de caderas":[1,0.4],"Sentadilla sumo":[0.5,1,0.95],"Elevación de gemelos":[1,0.65,1.1,1.2,0.95,0.35],"Elevación de sóleo":[1,1.1],"Tibiales":[1,1],"Crunch abdominal":[1,1,0.85],"Elevación de piernas":[1,1,1],"Plancha":[1,1,1],"Rueda abdominal":[1,1.3],"Pallof press":[1,1],"Rotación de tronco":[1,1.1],"Encogimiento inverso":[1,1],"Curl de muñeca":[1,0.45,0.8],"Curl inverso de muñeca":[1,0.45],"Paseo del granjero":[0.5,1],"Agarre estático":[1,0.5]};
 function ipsStandard(e){
- const n=normExercise(e.name),exact=EXERCISE_CATALOG.find(x=>normExercise(x.name)===n);
+ const n=normExercise(e.name),basis=normExercise(e.loadBasis);
+ const exact=EXERCISE_CATALOG.find(x=>normExercise(x.name)===n);
  const base=exact?.base||Object.keys(IPS_REFS).sort((a,b)=>b.length-a.length).find(x=>n.includes(normExercise(x)))||(/curl.*arana|curl.*biceps/.test(n)?'Curl de bíceps':/jalon/.test(n)?'Jalón al pecho':/triceps/.test(n)?'Extensión de tríceps':/gemelo/.test(n)?'Elevación de gemelos':null);
  if(!base)return null;
- let ref=IPS_REFS[base],v=normExercise(exact?.variant||n);
- if(/inclinado|arana|predicador/.test(v)&&base==='Curl de bíceps')ref*=.85;
- if(/frontal/.test(v)&&base==='Sentadilla')ref*=.8;
- if(/goblet|bulgara/.test(v)&&base==='Sentadilla')ref*=.55;
- if(/hack/.test(v)&&base==='Sentadilla')ref*=1.25;
- if(/horizontal/.test(v)&&base==='Prensa de piernas')ref*=.75;
- if(/vertical/.test(v)&&base==='Prensa de piernas')ref*=.8;
- if(/mancuerna/.test(v)&&/press|remo|peso muerto/i.test(base))ref*=.85;
- if(/unilateral/.test(v)&&/prensa|extension de cuadriceps|curl femoral|hip thrust/i.test(base))ref*=.85;
- if(/banda|fitball|plancha|paseo del granjero|agarre estatico/.test(n))return {ref,base,unsupported:true};
- return {ref,base,exact:!!exact};
+ const variants=EXERCISE_CATALOG.filter(x=>x.base===base);
+ const equipment=/polea|cable/.test(n)?'polea':/mancuerna/.test(n)||basis.includes('mancuerna')?'mancuerna':/multipower/.test(n)?'multipower':/maquina/.test(n)?'maquina':'';
+ const unilateral=/unilateral|alterno|una mano|individual/.test(n);
+ let match=exact;
+ if(!match&&equipment){const candidates=variants.filter(x=>normExercise(x.variant).includes(equipment));match=candidates.find(x=>unilateral===/unilateral|alterno|individual/.test(normExercise(x.variant)))||candidates[0]}
+ if(!match&&variants.length===1)match=variants[0];
+ let factor=match?IPS_VARIANT_FACTORS[base][variants.indexOf(match)]:1;
+ if(!match&&equipment)return null;
+ if(/banda|fitball|plancha|paseo del granjero|agarre estatico/.test(n))return {unsupported:true};
+ // Factors are reference loads in the variant's usual logging convention.
+ // Per-side plate loading is converted to total plates, not cable or dumbbell loads.
+ if(basis.includes('por lado')&&!/mancuerna|polea|cable/.test(n)&&!unilateral)factor/=2;
+ return {ref:IPS_REFS[base]*factor,base,exact:!!exact};
 }
 function ipsExercise(e,s,profile){
  const standard=ipsStandard(e);if(!standard||standard.unsupported)return null;
@@ -651,7 +655,7 @@ function ipsExercise(e,s,profile){
   let effective=load;
   if(assisted)effective=Math.max(0,bw-load);
   else if(body){const fraction=/flexiones/.test(n)?.65:/hiperextensiones|encogimiento inverso|elevacion de piernas/.test(n)?.45:/rueda abdominal/.test(n)?.65:1;effective=bw*fraction+(basis==='peso corporal'&&load>=bw*.8&&load<=bw*1.2?0:load);}
-  else if(dumb||basis.includes('por lado')||single)effective=load*2;
+  // Variant reference already uses the corresponding load convention.
   const ratio=effective*(1+Math.min(reps,30)/30)/ref;
   const score=Math.max(0,Math.min(100,100*ratio/(1+ratio)));
   if(!best||score>best.value)best={value:score,load,reps,estimated:!standard.exact||/torre|maquina|polea|asist/.test(basis+' '+n)};
