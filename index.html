@@ -17,10 +17,10 @@
 /* IRONLOG 2.0 — visual refinements */
 :root{--accent:#82aaff;--accent2:#59d9cb;--surface:#121d32}
 .brandmark{position:relative;overflow:hidden;background:linear-gradient(145deg,#8bb2ff 0%,#58d9cb 100%);box-shadow:0 9px 26px #477cc755}
-.brandmark:before,.brandmark:after{content:"";position:absolute;background:#0b1730;border-radius:3px;opacity:.92}
-.brandmark:before{width:4px;height:20px;left:10px;top:9px;box-shadow:5px 0 0 #0b1730,15px 0 0 #0b1730,20px 0 0 #0b1730}
-.brandmark:after{width:19px;height:4px;left:9px;top:17px;transform:rotate(-23deg);border-radius:5px}
-.brandmark span{position:relative;z-index:2;font-size:0}
+
+
+
+
 .page.active{animation:pageIn .24s ease both}
 @keyframes pageIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
@@ -92,12 +92,13 @@ button,input,select,textarea{touch-action:manipulation}summary{cursor:pointer;pa
 @media(max-width:760px){.main{padding:16px 12px calc(180px + env(safe-area-inset-bottom))}.exercise-card{padding:12px}.exercise-card-head{flex-wrap:wrap}.set-main{gap:8px}.set-main input{padding:10px 6px}.topbar{flex-wrap:wrap}.topright{margin-left:auto}.sectionhead{flex-wrap:wrap}.session-savebar{position:fixed;left:12px;right:12px;bottom:calc(74px + env(safe-area-inset-bottom));padding:12px}.session-savebar>.toolbar{display:grid;grid-template-columns:1fr 1fr;width:100%}.session-savebar>.toolbar button{padding:10px 8px}.session-savebar>div:first-child{display:none}.mobile-nav{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(4,1fr);padding:7px 6px calc(7px + env(safe-area-inset-bottom));background:#0c1729f5;border-top:1px solid #365073;z-index:20;backdrop-filter:blur(12px)}.mobile-nav button{min-height:48px;border:0;border-radius:10px;color:#a5b8d3;background:transparent;font-size:12px;font-weight:700}.mobile-nav button[aria-current=page]{background:#214354;color:#92f1e0}.toast{bottom:160px;right:12px}.rest-clock{bottom:calc(151px + env(safe-area-inset-bottom));right:12px}.workoutrow{flex-wrap:wrap}.rowright{white-space:normal}.modalback{padding:8px}.modal{max-height:92dvh;padding:16px}.account-gate{padding:12px}.account-item{flex-wrap:wrap}.session-types{gap:8px}.session-type{min-height:64px}.session-type .daydot{flex-shrink:0}.sidebar{padding-bottom:100px;overflow:auto}.session-start-foot .quick-repeat{width:100%}.session-start-foot .btn{width:100%}.chartbox{max-width:100%}}
 @media(max-width:360px){.set-main{grid-template-columns:1fr 1fr}.set-main>.field:last-child{grid-column:1/-1}}
 
-.exercise-results{max-height:48vh;overflow-y:auto;margin-top:10px;display:flex;flex-direction:column;gap:5px}.exercise-result{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:12px;padding:12px;border:1px solid var(--border,#444);border-radius:10px;background:transparent;color:inherit;font:inherit;cursor:pointer}.exercise-result small{opacity:.65;font-size:11px}.exercise-result:active,.exercise-result.selected{outline:2px solid currentColor}#exerciseAdvanced{margin-top:12px}#exerciseAdvanced .field{margin-top:10px}@media(max-width:600px){.exercise-results{max-height:45vh}.set-main{grid-template-columns:repeat(2,minmax(0,1fr))}}<style>.mobile-nav{display:none!important}.sidebar-backdrop{display:none}.sidebar-close{display:none}@media(max-width:760px){.sidebar-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.58);z-index:29}.sidebar-backdrop.visible{display:block}.sidebar{z-index:30}.sidebar .brand{display:flex;align-items:center}.sidebar-close{display:inline-flex;margin-left:auto;font-size:24px;line-height:1;min-width:38px;justify-content:center}.main{padding-bottom:38px}.toast{bottom:24px}.rest-clock{bottom:18px}}</style>
+.exercise-results{max-height:48vh;overflow-y:auto;margin-top:10px;display:flex;flex-direction:column;gap:5px}.exercise-result{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:12px;padding:12px;border:1px solid var(--border,#444);border-radius:10px;background:transparent;color:inherit;font:inherit;cursor:pointer}.exercise-result small{opacity:.65;font-size:11px}.exercise-result:active,.exercise-result.selected{outline:2px solid currentColor}#exerciseAdvanced{margin-top:12px}#exerciseAdvanced .field{margin-top:10px}@media(max-width:600px){.exercise-results{max-height:45vh}.set-main{grid-template-columns:repeat(2,minmax(0,1fr))}}<style>.mobile-nav{display:none!important}.sidebar-backdrop{display:none}.sidebar-close{display:none}@media(max-width:760px){.sidebar-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.58);z-index:29}.sidebar-backdrop.visible{display:block}.sidebar{z-index:30}.sidebar .brand{display:flex;align-items:center}.sidebar-close{display:inline-flex;margin-left:auto;font-size:24px;line-height:1;min-width:38px;justify-content:center}.main{padding-bottom:38px}.toast{bottom:24px}.rest-clock{bottom:18px}}.brandmark{background:#0b1020;flex-shrink:0;overflow:hidden}.brandmark img{display:block;width:100%;height:100%;object-fit:contain;border-radius:inherit}
+</style>
 </head>
 <body>
 <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div><div class="rest-clock" id="restClock" hidden role="region" aria-label="Temporizador de descanso"><output id="restOutput">2:00</output><button class="btn ghost tiny" id="restMore">+30 s</button><button class="btn ghost tiny" id="restStop" aria-label="Cerrar descanso">×</button></div><div class="app">
 <aside class="sidebar" id="sidebar">
-  <div class="brand"><div class="brandmark"><img src="ironlog-icon.svg" alt="" width="38" height="38" style="border-radius:10px;display:block"></div><div><strong>IRONLOG</strong><small>TRAINING INTELLIGENCE</small></div><button type="button" class="btn ghost sidebar-close" id="sidebarClose" aria-label="Cerrar menú">×</button></div>
+  <div class="brand"><div class="brandmark"><img src="ironlog-icon.svg?v=2" alt="" aria-hidden="true"></div><div><strong>IRONLOG</strong><small>TRAINING INTELLIGENCE</small></div><button type="button" class="btn ghost sidebar-close" id="sidebarClose" aria-label="Cerrar menú">×</button></div>
   <div><div class="navlabel">ENTRENAMIENTO</div><nav class="nav">
     <button class="active" data-page="dashboard"><span class="ico">◈</span>Resumen</button>
     <button data-page="log"><span class="ico">＋</span>Registrar sesión</button>
@@ -263,7 +264,7 @@ button,input,select,textarea{touch-action:manipulation}summary{cursor:pointer;pa
 </div>
 <div class="account-gate" id="accountGate">
   <div class="account-panel">
-    <div class="account-brand"><div class="brandmark"><span>IRON</span></div><div><strong>IRONLOG</strong><small>TRAINING INTELLIGENCE · 2.1.3</small></div></div>
+    <div class="account-brand"><div class="brandmark"><img src="ironlog-icon.svg?v=2" alt="" aria-hidden="true"></div><div><strong>IRONLOG</strong><small>TRAINING INTELLIGENCE · 2.1.3</small></div></div>
     <div id="accountView"></div>
   </div>
 </div>
