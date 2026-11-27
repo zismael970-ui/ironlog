@@ -194,7 +194,7 @@ button,input,select,textarea{touch-action:manipulation}summary{cursor:pointer;pa
     <div class="card analytics-section" id="unifiedPerformance"><div class="chart-card-head"><div><div class="eyebrow">PROGRESO PERSONAL</div><h2>Tu rendimiento</h2><p>Una sola gráfica para explorar regiones y músculos. IPS: estándares internos estimados. También puedes consultar tu evolución personal.</p></div></div>
 <div class="field"><label>Modo de rendimiento</label><select id="ipsMode"><option value="ips">Estandarizado · IPS</option><option value="personal">Personal · base 100</option></select></div><div class="formgrid two" style="margin-top:14px"><div class="field"><label>Región</label><select id="unifiedRegion"><option>Global</option><option>Pierna</option><option>Tirón</option><option>Empuje</option></select></div><div class="field"><label>Detalle</label><select id="unifiedTarget"></select></div></div>
 <div class="analytics-mini-grid" style="margin-top:12px"><div class="analytics-mini"><div class="statlabel" id="ipsLabel">IPS / 100</div><div class="statvalue" id="unifiedValue">—</div><div class="statnote" id="unifiedChange">Sin referencia</div></div><div class="analytics-mini"><div class="statlabel">Cobertura</div><div class="statvalue" id="unifiedCoverage">—</div><div class="statnote" id="unifiedCoverageNote">Sin datos comparables</div></div></div>
-<div class="chartbox" id="unifiedChartWrap" hidden><canvas id="unifiedChart"></canvas></div><p class="chart-empty-note" id="unifiedNote"></p><p class="hint">Azul: sesión · Amarillo: media móvil de 3 sesiones · Línea discontinua: referencia 100 · Punto gris: referencia inicial · Cuadrado gris: sin datos</p><details><summary>Detalle de todas las sesiones</summary><div id="unifiedSessionDetails"></div></details>
+<div class="chartbox" id="unifiedChartWrap" hidden><canvas id="unifiedChart"></canvas></div><p class="chart-empty-note" id="unifiedNote"></p><div id="ipsRankLegend" style="display:flex;flex-wrap:wrap;gap:8px;margin:8px 0"><span style="color:#dc6262;font-size:12px;border:1px solid #dc6262;border-radius:8px;padding:4px 7px">Hierro 0–19</span><span style="color:#b77c48;font-size:12px;border:1px solid #b77c48;border-radius:8px;padding:4px 7px">Bronce 20–39</span><span style="color:#9ca9bb;font-size:12px;border:1px solid #9ca9bb;border-radius:8px;padding:4px 7px">Plata 40–59</span><span style="color:#d8b43e;font-size:12px;border:1px solid #d8b43e;border-radius:8px;padding:4px 7px">Oro 60–74</span><span style="color:#37b99b;font-size:12px;border:1px solid #37b99b;border-radius:8px;padding:4px 7px">Platino 75–89</span><span style="color:#479de8;font-size:12px;border:1px solid #479de8;border-radius:8px;padding:4px 7px">Diamante 90–97</span><span style="color:#ad79e8;font-size:12px;border:1px solid #ad79e8;border-radius:8px;padding:4px 7px">Maestro 98–100</span></div><p class="hint">Puntos: sesiones · Amarillo: media móvil de 3 sesiones · Línea discontinua: 50 IPS o 100 personal · Cuadrado gris: sin datos</p><details><summary>Detalle de todas las sesiones</summary><div id="unifiedSessionDetails"></div></details>
 <details><summary>Ver un ejercicio concreto</summary><div class="formgrid two" style="margin-top:12px"><div class="field"><label>Ejercicio</label><select id="unifiedExercise"></select></div><div class="field"><label>Medida</label><select id="unifiedExerciseMetric"><option value="ips">IPS estandarizado</option><option value="normalized">Rendimiento normalizado (base 100)</option><option value="load">Carga</option><option value="reps">Repeticiones</option><option value="volume">Volumen</option></select></div></div><div class="chartbox"><canvas id="unifiedExerciseChart"></canvas></div></details>
 <details><summary>Cómo se interpreta</summary><p class="hint">Cada ejercicio se compara consigo mismo (máquina y ajustes iguales). Primero se promedian ejercicios por músculo y después músculos por región para evitar que uno domine por tener más ejercicios. Los movimientos multiarticulares se asignan a una región principal. Los ejercicios nuevos puntúan 100; la cobertura indica cuántos tienen referencia anterior. La carga y repeticiones se combinan mediante una estimación tipo Epley (orientativa, especialmente en series largas). En peso corporal y asistencia se usa el peso registrado cuando existe; sin él la asistencia conserva una referencia neutra de 100, sin inferir mejoras. No se mezclan equipos ni convenciones de carga. El índice es descriptivo, no una medición directa de hipertrofia ni de fuerza máxima. El RIR y otras variables opcionales no son necesarios.</p></details></div><div class="card analytics-section" id="musclePerformancePanel" style="display:none">
       <div class="chart-card-head"><div><div class="eyebrow">TU EVOLUCIÓN</div><h2 style="margin-top:5px">Rendimiento por músculo</h2><p>Compara tu evolución aunque cambies de ejercicio, sin mezclar kilos de máquinas distintas.</p></div></div>
@@ -560,19 +560,45 @@ function unifiedMuscle(e){
  const g=muscleGroupForExercise(e);
  return g==='Core'?null:g;
 }
-function drawSessionPerformance(canvas,points,ips=false){
+const IPS_RANKS=[[0,20,"Hierro","#dc6262"],[20,40,"Bronce","#b77c48"],[40,60,"Plata","#9ca9bb"],[60,75,"Oro","#d8b43e"],[75,90,"Platino","#37b99b"],[90,98,"Diamante","#479de8"],[98,100,"Maestro","#ad79e8"]];
+function ipsRank(v){return IPS_RANKS.find(r=>v>=r[0]&&(v<r[1]||r[1]===100))||IPS_RANKS[0]}
+const ipsChartState=new WeakMap();
+function drawSessionPerformance(canvas,points,ips=false,redraw=false){
+ let state=ipsChartState.get(canvas);
+ if(!state){
+  const controls=document.createElement('div');controls.className='toolbar';controls.style.cssText='display:flex;flex-wrap:wrap;gap:8px;margin:8px 0;align-items:center';
+  controls.innerHTML='<label>Sesiones <select><option value="0">Todas</option><option value="5">Últimas 5</option><option value="10">Últimas 10</option><option value="20">Últimas 20</option><option value="50">Últimas 50</option></select></label><button type="button" class="btn ghost">Anterior</button><button type="button" class="btn ghost">Siguiente</button><label><input type="checkbox"> Ampliar eje vertical</label><button type="button" class="btn ghost">Restablecer</button><span class="hint"></span>';
+  canvas.parentElement.before(controls);
+  const sel=controls.querySelector('select'),check=controls.querySelector('input'),buttons=controls.querySelectorAll('button'),info=controls.querySelector('span');
+  state={controls,sel,check,buttons,info,offset:0,points:[],ips:false};ipsChartState.set(canvas,state);
+  const paint=()=>drawSessionPerformance(canvas,state.points,state.ips,true);
+  sel.onchange=()=>{state.offset=0;paint()};check.onchange=paint;
+  buttons[0].onclick=()=>{state.offset=Math.min(Math.max(0,state.points.length-(+sel.value||state.points.length)),state.offset+(+sel.value||state.points.length));paint()};
+  buttons[1].onclick=()=>{state.offset=Math.max(0,state.offset-(+sel.value||state.points.length));paint()};
+  buttons[2].onclick=()=>{sel.value='0';check.checked=false;state.offset=0;paint()};
+ }
+ state.points=points;state.ips=ips;state.controls.hidden=false;
+ const total=points.length,n=+state.sel.value||total;
+ state.offset=Math.min(state.offset,Math.max(0,total-n));
+ const end=total-state.offset,start=Math.max(0,end-n);
+ points=points.slice(start,end);
+ state.buttons[0].disabled=start===0;state.buttons[1].disabled=state.offset===0;
+ state.info.textContent=total?(start+1)+'–'+end+' / '+total:'Sin sesiones';
+
  const rect=canvas.getBoundingClientRect(),dpr=window.devicePixelRatio||1,w=Math.max(280,rect.width),h=Math.max(150,rect.height);
  canvas.width=w*dpr;canvas.height=h*dpr;const ctx=canvas.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);
  const vals=points.filter(p=>p.value!==null).map(p=>p.value).concat(ips?[0,100]:[100]);
  let min=Math.min(...vals),max=Math.max(...vals);const spread=Math.max(3,(max-min)*.15);min=ips?0:min-spread;max=ips?100:max+spread;
+ if(state.check.checked){const visible=points.filter(p=>Number.isFinite(p.value)).map(p=>p.value);if(visible.length){const lo=Math.min(...visible),hi=Math.max(...visible),pad=Math.max(1,(hi-lo)*.2);min=ips?Math.max(0,lo-pad):lo-pad;max=ips?Math.min(100,hi+pad):hi+pad}}
  const l=45,r=16,t=18,b=32,x=i=>l+(points.length===1?0:i*(w-l-r)/(points.length-1)),y=v=>t+(max-v)*(h-t-b)/(max-min);
+ if(ips){for(const [lo,hi,name,color] of IPS_RANKS){const a=Math.max(min,lo),z=Math.min(max,hi);if(z<=a)continue;ctx.fillStyle=color+'26';ctx.fillRect(l,y(z),w-l-r,y(a)-y(z));ctx.fillStyle=color;ctx.font='10px system-ui';ctx.textAlign='right';if(y(a)-y(z)>16)ctx.fillText(name,w-r-5,(y(a)+y(z))/2+3)}}
  ctx.font='10px system-ui';ctx.textAlign='right';ctx.fillStyle='#91a4c4';ctx.strokeStyle='#293c5d';
  for(let i=0;i<4;i++){const v=min+(max-min)*i/3;ctx.beginPath();ctx.moveTo(l,y(v));ctx.lineTo(w-r,y(v));ctx.stroke();ctx.fillText(fmt(v),l-5,y(v)+3)}
- ctx.save();ctx.setLineDash([5,4]);ctx.strokeStyle='#91a4c4';ctx.beginPath();ctx.moveTo(l,y(ips?50:100));ctx.lineTo(w-r,y(ips?50:100));ctx.stroke();ctx.restore();
+ if((ips?50:100)>=min&&(ips?50:100)<=max){ctx.save();ctx.setLineDash([5,4]);ctx.strokeStyle='#91a4c4';ctx.beginPath();ctx.moveTo(l,y(ips?50:100));ctx.lineTo(w-r,y(ips?50:100));ctx.stroke();ctx.restore();}
  ctx.strokeStyle='#5ed7cb';ctx.lineWidth=2;ctx.beginPath();let prev=false;
  points.forEach((p,i)=>{if(p.value===null){prev=false;return}if(prev)ctx.lineTo(x(i),y(p.value));else ctx.moveTo(x(i),y(p.value));prev=true});ctx.stroke();
  const step=Math.max(1,Math.ceil(points.length/Math.max(2,Math.floor((w-l-r)/55))));
- points.forEach((p,i)=>{if(p.value!==null){ctx.beginPath();ctx.arc(x(i),y(p.value),3.5,0,Math.PI*2);ctx.fillStyle=p.isReference?'#91a4c4':'#8cb2ff';ctx.fill()}else{ctx.fillStyle='#91a4c4';ctx.fillRect(x(i)-2,h-b-2,4,4)}if(i%step===0||i===points.length-1){ctx.fillStyle='#91a4c4';ctx.textAlign='center';ctx.fillText(p.date.slice(5),x(i),h-10)}});
+ points.forEach((p,i)=>{if(p.value!==null){ctx.beginPath();ctx.arc(x(i),y(p.value),3.5,0,Math.PI*2);ctx.fillStyle=ips?ipsRank(p.value)[3]:p.isReference?'#91a4c4':'#8cb2ff';ctx.fill()}else{ctx.fillStyle='#91a4c4';ctx.fillRect(x(i)-2,h-b-2,4,4)}if(i%step===0||i===points.length-1){ctx.fillStyle='#91a4c4';ctx.textAlign='center';ctx.fillText(p.date.slice(5),x(i),h-10)}});
  const moving=points.map((p,i)=>{if(p.value===null)return null;const a=points.slice(Math.max(0,i-2),i+1).filter(q=>q.value!==null);return a.reduce((s,q)=>s+q.value,0)/a.length});
  ctx.strokeStyle='#e6b65b';ctx.lineWidth=1.5;ctx.beginPath();prev=false;moving.forEach((v,i)=>{if(v===null){prev=false;return}if(prev)ctx.lineTo(x(i),y(v));else ctx.moveTo(x(i),y(v));prev=true});ctx.stroke();
 }
@@ -681,12 +707,14 @@ function renderUnifiedPerformance(){
  $('unifiedChartWrap').hidden=!points.length;
  $('unifiedValue').textContent=last?fmt(last.value):'—';
  $('ipsLabel').textContent=ips?'IPS / 100':'Índice personal';
- $('unifiedChange').textContent=ips?(last?ipsLevel(last.value)+' · estimación interna':'Sin datos válidos'):last?(last.isReference?'Referencia inicial, no demuestra progreso':(last.value>=100?'+':'')+fmt(last.value-100)+' puntos vs. referencias personales'):'Sin datos válidos';
+ $('unifiedValue').style.color=ips&&last?ipsRank(last.value)[3]:'';
+ $('ipsRankLegend').hidden=!ips;
+ $('unifiedChange').textContent=ips?(last?ipsRank(last.value)[2]+' · '+ipsLevel(last.value)+' · estimación interna':'Sin datos válidos'):last?(last.isReference?'Referencia inicial, no demuestra progreso':(last.value>=100?'+':'')+fmt(last.value-100)+' puntos vs. referencias personales'):'Sin datos válidos';
  $('unifiedCoverage').textContent=last?last.compared.length+'/'+last.rows.length:'—';
  $('unifiedCoverageNote').textContent=ips?'ejercicios con IPS calculable':'ejercicios con referencia anterior';
  $('unifiedNote').textContent=ips?valid.length+' de '+points.length+' sesiones con IPS. Escala interna estimada, no percentil. Máquinas y variantes pueden diferir. Línea discontinua: 50.':valid.length+' de '+points.length+' sesiones con puntuación. Los ejercicios nuevos entran con 100 puntos; una cobertura baja limita la comparación.';
  if(points.length)drawSessionPerformance($('unifiedChart'),points,ips);
- $('unifiedSessionDetails').innerHTML=points.slice().reverse().map(p=>'<details><summary>'+escapeHtml(dateFmt(p.date))+' · '+(p.value===null?'Sin datos':fmt(p.value)+' puntos')+' · '+p.compared.length+'/'+p.rows.length+' comparados</summary><p class="hint">Índice de ejercicios con histórico: '+(ips?'No aplica en IPS':p.comparableValue===null?'Sin comparación válida':fmt(p.comparableValue)+' puntos')+'</p><p class="hint">'+p.rows.map(e=>escapeHtml(e.name)+': '+(ips?(e.value===null?'Sin estándar calculable':fmt(e.value)+' IPS · '+ipsLevel(e.value)):e.mode==='assisted-proxy'?'Sin peso corporal: referencia neutra, no comparable':fmt(e.value)+' puntos'+(e.isReference?' (referencia inicial)':''))+' · '+fmt(e.load)+' kg × '+fmt(e.reps)).join('<br>')+'</p></details>').join('');
+ $('unifiedSessionDetails').innerHTML=points.slice().reverse().map(p=>'<details><summary>'+escapeHtml(dateFmt(p.date))+' · '+(p.value===null?'Sin datos':fmt(p.value)+' puntos')+' · '+p.compared.length+'/'+p.rows.length+' comparados</summary><p class="hint">Índice de ejercicios con histórico: '+(ips?'No aplica en IPS':p.comparableValue===null?'Sin comparación válida':fmt(p.comparableValue)+' puntos')+'</p><p class="hint">'+p.rows.map(e=>escapeHtml(e.name)+': '+(ips?(e.value===null?'Sin estándar calculable':fmt(e.value)+' IPS · '+ipsRank(e.value)[2]):e.mode==='assisted-proxy'?'Sin peso corporal: referencia neutra, no comparable':fmt(e.value)+' puntos'+(e.isReference?' (referencia inicial)':''))+' · '+fmt(e.load)+' kg × '+fmt(e.reps)).join('<br>')+'</p></details>').join('');
  const exercise=$('unifiedExercise'),previous=exercise.value;
  const entries=Object.entries(history).sort((a,b)=>a[1][0].name.localeCompare(b[1][0].name));
  exercise.innerHTML=entries.map(([key,x])=>'<option value="'+escapeHtml(key)+'">'+escapeHtml(x[0].name+' · '+x[0].loadBasis+' · '+x[0].machineId+(x[0].setup?' · '+x[0].setup:''))+'</option>').join('');
