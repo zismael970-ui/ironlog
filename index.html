@@ -196,7 +196,7 @@ button,input,select,textarea{touch-action:manipulation}summary{cursor:pointer;pa
 <div class="analytics-mini-grid" style="margin-top:12px"><div class="analytics-mini"><div class="statlabel">Índice personal</div><div class="statvalue" id="unifiedValue">—</div><div class="statnote" id="unifiedChange">Sin referencia</div></div><div class="analytics-mini"><div class="statlabel">Cobertura</div><div class="statvalue" id="unifiedCoverage">—</div><div class="statnote" id="unifiedCoverageNote">Sin datos comparables</div></div></div>
 <div class="chartbox" id="unifiedChartWrap" hidden><canvas id="unifiedChart"></canvas></div><p class="chart-empty-note" id="unifiedNote"></p><p class="hint">Azul: sesión · Amarillo: media móvil de 3 sesiones · Línea discontinua: referencia 100 · Punto gris: referencia inicial · Cuadrado gris: sin datos</p><details><summary>Detalle de todas las sesiones</summary><div id="unifiedSessionDetails"></div></details>
 <details><summary>Ver un ejercicio concreto</summary><div class="formgrid two" style="margin-top:12px"><div class="field"><label>Ejercicio</label><select id="unifiedExercise"></select></div><div class="field"><label>Medida</label><select id="unifiedExerciseMetric"><option value="normalized">Rendimiento normalizado (base 100)</option><option value="load">Carga</option><option value="reps">Repeticiones</option><option value="volume">Volumen</option></select></div></div><div class="chartbox"><canvas id="unifiedExerciseChart"></canvas></div></details>
-<details><summary>Cómo se interpreta</summary><p class="hint">Cada ejercicio se compara consigo mismo (máquina y ajustes iguales). Primero se promedian ejercicios por músculo y después músculos por región para evitar que uno domine por tener más ejercicios. Los movimientos multiarticulares se asignan a una región principal. Los ejercicios nuevos puntúan 100; la cobertura indica cuántos tienen referencia anterior. La carga y repeticiones se combinan mediante una estimación tipo Epley (orientativa, especialmente en series largas). En peso corporal y asistencia se usa el peso registrado cuando existe; sin él se usan indicadores relativos separados. No se mezclan equipos ni convenciones de carga. El índice es descriptivo, no una medición directa de hipertrofia ni de fuerza máxima. El RIR y otras variables opcionales no son necesarios.</p></details></div><div class="card analytics-section" id="musclePerformancePanel" style="display:none">
+<details><summary>Cómo se interpreta</summary><p class="hint">Cada ejercicio se compara consigo mismo (máquina y ajustes iguales). Primero se promedian ejercicios por músculo y después músculos por región para evitar que uno domine por tener más ejercicios. Los movimientos multiarticulares se asignan a una región principal. Los ejercicios nuevos puntúan 100; la cobertura indica cuántos tienen referencia anterior. La carga y repeticiones se combinan mediante una estimación tipo Epley (orientativa, especialmente en series largas). En peso corporal y asistencia se usa el peso registrado cuando existe; sin él la asistencia conserva una referencia neutra de 100, sin inferir mejoras. No se mezclan equipos ni convenciones de carga. El índice es descriptivo, no una medición directa de hipertrofia ni de fuerza máxima. El RIR y otras variables opcionales no son necesarios.</p></details></div><div class="card analytics-section" id="musclePerformancePanel" style="display:none">
       <div class="chart-card-head"><div><div class="eyebrow">TU EVOLUCIÓN</div><h2 style="margin-top:5px">Rendimiento por músculo</h2><p>Compara tu evolución aunque cambies de ejercicio, sin mezclar kilos de máquinas distintas.</p></div></div>
       <div class="formgrid two" style="margin-top:14px"><div class="field"><label>Grupo muscular</label><select id="musclePerformanceGroup"></select></div><div class="field"><label>Ver</label><select id="musclePerformanceMode"><option value="relative">Evolución relativa</option><option value="absolute">Fuerza por ejercicio</option><option value="compare">Comparación externa (pendiente)</option></select></div></div>
       <div class="analytics-mini-grid" style="margin-top:12px"><div class="analytics-mini"><div class="statlabel">Evolución personal</div><div class="statvalue" id="musclePerformanceValue">—</div><div class="statnote" id="musclePerformanceChange">Sin referencia</div></div><div class="analytics-mini"><div class="statlabel">Fiabilidad</div><div class="statvalue" id="musclePerformanceTrust">—</div><div class="statnote" id="musclePerformanceCount">Historial insuficiente</div></div></div>
@@ -552,8 +552,8 @@ function unifiedMuscle(e){
  if(/gluteo|hip thrust|abduccion|puente de cadera/.test(n))return 'Glúteos';
  if(/sentadilla|prensa|extension de cuadriceps|extension de pierna|zancada|hack squat/.test(n))return 'Cuádriceps';
  if(/press frances|triceps|extension de codo|fondos de triceps/.test(n))return 'Tríceps';
- if(/curl|biceps|predicador/.test(n))return 'Bíceps';
  if(/antebrazo|muneca|farmer/.test(n))return 'Antebrazo';
+ if(/curl|biceps|predicador/.test(n))return 'Bíceps';
  if(/elevacion lateral|deltoide|press militar|hombro|face pull|pajaro/.test(n))return 'Hombros';
  if(/press banca|press inclinado|press declinado|pecho|pectoral|apertura|cruce de poleas|flexion|fondos/.test(n))return 'Pecho';
  if(/remo|jalon|dominada|dorsal|espalda|pullover/.test(n))return 'Espalda';
@@ -586,7 +586,7 @@ function normalizedHistory(sessions){
    const key=JSON.stringify([e.machineId,normExercise(e.name),normExercise(e.setup),basis,mode]);
    const sets=(e.sets||[]).filter(t=>t.type!=='warmup'&&Number(t.reps)>0&&t.load!==''&&t.load!=null&&Number.isFinite(Number(t.load))&&Number(t.load)>=0).map(t=>{
     const load=Number(t.load),reps=Number(t.reps),factor=1+reps/30;
-    const score=assisted?(knownWeight?Math.max(0,weight-load)*factor:factor/(1+load)):body?(knownWeight?(weight+load)*factor:factor):load*factor;
+    const score=assisted?(knownWeight?Math.max(0,weight-load)*factor:factor):body?(knownWeight?(weight+load)*factor:factor):load*factor;
     return {load,reps,score,volume:load*reps};
    });
    if(!sets.length)continue;
@@ -599,7 +599,7 @@ function normalizedHistory(sessions){
    if(existing<0)series.push(entry);else if(entry.metric>series[existing].metric)series[existing]=entry;
   }
  }
- for(const series of Object.values(map))series.forEach((e,i)=>{e.value=100*e.metric/series[0].metric;e.isReference=i===0});
+ for(const series of Object.values(map))series.forEach((e,i)=>{e.value=e.mode==='assisted-proxy'?100:100*e.metric/series[0].metric;e.isReference=i===0});
  return map;
 }
 function normalizedSessionPoints(sessions,history,split,target){
@@ -608,7 +608,10 @@ function normalizedSessionPoints(sessions,history,split,target){
  return [...sessions].filter(s=>!split||s.split===split).sort((a,b)=>a.date.localeCompare(b.date)).map(s=>{
   const rows=(bySession.get(s.id)||[]).filter(e=>target==='General'||e.muscle===target);
   const groups=[...new Set(rows.map(e=>e.muscle))].map(m=>rows.filter(e=>e.muscle===m));
-  return {date:s.date,value:groups.length?groups.reduce((sum,g)=>sum+g.reduce((a,e)=>a+e.value,0)/g.length,0)/groups.length:null,rows,compared:rows.filter(e=>!e.isReference),isReference:rows.length>0&&rows.every(e=>e.isReference)};
+  const compared=rows.filter(e=>!e.isReference&&e.mode!=='assisted-proxy');
+  const comparableGroups=[...new Set(compared.map(e=>e.muscle))].map(m=>compared.filter(e=>e.muscle===m));
+  const average=gs=>gs.length?gs.reduce((sum,g)=>sum+g.reduce((a,e)=>a+e.value,0)/g.length,0)/gs.length:null;
+  return {date:s.date,value:average(groups),comparableValue:average(comparableGroups),rows,compared,isReference:rows.length>0&&rows.every(e=>e.isReference)};
  });
 }
 function renderUnifiedPerformance(){
@@ -625,7 +628,7 @@ function renderUnifiedPerformance(){
  $('unifiedCoverageNote').textContent='ejercicios con referencia anterior';
  $('unifiedNote').textContent=valid.length+' de '+points.length+' sesiones con puntuación. Los ejercicios nuevos entran con 100 puntos; una cobertura baja limita la comparación.';
  if(points.length)drawSessionPerformance($('unifiedChart'),points);
- $('unifiedSessionDetails').innerHTML=points.slice().reverse().map(p=>'<details><summary>'+escapeHtml(dateFmt(p.date))+' · '+(p.value===null?'Sin datos':fmt(p.value)+' puntos')+' · '+p.compared.length+'/'+p.rows.length+' comparados</summary><p class="hint">'+p.rows.map(e=>escapeHtml(e.name)+': '+fmt(e.value)+' puntos'+(e.isReference?' (referencia inicial)':'')+' · '+fmt(e.load)+' kg × '+fmt(e.reps)).join('<br>')+'</p></details>').join('');
+ $('unifiedSessionDetails').innerHTML=points.slice().reverse().map(p=>'<details><summary>'+escapeHtml(dateFmt(p.date))+' · '+(p.value===null?'Sin datos':fmt(p.value)+' puntos')+' · '+p.compared.length+'/'+p.rows.length+' comparados</summary><p class="hint">Índice de ejercicios con histórico: '+(p.comparableValue===null?'Sin comparación válida':fmt(p.comparableValue)+' puntos')+'</p><p class="hint">'+p.rows.map(e=>escapeHtml(e.name)+': '+(e.mode==='assisted-proxy'?'Sin peso corporal: referencia neutra, no comparable':fmt(e.value)+' puntos'+(e.isReference?' (referencia inicial)':''))+' · '+fmt(e.load)+' kg × '+fmt(e.reps)).join('<br>')+'</p></details>').join('');
  const exercise=$('unifiedExercise'),previous=exercise.value;
  const entries=Object.entries(history).sort((a,b)=>a[1][0].name.localeCompare(b[1][0].name));
  exercise.innerHTML=entries.map(([key,x])=>'<option value="'+escapeHtml(key)+'">'+escapeHtml(x[0].name+' · '+x[0].loadBasis+' · '+x[0].machineId+(x[0].setup?' · '+x[0].setup:''))+'</option>').join('');
