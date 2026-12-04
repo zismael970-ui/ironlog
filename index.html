@@ -157,6 +157,46 @@ button:disabled {opacity:.53;cursor:default}
   .just-added {outline:2px solid #60e4c7}
 }
 
+
+  .session-context{margin-top:12px;border:1px solid #364b67;border-radius:16px;background:#101d31;overflow:hidden}
+  .session-context>summary{list-style:none;padding:14px;display:flex;align-items:center;gap:12px;background:#182941;color:#e0eaf8}
+  .session-context>summary::-webkit-details-marker{display:none}
+  .session-context>summary small{display:block;color:#a8bed7;font-weight:500;margin-top:3px}
+  .session-context>summary::after{content:'';border:solid #a6c5e1;border-width:0 2px 2px 0;padding:4px;transform:rotate(45deg);margin:0 2px 4px 0;transition:transform .16s}
+  .session-context[open]>summary::after{transform:rotate(225deg);margin-bottom:0}
+  #sensationCount{margin-left:auto;font-size:12px;color:#8ce4d4;white-space:nowrap}
+  .context-basics,.context-section,.context-notes{margin:14px}
+  .context-section h3{margin:18px 0 10px;font-size:16px}
+  .context-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .context-card{padding:12px;border:1px solid #314663;border-radius:12px;background:#17263d;min-width:0}
+  .context-label{display:flex;justify-content:space-between;align-items:baseline;gap:6px;margin-bottom:8px;font-weight:650;color:#e7f2ff}
+  .context-label small,.scale-ends{font-size:12px;font-weight:500;color:#b1c6df}
+  .context-input{display:flex;gap:6px;margin-bottom:8px}
+  .context-input input{width:100%;min-width:0}
+  .scale-choice{min-height:44px;min-width:44px;background:#0e1b30;border:1px solid #4a6181;color:#dbeaff;border-radius:9px;font-weight:700;cursor:pointer;padding:7px;margin:0 4px 4px 0}
+  .session-context button.scale-choice[aria-pressed=true]{background:#69ddc9;color:#09212b;border-color:#94ffe7}
+  .context-scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+  .context-presets{display:flex;flex-wrap:wrap;gap:4px}
+  .context-presets .scale-choice{min-width:40px;margin:0;padding:6px}
+  .context-scale button{min-width:0;margin:0;padding:4px}
+  .scale-ends{display:flex;justify-content:space-between;margin-top:4px}
+  .stats-header,.stats-toolbar,.stats-editor-actions{display:flex;align-items:center;gap:8px}
+  .stats-header{justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}
+  .stats-header h2{margin:0}
+  #statsPeriod{width:auto}
+  #editStats{min-width:44px;font-size:22px;line-height:1}
+  .stats-card{background:linear-gradient(155deg,#1b2e49,#122035);overflow-wrap:anywhere}
+  .stats-card h3{margin:0 0 6px}
+  .stats-splits{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+  .stats-splits span{padding:4px 7px;border-radius:7px;background:#244359;color:#d7f0ff;font-size:.81rem}
+  .stats-options{border:1px solid #425572;border-radius:12px;margin:12px 0;padding:7px 10px}
+  .stats-options legend{color:#8ce4d4;font-weight:650;padding:0 4px}
+  .stats-options label{display:flex;align-items:center;min-height:44px;gap:10px;cursor:pointer}
+  .stats-options input{width:20px;min-height:auto;height:20px;accent-color:#69ddc9}
+  .stats-editor-actions{flex-wrap:wrap;justify-content:flex-end;position:sticky;bottom:0;padding:8px 0;background:#162238}
+  @media(max-width:630px){.context-grid{grid-template-columns:minmax(0,1fr)}}
+  @media(max-width:380px){.context-basics,.context-section,.context-notes{margin:8px}.context-card{padding:8px}}
+
 </style>
 </head>
 <body>
@@ -224,17 +264,40 @@ button:disabled {opacity:.53;cursor:default}
     <button class="btn ghost tiny" id="exportDraft" style="margin-bottom:12px">Exportar sesión en curso</button><div class="session-progress"><span class="done">1 · Tipo de sesión</span><span id="stepExercises">2 · Añade ejercicios</span><span id="stepSets">3 · Registra series y guarda</span></div>
     <div class="card">
       <div class="sectionhead" style="margin:0 0 15px"><div><h2>Nueva sesión</h2><p>Registra el contexto de hoy y añade los ejercicios que hayas realizado.</p></div><span class="tag" id="draftStatus" role="status">Borrador local</span></div>
-      <details class="session-context"><summary>Fecha, peso y sensaciones · opcional</summary><div class="formgrid">
+      <details class="session-context" id="sessionContext">
+        <summary><span><strong>Contexto de la sesión</strong><small>Fecha, peso y sensaciones</small></span><span id="sensationCount">Opcional</span></summary>
+        <div class="formgrid context-basics">
         <div class="field"><label>Fecha</label><input type="date" id="sessionDate" /></div>
         <div class="field"><label>Tipo de sesión</label><select id="sessionSplit"><option value="push">Empuje / Push</option><option value="pull">Tirón / Pull</option><option value="legs">Pierna / Legs</option><option value="full">Cuerpo completo</option><option value="other">Otro</option></select></div>
         <div class="field"><label>Peso corporal (kg)</label><input type="number" id="sessionWeight" min="0" max="300" step="0.1" placeholder="95" /></div>
-        <div class="field"><label>Sueño (horas)</label><input type="number" id="sessionSleep" min="0" max="24" step="0.5" placeholder="Ej. 7.5" /></div>
-        <div class="field"><label>Estado / energía (1–5)</label><select id="sessionEnergy"><option value="">No registrado</option><option value="1">1 · Muy bajo</option><option value="2">2 · Bajo</option><option value="3">3 · Normal</option><option value="4">4 · Bueno</option><option value="5">5 · Muy bueno</option></select></div>
-        <div class="field"><label>Fatiga previa (1–5)</label><select id="sessionFatigue"><option value="">No registrado</option><option value="1">1 · Muy baja</option><option value="2">2 · Baja</option><option value="3">3 · Media</option><option value="4">4 · Alta</option><option value="5">5 · Muy alta</option></select></div>
-        <div class="field"><label>RPE global sesión (1–10)</label><input type="number" id="sessionRpe" min="1" max="10" step="0.5" placeholder="Ej. 8" /></div>
-        <div class="field"><label>Dolor / molestias (0–10)</label><input type="number" id="sessionPain" min="0" max="10" step="1" placeholder="0 si no hay" /></div>
-      </div>
-      <div class="field" style="margin-top:12px"><label>Notas de la sesión</label><textarea id="sessionNotes" placeholder="Sensaciones, cambios de técnica, molestias, incidencias, duración..."></textarea></div></details>
+        </div><select hidden id="sessionEnergy"><option value="">No registrado</option><option value="1">1 · Muy bajo</option><option value="2">2 · Bajo</option><option value="3">3 · Normal</option><option value="4">4 · Bueno</option><option value="5">5 · Muy bueno</option></select>
+<select hidden id="sessionFatigue"><option value="">No registrado</option><option value="1">1 · Muy baja</option><option value="2">2 · Baja</option><option value="3">3 · Media</option><option value="4">4 · Alta</option><option value="5">5 · Muy alta</option></select>
+<section class="context-section" aria-labelledby="contextTitle"><h3 id="contextTitle">Sensaciones</h3>
+  <div class="context-grid">
+  <div class="context-card">
+  <label class="context-label" for="sessionSleep">Sueño <small>horas</small></label>
+  <div class="context-input"><input class="control" type="number" inputmode="decimal" id="sessionSleep" min="0" max="24" step="0.5" placeholder="Horas"><button type="button" class="btn ghost tiny" data-context-field="sessionSleep" aria-label="Borrar sueño">Borrar</button></div>
+  <div class="context-presets"><button type="button" class="scale-choice" data-context-field="sessionSleep" data-context-value="6" aria-pressed="false" aria-label="Sueño 6">6 h</button><button type="button" class="scale-choice" data-context-field="sessionSleep" data-context-value="7" aria-pressed="false" aria-label="Sueño 7">7 h</button><button type="button" class="scale-choice" data-context-field="sessionSleep" data-context-value="8" aria-pressed="false" aria-label="Sueño 8">8 h</button><button type="button" class="scale-choice" data-context-field="sessionSleep" data-context-value="9" aria-pressed="false" aria-label="Sueño 9">9 h</button></div>
+  </div>
+  <div class="context-card"><div class="context-label">Energía <small data-context-status="sessionEnergy"></small></div>
+  <div class="context-scale" role="group" aria-label="Escala de 1 a 5"><button type="button" class="scale-choice" data-context-field="sessionEnergy" data-context-value="1" aria-label="Energía 1 de 5" aria-pressed="false">1</button><button type="button" class="scale-choice" data-context-field="sessionEnergy" data-context-value="2" aria-label="Energía 2 de 5" aria-pressed="false">2</button><button type="button" class="scale-choice" data-context-field="sessionEnergy" data-context-value="3" aria-label="Energía 3 de 5" aria-pressed="false">3</button><button type="button" class="scale-choice" data-context-field="sessionEnergy" data-context-value="4" aria-label="Energía 4 de 5" aria-pressed="false">4</button><button type="button" class="scale-choice" data-context-field="sessionEnergy" data-context-value="5" aria-label="Energía 5 de 5" aria-pressed="false">5</button></div>
+  <div class="scale-ends" aria-hidden="true"><span>Muy baja</span><span>Muy alta</span></div></div>
+  <div class="context-card"><div class="context-label">Fatiga previa <small data-context-status="sessionFatigue"></small></div>
+  <div class="context-scale" role="group" aria-label="Escala de 1 a 5"><button type="button" class="scale-choice" data-context-field="sessionFatigue" data-context-value="1" aria-label="Fatiga previa 1 de 5" aria-pressed="false">1</button><button type="button" class="scale-choice" data-context-field="sessionFatigue" data-context-value="2" aria-label="Fatiga previa 2 de 5" aria-pressed="false">2</button><button type="button" class="scale-choice" data-context-field="sessionFatigue" data-context-value="3" aria-label="Fatiga previa 3 de 5" aria-pressed="false">3</button><button type="button" class="scale-choice" data-context-field="sessionFatigue" data-context-value="4" aria-label="Fatiga previa 4 de 5" aria-pressed="false">4</button><button type="button" class="scale-choice" data-context-field="sessionFatigue" data-context-value="5" aria-label="Fatiga previa 5 de 5" aria-pressed="false">5</button></div>
+  <div class="scale-ends" aria-hidden="true"><span>Muy baja</span><span>Muy alta</span></div></div>
+  <div class="context-card">
+  <label class="context-label" for="sessionRpe">Esfuerzo global <small>RPE · 1 a 10</small></label>
+  <div class="context-input"><input class="control" type="number" inputmode="decimal" id="sessionRpe" min="1" max="10" step="0.5" placeholder="1–10"><button type="button" class="btn ghost tiny" data-context-field="sessionRpe" aria-label="Borrar esfuerzo global">Borrar</button></div>
+  <div class="context-presets"><button type="button" class="scale-choice" data-context-field="sessionRpe" data-context-value="5" aria-pressed="false" aria-label="Esfuerzo global 5">5</button><button type="button" class="scale-choice" data-context-field="sessionRpe" data-context-value="7" aria-pressed="false" aria-label="Esfuerzo global 7">7</button><button type="button" class="scale-choice" data-context-field="sessionRpe" data-context-value="8" aria-pressed="false" aria-label="Esfuerzo global 8">8</button><button type="button" class="scale-choice" data-context-field="sessionRpe" data-context-value="9" aria-pressed="false" aria-label="Esfuerzo global 9">9</button><button type="button" class="scale-choice" data-context-field="sessionRpe" data-context-value="10" aria-pressed="false" aria-label="Esfuerzo global 10">10</button></div>
+  </div>
+  <div class="context-card">
+  <label class="context-label" for="sessionPain">Molestias <small>0 a 10</small></label>
+  <div class="context-input"><input class="control" type="number" inputmode="numeric" id="sessionPain" min="0" max="10" step="1" placeholder="0–10"><button type="button" class="btn ghost tiny" data-context-field="sessionPain" aria-label="Borrar molestias">Borrar</button></div>
+  <div class="context-presets"><button type="button" class="scale-choice" data-context-field="sessionPain" data-context-value="0" aria-pressed="false" aria-label="Molestias 0">Sin molestias</button><button type="button" class="scale-choice" data-context-field="sessionPain" data-context-value="3" aria-pressed="false" aria-label="Molestias 3">3</button><button type="button" class="scale-choice" data-context-field="sessionPain" data-context-value="5" aria-pressed="false" aria-label="Molestias 5">5</button><button type="button" class="scale-choice" data-context-field="sessionPain" data-context-value="8" aria-pressed="false" aria-label="Molestias 8">8</button></div>
+  </div>
+  </div>
+</section>
+      <div class="field context-notes"><label>Notas de la sesión</label><textarea id="sessionNotes" placeholder="Sensaciones, cambios de técnica, molestias, incidencias, duración..."></textarea></div></details>
     </div>
     <h2>Ejercicios y series</h2>
     <div class="exercisebuilder" id="exerciseBuilder"><div class="empty"><b>Aún no has añadido ejercicios</b>Pulsa «Añadir ejercicio» para seleccionar un movimiento, máquina y registrar cada serie.</div></div>
@@ -251,20 +314,20 @@ button:disabled {opacity:.53;cursor:default}
   </section>
 
   <section class="page" id="page-progress">
-    <div class="filters" role="group" aria-label="Apartados de rendimiento" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:16px"><button class="filterbtn active" data-performance-tab="ips" aria-pressed="true">IPS</button><button class="filterbtn" data-performance-tab="analysis" aria-pressed="false">Análisis</button><button class="filterbtn" data-performance-tab="stats" aria-pressed="false">Estadísticas</button></div><div data-performance-panel="stats" hidden><div class="analytics-hero">
-      <div class="card analytics-highlight">
-        <div><div class="eyebrow">TU EVOLUCIÓN · VISIÓN GLOBAL</div><div class="bigline" id="progressHeadline">Tu progreso empieza aquí</div><p id="progressSummary">Registra entrenamientos y medidas para construir un histórico visual de fuerza, composición corporal y constancia.</p></div>
-        <div class="bodymap" style="margin-top:14px"><span class="tag">Rendimiento</span><span class="tag">Antropometría</span><span class="tag">Constancia</span></div>
+    <div class="filters" role="group" aria-label="Apartados de rendimiento" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:16px"><button class="filterbtn active" data-performance-tab="ips" aria-pressed="true">IPS</button><button class="filterbtn" data-performance-tab="analysis" aria-pressed="false">Análisis</button><button class="filterbtn" data-performance-tab="stats" aria-pressed="false">Estadísticas</button></div><div data-performance-panel="stats" hidden>
+    <div class="card stats-board">
+      <div class="stats-header">
+        <h2>Mis estadísticas</h2>
+        <div class="stats-toolbar">
+          <select class="control" id="statsPeriod" aria-label="Periodo de estadísticas"><option value="7">7 días</option><option value="30">30 días</option><option value="90">90 días</option></select>
+          <button type="button" class="btn ghost" id="editStats" aria-label="Editar estadísticas" title="Editar estadísticas">⋯</button>
+        </div>
       </div>
-      <div class="analytics-mini-grid">
-        <div class="analytics-mini"><div class="statlabel">Entrenamientos · 30 días</div><div class="statvalue" id="analyticsSessions">0</div><div class="statnote">Frecuencia reciente</div></div>
-        <div class="analytics-mini"><div class="statlabel">Series efectivas · 30 días</div><div class="statvalue" id="analyticsSets">0</div><div class="statnote">Sin contar calentamientos</div></div>
-        <div class="analytics-mini"><div class="statlabel">Peso corporal actual</div><div class="statvalue" id="analyticsWeight">—</div><div class="statnote">Último dato disponible</div></div>
-        <div class="analytics-mini"><div class="statlabel">Ejercicios seguidos</div><div class="statvalue" id="analyticsExercises">0</div><div class="statnote">Con dos o más exposiciones</div></div>
-      </div>
+      <div id="statsCards" class="analytics-mini-grid"></div>
+      <div class="empty" id="statsEmpty" hidden><p>Elige las estadísticas que quieres ver aquí.</p><button class="btn ghost" id="configureStats">Elegir estadísticas</button></div>
     </div>
 
-    <div class="card analytics-section" style="display:none">
+    <div class="card analytics-section" id="statsBody" hidden>
       <div class="chart-card-head"><div><div class="eyebrow">DIMENSIÓN CORPORAL</div><h2 style="margin-top:5px">Evolución antropométrica</h2><p>Peso, perímetros y porcentaje graso registrados a lo largo del tiempo.</p></div><div class="field" style="min-width:180px"><label>Medida a visualizar</label><select id="bodyMetric"><option value="peso">Peso corporal</option><option value="grasa">Grasa corporal</option><option value="cintura">Cintura</option><option value="pecho">Pecho</option><option value="cuello">Cuello</option><option value="brazo">Brazo</option><option value="muslo">Muslo</option><option value="gemelo">Gemelo</option></select></div></div>
       <div class="chartbox"><canvas id="bodyChart"></canvas></div>
       <div class="chart-kpis"><div class="analytics-mini"><div class="statlabel">Primer registro</div><div class="statvalue" id="bodyFirst">—</div><div class="statnote" id="bodyFirstDate">—</div></div><div class="analytics-mini"><div class="statlabel">Último registro</div><div class="statvalue" id="bodyLast">—</div><div class="statnote" id="bodyLastDate">—</div></div><div class="analytics-mini"><div class="statlabel">Cambio total</div><div class="statvalue" id="bodyDelta">—</div><div class="statnote" id="bodyDeltaNote">Desde el primer dato</div></div></div>
@@ -293,8 +356,8 @@ button:disabled {opacity:.53;cursor:default}
       <div class="chart-kpis"><div class="analytics-mini"><div class="statlabel">Mejor marca estimada</div><div class="statvalue" id="bestMark">—</div><div class="statnote">No sustituye a un 1RM probado</div></div><div class="analytics-mini"><div class="statlabel">Última exposición</div><div class="statvalue" id="lastMark">—</div><div class="statnote">Mismo ejercicio / equipo</div></div><div class="analytics-mini"><div class="statlabel">Cambio desde inicio</div><div class="statvalue" id="changeMark">—</div><div class="statnote">Métrica seleccionada</div></div></div>
     </div>
 
-    </div><div data-performance-panel="stats" hidden><div class="card analytics-section">
-      <div class="chart-card-head"><div><div class="eyebrow">DIMENSIÓN DE CARGA DE ENTRENAMIENTO</div><h2 style="margin-top:5px">Constancia y series efectivas por semana</h2><p>Volumen de series no calentamiento, útil para observar la distribución de trabajo.</p></div></div>
+    </div><div data-performance-panel="stats" hidden><div class="card analytics-section" id="statsWorkload" hidden>
+      <div class="chart-card-head"><div><div class="eyebrow">DIMENSIÓN DE CARGA DE ENTRENAMIENTO</div><h2 style="margin-top:5px">Series efectivas por semana</h2><p>Últimas 12 semanas · sin contar calentamientos.</p></div></div>
       <div class="chartbox"><canvas id="volumeChart"></canvas></div>
       <p class="chart-empty-note" id="volumeChartNote">El número de series permite observar la carga de trabajo sin sumar kilos de máquinas mecánicamente distintas.</p>
     </div>
@@ -593,15 +656,15 @@ $('exerciseBuilder').addEventListener('input',e=>{const f=e.target.dataset.exFie
 $('exerciseBuilder').addEventListener('change',e=>{const f=e.target.dataset.field;if(!f)return;const i=+e.target.dataset.i,j=+e.target.dataset.j;draftExercises[i].sets[j][f]=e.target.value;syncSessionSteps();});
 $('exerciseBuilder').addEventListener('input',e=>{const f=e.target.dataset.field;if(!f)return;const i=+e.target.dataset.i,j=+e.target.dataset.j;draftExercises[i].sets[j][f]=e.target.value;syncSessionSteps();});
 $('sessionDate').value=today();$('measureDate').value=today();
-$('clearSession').onclick=()=>{if(confirm('¿Descartar el borrador y perder los cambios sin guardar?')){editingSessionId=null;$('saveSession').textContent='Guardar sesión ✓';['sessionNotes','sessionSleep','sessionRpe','sessionPain'].forEach(id=>$(id).value='');$('sessionDate').value=today();$('sessionSplit').value='push';syncSplitCards();$('sessionWeight').value=data.profile.weight||'';$('sessionEnergy').value='';$('sessionFatigue').value='';resetDraft();removeDraft();stopRest();}};
-$('saveSession').onclick=()=>{if(!validateSession())return;const before=structuredClone(data),oldEditing=editingSessionId;const date=$('sessionDate').value;if(!date){toast('Indica la fecha de la sesión');return}if(!draftExercises.length){toast('Añade al menos un ejercicio');return}let valid=0;const exercises=draftExercises.map(e=>({...e,sets:e.sets.filter(s=>s.reps!==''&&s.load!=='').map(s=>({type:s.type||'work',load:Number(s.load),reps:Number(s.reps),rir:s.rir==null||s.rir===''?null:Number(s.rir),rpe:s.rpe==null||s.rpe===''?null:Number(s.rpe),rest:s.rest==null||s.rest===''?null:Number(s.rest),notes:s.notes||''}))})).filter(e=>e.sets.length);valid=exercises.reduce((a,e)=>a+e.sets.length,0);if(!valid){toast('Introduce carga y repeticiones en al menos una serie');return}const s={id:uid(),date,split:$('sessionSplit').value,bodyWeight:$('sessionWeight').value===''?null:Number($('sessionWeight').value),sleep:$('sessionSleep').value===''?null:Number($('sessionSleep').value),energy:$('sessionEnergy').value===''?null:Number($('sessionEnergy').value),fatigue:$('sessionFatigue').value===''?null:Number($('sessionFatigue').value),rpe:$('sessionRpe').value===''?null:Number($('sessionRpe').value),pain:$('sessionPain').value===''?null:Number($('sessionPain').value),notes:$('sessionNotes').value,exercises,createdAt:new Date().toISOString()};const wasEditing=!!editingSessionId;if(wasEditing){const ix=data.sessions.findIndex(x=>x.id===editingSessionId);if(ix>=0){s.id=editingSessionId;s.createdAt=data.sessions[ix].createdAt||s.createdAt;data.sessions[ix]=s;}editingSessionId=null;$('saveSession').textContent='Guardar sesión ✓';}else{data.sessions.push(s);}s.updatedAt = new Date().toISOString();data.profile.weight = latestWeight().weight;if(!saveData()){data=before;const a=profileStore.accounts.find(a=>a.id===activeProfileId);if(a){a.data=structuredClone(before);a.name=before.profile.name;}editingSessionId=oldEditing;$('saveSession').textContent=oldEditing?'Actualizar sesión ✓':'Guardar sesión ✓';persistDraft();alert('La sesión NO se ha guardado. Conservamos el formulario. Exporta una copia y libera espacio antes de volver a guardar.');return}resetDraft();$('sessionNotes').value='';$('sessionSleep').value='';$('sessionRpe').value='';$('sessionPain').value='';$('sessionWeight').value=data.profile.weight||'';$('sessionEnergy').value='';$('sessionFatigue').value='';$('sessionDate').value=today();$('sessionSplit').value='push';$('sessionWeight').value=data.profile.weight??'';syncSplitCards();removeDraft();stopRest();toast(`Sesión ${wasEditing?'actualizada':'guardada'} · ${valid} series registradas`);go('dashboard');};
+$('clearSession').onclick=()=>{if(confirm('¿Descartar el borrador y perder los cambios sin guardar?')){editingSessionId=null;$('saveSession').textContent='Guardar sesión ✓';['sessionNotes','sessionSleep','sessionRpe','sessionPain'].forEach(id=>$(id).value='');$('sessionDate').value=today();$('sessionSplit').value='push';syncSplitCards();$('sessionWeight').value=data.profile.weight||'';$('sessionEnergy').value='';$('sessionFatigue').value='';resetDraft();syncSessionContext();removeDraft();stopRest();}};
+$('saveSession').onclick=()=>{if(!validateSession())return;const before=structuredClone(data),oldEditing=editingSessionId;const date=$('sessionDate').value;if(!date){toast('Indica la fecha de la sesión');return}if(!draftExercises.length){toast('Añade al menos un ejercicio');return}let valid=0;const exercises=draftExercises.map(e=>({...e,sets:e.sets.filter(s=>s.reps!==''&&s.load!=='').map(s=>({type:s.type||'work',load:Number(s.load),reps:Number(s.reps),rir:s.rir==null||s.rir===''?null:Number(s.rir),rpe:s.rpe==null||s.rpe===''?null:Number(s.rpe),rest:s.rest==null||s.rest===''?null:Number(s.rest),notes:s.notes||''}))})).filter(e=>e.sets.length);valid=exercises.reduce((a,e)=>a+e.sets.length,0);if(!valid){toast('Introduce carga y repeticiones en al menos una serie');return}const s={id:uid(),date,split:$('sessionSplit').value,bodyWeight:$('sessionWeight').value===''?null:Number($('sessionWeight').value),sleep:$('sessionSleep').value===''?null:Number($('sessionSleep').value),energy:$('sessionEnergy').value===''?null:Number($('sessionEnergy').value),fatigue:$('sessionFatigue').value===''?null:Number($('sessionFatigue').value),rpe:$('sessionRpe').value===''?null:Number($('sessionRpe').value),pain:$('sessionPain').value===''?null:Number($('sessionPain').value),notes:$('sessionNotes').value,exercises,createdAt:new Date().toISOString()};const wasEditing=!!editingSessionId;if(wasEditing){const ix=data.sessions.findIndex(x=>x.id===editingSessionId);if(ix>=0){s.id=editingSessionId;s.createdAt=data.sessions[ix].createdAt||s.createdAt;data.sessions[ix]=s;}editingSessionId=null;$('saveSession').textContent='Guardar sesión ✓';}else{data.sessions.push(s);}s.updatedAt = new Date().toISOString();data.profile.weight = latestWeight().weight;if(!saveData()){data=before;const a=profileStore.accounts.find(a=>a.id===activeProfileId);if(a){a.data=structuredClone(before);a.name=before.profile.name;}editingSessionId=oldEditing;$('saveSession').textContent=oldEditing?'Actualizar sesión ✓':'Guardar sesión ✓';persistDraft();alert('La sesión NO se ha guardado. Conservamos el formulario. Exporta una copia y libera espacio antes de volver a guardar.');return}resetDraft();$('sessionNotes').value='';$('sessionSleep').value='';$('sessionRpe').value='';$('sessionPain').value='';$('sessionWeight').value=data.profile.weight||'';$('sessionEnergy').value='';$('sessionFatigue').value='';$('sessionDate').value=today();$('sessionSplit').value='push';$('sessionWeight').value=data.profile.weight??'';syncSplitCards();syncSessionContext();removeDraft();stopRest();toast(`Sesión ${wasEditing?'actualizada':'guardada'} · ${valid} series registradas`);go('dashboard');};
 function closeModal(){$('modalBack').classList.remove('show')} $('modalClose').onclick=closeModal;$('modalBack').addEventListener('click',e=>{if(e.target===$('modalBack'))closeModal()});
 // History / details
 $('historySearch').oninput=renderHistory;$('historyFilter').onchange=renderHistory;
 function renderHistory(){const q=($('historySearch')?.value||'').toLowerCase(),f=$('historyFilter')?.value||'all';const ss=[...data.sessions].sort((a,b)=>b.date.localeCompare(a.date)).filter(s=>(f==='all'||s.split===f)&&(!q||JSON.stringify(s).toLowerCase().includes(q)));$('historyList').innerHTML=ss.length?ss.map(s=>`<div class="workoutrow"><div class="rowleft"><div class="daydot ${s.split}">${splitIcon(s.split)}</div><div><div class="dayname">${splitName(s.split)} <span class="muted" style="font-weight:400">· ${dateFmt(s.date)}</span></div><div class="subline">${s.exercises.length} ejercicios · ${s.exercises.reduce((n,e)=>n+e.sets.length,0)} series ${s.bodyWeight?'· '+fmt(s.bodyWeight)+' kg corporales':''}</div></div></div><div class="rowright"><b>${fmt(getSessionVol(s))} kg</b><div class="toolbar" style="justify-content:flex-end;margin-top:5px"><button class="btn ghost tiny" data-detail="${s.id}">Ver detalle</button><button class="btn danger tiny" data-delete="${s.id}">Eliminar</button></div></div></div>`).join(''):'<div class="empty"><b>No hay resultados</b>Prueba otro filtro o registra una nueva sesión.</div>';}
 $('historyList').addEventListener('click',e=>{const d=e.target.closest('[data-detail]');const del=e.target.closest('[data-delete]');if(d)showSession(d.dataset.detail);if(del){if(confirm('¿Eliminar esta sesión del histórico? Esta acción no se puede deshacer.')){data.sessions=data.sessions.filter(s=>s.id!==del.dataset.delete);if(!saveData())return;renderHistory();toast('Sesión eliminada')}}});
 function showSession(id){const s=data.sessions.find(x=>x.id===id);if(!s)return;$('modalTitle').textContent=`${splitName(s.split)} · ${dateFmt(s.date)}`;$('modalContent').innerHTML=`<div class="toolbar" style="justify-content:flex-end;margin-bottom:12px"><button class="btn primary tiny" data-edit-session="${s.id}">Editar esta sesión</button></div><div class="bodymap">${s.bodyWeight?`<span class="tag">Peso ${fmt(s.bodyWeight)} kg</span>`:''}${s.sleep?`<span class="tag">Sueño ${fmt(s.sleep)} h</span>`:''}${s.energy?`<span class="tag">Energía ${s.energy}/5</span>`:''}${s.rpe?`<span class="tag">RPE sesión ${s.rpe}/10</span>`:''}${s.pain?`<span class="tag ${s.pain>=4?'red':'orange'}">Molestias ${s.pain}/10</span>`:''}</div>${s.notes?`<p class="hint">${escapeHtml(s.notes)}</p>`:''}<div class="divider"></div>${s.exercises.map(ex=>{const m=machineById(ex.machineId);return `<div style="margin-bottom:15px"><b>${escapeHtml(ex.name)}</b><div class="subline">${escapeHtml(m.brand)} · ${escapeHtml(m.line)} ${m.code!=='—'?'· '+escapeHtml(m.code):''} · ${escapeHtml(ex.loadBasis||'')}</div>${ex.setup?`<div class="hint">Ajustes: ${escapeHtml(ex.setup)}</div>`:''}<div class="tablewrap"><table class="settable"><thead><tr><th>Serie</th><th>Tipo</th><th>Carga kg</th><th>Reps</th><th>RIR</th><th>RPE</th><th>Descanso</th></tr></thead><tbody>${ex.sets.map((st,i)=>`<tr><td>${i+1}</td><td>${st.type==='warmup'?'Calent.':'Trabajo'}</td><td>${fmt(st.load)}</td><td>${st.reps}</td><td>${st.rir??'—'}</td><td>${st.rpe??'—'}</td><td>${st.rest??'—'} s</td></tr>`).join('')}</tbody></table></div></div>`}).join('')}`;$('modalBack').classList.add('show');}
-$('modalContent').addEventListener('click',e=>{const b=e.target.closest('[data-edit-session]');if(!b)return;const s=data.sessions.find(x=>x.id===b.dataset.editSession);if(!s)return;if(draftHasContent()&&!confirm('¿Sustituir el borrador en curso para editar esta sesión?'))return;editingSessionId=s.id;$('sessionDate').value=s.date;$('sessionSplit').value=s.split;syncSplitCards();$('sessionWeight').value=s.bodyWeight??'';$('sessionSleep').value=s.sleep??'';$('sessionEnergy').value=s.energy??'';$('sessionFatigue').value=s.fatigue??'';$('sessionRpe').value=s.rpe??'';$('sessionPain').value=s.pain??'';$('sessionNotes').value=s.notes||'';draftExercises=JSON.parse(JSON.stringify(s.exercises||[]));$('saveSession').textContent='Actualizar sesión ✓';renderDraft();persistDraft();closeModal();go('log');toast('Editando sesión existente');});
+$('modalContent').addEventListener('click',e=>{const b=e.target.closest('[data-edit-session]');if(!b)return;const s=data.sessions.find(x=>x.id===b.dataset.editSession);if(!s)return;if(draftHasContent()&&!confirm('¿Sustituir el borrador en curso para editar esta sesión?'))return;editingSessionId=s.id;$('sessionDate').value=s.date;$('sessionSplit').value=s.split;syncSplitCards();$('sessionWeight').value=s.bodyWeight??'';$('sessionSleep').value=s.sleep??'';$('sessionEnergy').value=s.energy??'';$('sessionFatigue').value=s.fatigue??'';$('sessionRpe').value=s.rpe??'';$('sessionPain').value=s.pain??'';$('sessionNotes').value=s.notes||'';draftExercises=JSON.parse(JSON.stringify(s.exercises||[]));$('saveSession').textContent='Actualizar sesión ✓';renderDraft();syncSessionContext();persistDraft();closeModal();go('log');toast('Editando sesión existente');});
 // Performance series
 function collectExerciseHistory(){const map={};[...data.sessions].sort((a,b)=>a.date.localeCompare(b.date)).forEach(s=>(s.exercises||[]).forEach(e=>{const key=e.machineId+'::'+e.name.toLowerCase()+'::'+(e.setup||'').toLowerCase()+'::'+(e.loadBasis||'').toLowerCase();const scored=e.sets.filter(st=>(st.type||'work')!=='warmup'&&Number(st.reps)>0&&st.load!==''&&st.load!=null&&Number.isFinite(Number(st.load))&&Number(st.load)>=0).map(st=>({load:Number(st.load),reps:Number(st.reps),e1rm:st.reps<=15?Number(st.load)*(1+Number(st.reps)/30):null,volume:Number(st.load)*Number(st.reps)}));if(!scored.length)return;const assisted=(e.loadBasis||'').toLowerCase().includes('asistencia');const best=assisted?scored.reduce((a,b)=>b.reps>a.reps?b:a,scored[0]):scored.reduce((a,b)=>(b.e1rm??b.load)>(a.e1rm??a.load)?b:a,scored[0]);const entry={date:s.date,sessionId:s.id,name:e.name,machineId:e.machineId,setup:e.setup||'',loadBasis:e.loadBasis||'',assisted,best:assisted?best.reps:(best.e1rm??best.load),load:best.load,reps:best.reps,volume:scored.reduce((a,x)=>a+x.volume,0),sets:scored.length,split:s.split};(map[key]??=[]).push(entry)}));return map;}
 function changePct(first,last){if(!first)return 0;return (last/first-1)*100;}
@@ -624,7 +687,7 @@ function drawWeeklyBars(canvas,points){
  points.forEach((p,i)=>{const height=plot*p.value/max,x=left+step*i+(step-bar)/2;c.fillStyle='#57d6cb';c.fillRect(x,base-height,bar,height);if(i%2===0){c.fillStyle='#91a4c4';c.font='9px system-ui';c.textAlign='center';c.fillText(p.label,x+bar/2,h-13)}});
  c.fillStyle='#91a4c4';c.font='10px system-ui';c.textAlign='left';c.fillText(max+' series',3,top+8);
 }
-function renderWorkloadProgress(){const now=new Date();const weeks=[];for(let i=11;i>=0;i--){const d=new Date(now);const day=(d.getDay()+6)%7;d.setDate(d.getDate()-day-i*7);const key=localDate(d);weeks.push({key,label:d.toLocaleDateString('es-ES',{day:'2-digit',month:'short'}),sets:0,sessions:0})}const map=new Map(weeks.map(w=>[w.key,w]));data.sessions.forEach(s=>{const w=map.get(weekKey(s.date));if(w){w.sessions++;w.sets+=effectiveSets(s)}});const fake=weeks.map((w,i)=>({date:w.key,value:w.sets,label:w.label}));drawWeeklyBars($('volumeChart'),fake);const last30=data.sessions.filter(s=>(Date.now()-new Date(s.date+'T12:00:00').getTime())<=30*86400000);$('analyticsSessions').textContent=last30.length;$('analyticsSets').textContent=last30.reduce((a,s)=>a+effectiveSets(s),0);const distinct=Object.values(collectExerciseHistory()).filter(x=>x.length>=2).length;$('analyticsExercises').textContent=distinct;const weight=bodySeries('peso');$('analyticsWeight').textContent=weight.length?`${fmt(weight[weight.length-1].value)} kg`:(data.profile.weight?`${fmt(data.profile.weight)} kg`:'—');$('progressHeadline').textContent=data.sessions.length?`${data.sessions.length} sesiones en tu histórico`:'Tu progreso empieza aquí';$('progressSummary').textContent=data.sessions.length?`Has registrado ${data.sessions.length} sesiones y ${data.sessions.reduce((a,s)=>a+effectiveSets(s),0)} series efectivas en total. Explora cada dimensión para detectar tendencias y decidir con datos.`:'Registra entrenamientos y medidas para construir un histórico visual de fuerza, composición corporal y constancia.';}
+function renderWorkloadProgress(){const now=new Date();const weeks=[];for(let i=11;i>=0;i--){const d=new Date(now);const day=(d.getDay()+6)%7;d.setDate(d.getDate()-day-i*7);const key=localDate(d);weeks.push({key,label:d.toLocaleDateString('es-ES',{day:'2-digit',month:'short'}),sets:0,sessions:0})}const map=new Map(weeks.map(w=>[w.key,w]));data.sessions.filter(s=>s.date<=today()).forEach(s=>{const w=map.get(weekKey(s.date));if(w){w.sessions++;w.sets+=effectiveSets(s)}});const fake=weeks.map((w,i)=>({date:w.key,value:w.sets,label:w.label}));drawWeeklyBars($('volumeChart'),fake);}
 $('bodyMetric').onchange=renderBodyProgress;
 
 
@@ -955,7 +1018,7 @@ function renderTrainingAnalysis(){
  root.innerHTML+='<details><summary>Cómo se analiza</summary><p class="hint">Solo datos registrados. Las asociaciones son exploratorias, no causales. Las comparaciones de marcas requieren el mismo equipo y ajustes. Los umbrales son orientativos, no diagnósticos. El IPS no cambia.</p></details>';
 }
 
-function renderProgress(){renderTrainingAnalysis();renderUnifiedPerformance();renderMusclePerformance();renderBodyProgress();renderWorkloadProgress();const hist=collectExerciseHistory(),sel=$('progressExercise');const old=sel.value;const entries=Object.entries(hist).sort((a,b)=>a[1][0].name.localeCompare(b[1][0].name));sel.innerHTML=entries.length?entries.map(([k,v])=>`<option value="${escapeHtml(k)}">${escapeHtml(v[0].name)} · ${escapeHtml(machineById(v[0].machineId).brand)}${v[0].setup?' · '+escapeHtml(v[0].setup):''}</option>`).join(''):'<option value="">Registra ejercicios primero</option>';if(entries.some(([k])=>k===old))sel.value=old;updateProgressChart();}
+function renderProgress(){renderTrainingAnalysis();renderUnifiedPerformance();renderMusclePerformance();renderStats();if(performanceTab==='stats'){if(!$('statsBody').hidden)renderBodyProgress();if(!$('statsWorkload').hidden)renderWorkloadProgress();}const hist=collectExerciseHistory(),sel=$('progressExercise');const old=sel.value;const entries=Object.entries(hist).sort((a,b)=>a[1][0].name.localeCompare(b[1][0].name));sel.innerHTML=entries.length?entries.map(([k,v])=>`<option value="${escapeHtml(k)}">${escapeHtml(v[0].name)} · ${escapeHtml(machineById(v[0].machineId).brand)}${v[0].setup?' · '+escapeHtml(v[0].setup):''}</option>`).join(''):'<option value="">Registra ejercicios primero</option>';if(entries.some(([k])=>k===old))sel.value=old;updateProgressChart();}
 function updateProgressChart(){const series=getSelectedSeries();let metric=$('progressMetric').value;if(series.length&&series[0].assisted&&metric==='e1rm'){$('progressMetric').value='reps';metric='reps';}drawChart($('progressChart'),series,metric);const vals=series.map(x=>metricVal(x,metric));$('bestMark').textContent=vals.length?fmt(Math.max(...vals))+(metric==='volume'?' kg':metric==='reps'?' reps':' kg'):'—';$('lastMark').textContent=vals.length?fmt(vals[vals.length-1])+(metric==='reps'?' reps':' kg'):'—';const delta=vals.length>1?changePct(vals[0],vals[vals.length-1]):null;$('changeMark').textContent=delta===null?'—':`${delta>0?'+':''}${fmt(delta)}%`;$('changeMark').style.color=delta===null?'var(--text)':delta>=0?'var(--green)':'var(--red)';renderInsights();}
 $('progressExercise').onchange=updateProgressChart;$('progressMetric').onchange=updateProgressChart;$('progressWindow').onchange=updateProgressChart;window.addEventListener('resize',()=>{if($('page-progress').classList.contains('active')){renderUnifiedPerformance();updateProgressChart();renderMusclePerformance();renderBodyProgress();renderWorkloadProgress()}});
 function renderInsights(){const key=$('progressExercise').value;const all=collectExerciseHistory()[key]||[];const x=all.slice(-4);const root=$('progressInsights');if(x.length<2){root.innerHTML='<div class="empty">Necesitas al menos dos exposiciones registradas del mismo ejercicio y equipo para comparar.</div>';return}const last=x[x.length-1],prev=x[x.length-2],pct=changePct(prev.best,last.best);let headline,body,tag;if(pct>2){headline='Tendencia positiva';tag='green';body=`La mejor serie registrada ha subido aproximadamente ${fmt(pct)}% en e1RM estimado respecto a la exposición anterior. Mantén el criterio técnico y confirma un RIR similar.`}else if(pct< -2){headline='Rendimiento a la baja';tag='orange';body=`La última exposición cae ${fmt(Math.abs(pct))}% respecto a la anterior. Una sesión aislada no implica pérdida de fuerza: revisa sueño, fatiga, orden del ejercicio, técnica y ajustes de máquina.`}else{headline='Rendimiento estable';tag='orange';body=`La variación entre las dos últimas exposiciones es pequeña (${fmt(pct)}%). Observa 2–3 sesiones más y utiliza progresión doble: primero suma repeticiones dentro del rango; después aumenta la carga mínima disponible.`}if(last.assisted){headline='Progresión en máquina asistida';tag='green';body=`La evolución se interpreta principalmente por repeticiones, no por 1RM estimado. En este tipo de máquina, normalmente una menor asistencia representa más carga efectiva; registra siempre la asistencia y las repeticiones con el mismo ajuste.`;}root.innerHTML=`<div class="card"><span class="tag ${tag}">${headline}</span><p style="font-size:12px;line-height:1.6;color:#c1cfe5">${body}</p></div><div class="card"><span class="tag">Calidad del dato</span><p style="font-size:12px;line-height:1.6;color:#c1cfe5">Se han encontrado ${all.length} exposiciones para este ejercicio. La comparación solo es razonable si mantienes máquina, ajustes, recorrido, técnica, convención de carga y proximidad al fallo similares. La torre de una marca no equivale a la de otra.</p></div>`;}
@@ -1007,7 +1070,7 @@ function draftKey(){return 'ironlog_draft_v21_'+activeProfileId}
 function draftHasContent(){return draftExercises.length>0||editingSessionId||['sessionNotes','sessionSleep','sessionRpe','sessionPain','sessionEnergy','sessionFatigue'].some(id=>$(id).value!=='')}
 function persistDraft(){if(restoringDraft||!draftLoaded||!activeProfileId)return;try{if(storageReadFailed)throw Error('Almacenamiento protegido');if(!draftHasContent()){localStorage.removeItem(draftKey());return}const fields=Object.fromEntries(DRAFT_FIELDS.map(id=>[id,$(id).value]));localStorage.setItem(draftKey(),JSON.stringify({fields,exercises:draftExercises,editingSessionId,updatedAt:Date.now()}));$('draftStatus').textContent='Borrador guardado · '+new Date().toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});}catch(e){$('draftStatus').textContent='No se ha guardado el borrador. Exporta antes de cerrar.'}}
 function removeDraft(){try{localStorage.removeItem(draftKey())}catch(e){}$('draftStatus').textContent='Sin sesión pendiente'}
-function restoreDraft(){restoringDraft=true;stopRest();editingSessionId=null;draftExercises=[];DRAFT_FIELDS.forEach(id=>$(id).value=id==='sessionDate'?today():id==='sessionSplit'?'push':id==='sessionWeight'?(data.profile.weight??''):'');try{const raw=localStorage.getItem(draftKey());if(raw){const d=JSON.parse(raw);if(!Array.isArray(d.exercises)||!d.fields)throw Error('Borrador no válido');draftExercises=d.exercises;editingSessionId=d.editingSessionId||null;DRAFT_FIELDS.forEach(id=>{if(d.fields[id]!==undefined)$(id).value=d.fields[id]});$('draftStatus').textContent='Borrador recuperado';}else $('draftStatus').textContent='Sin sesión pendiente'}catch(e){$('draftStatus').textContent='No se pudo recuperar el borrador'}finally{restoringDraft=false;draftLoaded=true}$('saveSession').textContent=editingSessionId?'Actualizar sesión ✓':'Guardar sesión ✓';syncSplitCards();renderDraft()}
+function restoreDraft(){restoringDraft=true;stopRest();editingSessionId=null;draftExercises=[];DRAFT_FIELDS.forEach(id=>$(id).value=id==='sessionDate'?today():id==='sessionSplit'?'push':id==='sessionWeight'?(data.profile.weight??''):'');try{const raw=localStorage.getItem(draftKey());if(raw){const d=JSON.parse(raw);if(!Array.isArray(d.exercises)||!d.fields)throw Error('Borrador no válido');draftExercises=d.exercises;editingSessionId=d.editingSessionId||null;DRAFT_FIELDS.forEach(id=>{if(d.fields[id]!==undefined)$(id).value=d.fields[id]});$('draftStatus').textContent='Borrador recuperado';}else $('draftStatus').textContent='Sin sesión pendiente'}catch(e){$('draftStatus').textContent='No se pudo recuperar el borrador'}finally{restoringDraft=false;draftLoaded=true}$('saveSession').textContent=editingSessionId?'Actualizar sesión ✓':'Guardar sesión ✓';syncSplitCards();renderDraft();syncSessionContext();$('sessionContext').open=false}
 // Saving on every input also protects the final keystroke before locking the phone.
 $('page-log').addEventListener('input',persistDraft);
 $('page-log').addEventListener('change',persistDraft);
@@ -1098,7 +1161,166 @@ const removeDraftWithPosition=removeDraft;
 removeDraft=function(){const result=removeDraftWithPosition();if(result!==false){try{localStorage.removeItem(positionKey())}catch(e){}}return result};
 
 // Initial boot — opens the local profile selector. Existing v1 data is migrated automatically.
-$('sessionDate').value=today();$('measureDate').value=today();$('sessionWeight').value=data.profile.weight??'';$('profileAge').value=data.profile.age;$('profileHeight').value=data.profile.height;updateAccountHeader();renderDashboard();renderProfile();renderLibrary();syncSplitCards();syncSessionSteps();showAccountGate('choose');if(storageReadFailed)alert('No se han podido leer los perfiles existentes. No se sobrescribirán. Recupera una copia JSON desde Perfil y medidas.');
+
+const sensationFields = ['sessionSleep','sessionEnergy','sessionFatigue','sessionRpe','sessionPain'];
+function syncSessionContext() {
+  const count = sensationFields.filter(id => $(id).value !== '').length;
+  $('sensationCount').textContent = count ? count + ' de 5 registradas' : 'Opcional';
+  document.querySelectorAll('[data-context-value]').forEach(button => {
+    const field = $(button.dataset.contextField);
+    button.setAttribute('aria-pressed',String(field.value !== '' && Number(field.value) === Number(button.dataset.contextValue)));
+  });
+  document.querySelectorAll('[data-context-status]').forEach(label => {
+    const select = $(label.dataset.contextStatus);
+    label.textContent = select.selectedOptions[0].textContent;
+  });
+}
+$('sessionContext').addEventListener('click', event => {
+  const button = event.target.closest('button[data-context-field]');
+  if (!button) return;
+  const field = $(button.dataset.contextField);
+  const preset = button.dataset.contextValue;
+  field.value = preset === undefined || (field.value !== '' && Number(field.value) === Number(preset))
+    ? '' : preset;
+  field.dispatchEvent(new Event('input',{bubbles:true}));
+});
+$('sessionContext').addEventListener('input',syncSessionContext);
+
+
+const initialStats = ['sessions','splits','weightChange','sleep'];
+const statsPeriods = [7,30,90];
+const statsCatalog = {
+  sessions:{label:'Entrenamientos',group:'Entrenamiento'},
+  frequency:{label:'Frecuencia semanal',group:'Entrenamiento'},
+  splits:{label:'Reparto de sesiones',group:'Entrenamiento'},
+  sets:{label:'Series efectivas',group:'Entrenamiento'},
+  exercises:{label:'Variantes de ejercicio',group:'Entrenamiento'},
+  workload:{label:'Gráfica semanal de series',group:'Entrenamiento'},
+  weight:{label:'Peso actual',group:'Medidas'},
+  weightChange:{label:'Cambio de peso',group:'Medidas'},
+  body:{label:'Gráfica de medidas',group:'Medidas'},
+  sleep:{label:'Sueño medio',group:'Sensaciones'},
+  energy:{label:'Energía media',group:'Sensaciones'},
+  fatigue:{label:'Fatiga media',group:'Sensaciones'},
+  rpe:{label:'Esfuerzo medio',group:'Sensaciones'},
+  pain:{label:'Molestias medias',group:'Sensaciones'}
+};
+
+function getStatsPreferences() {
+  const saved = data.statsPreferences;
+  return {
+    items:Array.isArray(saved?.items) ? [...new Set(saved.items.filter(k => Object.hasOwn(statsCatalog,k)))] : initialStats,
+    days:statsPeriods.includes(saved?.days) ? saved.days : 30
+  };
+}
+
+function saveStatsPreferences(prefs) {
+  const previous = data.statsPreferences;
+  data.statsPreferences = prefs;
+  if (saveData()) return true;
+  if (previous === undefined) delete data.statsPreferences;
+  else data.statsPreferences = previous;
+  const account = profileStore.accounts.find(a => a.id === activeProfileId);
+  if (account) account.data = structuredClone(data);
+  toast('No se pudieron guardar tus estadísticas');
+  return false;
+}
+
+function statsFromDaysAgo(days) {
+  const date = new Date();
+  date.setDate(date.getDate() - days);
+  return localDate(date);
+}
+
+function statsDelta(value,previous,unit='') {
+  const diff = Number((value - previous).toFixed(1));
+  return (diff > 0 ? '+' : '') + fmt(diff) + unit;
+}
+
+function statsComparison(current, previous, unit='') {
+  return statsDelta(current,previous,unit) + ' respecto al periodo anterior';
+}
+
+function renderStats() {
+  const {items,days} = getStatsPreferences();
+  $('statsPeriod').value = String(days);
+  const end = today();
+  const start = statsFromDaysAgo(days - 1);
+  const previousStart = statsFromDaysAgo(2 * days - 1);
+  const recent = data.sessions.filter(s => s.date >= start && s.date <= end);
+  const previous = data.sessions.filter(s => s.date >= previousStart && s.date < start);
+  const sumSets = sessions => sessions.reduce((sum,s) => sum + effectiveSets(s),0);
+  const weight = latestWeight();
+  const weights = bodySeries('peso').filter(p => p.date >= start && p.date <= end && p.value > 0);
+  const change = weights.length >= 2 ? statsDelta(weights.at(-1).value,weights[0].value,' kg') : '—';
+  const variants = new Set(recent.flatMap(s => s.exercises.map(e =>
+    JSON.stringify([e.machineId,e.name,e.setup || '',e.loadBasis || '']))));
+  const stats = {
+    sessions:[recent.length,statsComparison(recent.length,previous.length)],
+    frequency:[fmt(recent.length * 7 / days) + ' /sem',statsComparison(recent.length*7/days,previous.length*7/days,' /sem')],
+    sets:[sumSets(recent),statsComparison(sumSets(recent),sumSets(previous))],
+    exercises:[variants.size,'Por ejercicio, equipo y ajuste'],
+    weight:[Number(weight.weight) > 0 ? fmt(weight.weight) + ' kg' : '—',weight.date ? dateFmt(weight.date) : Number(weight.weight) > 0 ? 'Peso del perfil' : 'Sin peso registrado'],
+    weightChange:[change,weights.length >= 2 ? dateFmt(weights[0].date) + ' · ' + dateFmt(weights.at(-1).date) : 'Se necesitan dos días con peso registrado']
+  };
+  const splitCounts = ['push','pull','legs','full','other'].map(split => [split,recent.filter(s => s.split === split).length]);
+  for (const [field,meta] of Object.entries(WELLNESS_FIELDS)) {
+    const values = sessions => sessions.flatMap(s => {
+      const value = Number(s[field]);
+      return s[field] != null && s[field] !== '' && value >= meta.min && value <= meta.max ? [value] : [];
+    });
+    const currentValues = values(recent), previousValues = values(previous);
+    const average = arr => arr.reduce((sum,n) => sum + n,0) / arr.length;
+    const value = average(currentValues);
+    stats[field] = [currentValues.length ? fmt(value) + (meta.unit === 'h' ? ' h' : meta.unit) : '—',
+      currentValues.length ? currentValues.length + (currentValues.length === 1 ? ' sesión con dato' : ' sesiones con dato') + (previousValues.length ? ' · ' + statsComparison(value,average(previousValues)) : '') : 'Sin datos en este periodo'];
+  }
+  $('statsCards').innerHTML = items.filter(k => k !== 'workload' && k !== 'body').map(k => {
+    const content = k === 'splits'
+      ? '<div class="stats-splits">' + splitCounts.filter(([, count]) => count > 0).map(([split,count]) =>
+         '<span><b>' + count + '</b> ' + splitName(split) + '</span>').join('') + '</div>'
+      : '<div class="statvalue">' + stats[k][0] + '</div>';
+    return '<article class="analytics-mini stats-card"><h3 class="statlabel">' + statsCatalog[k].label + '</h3>' +
+      (k === 'splits' && !recent.length ? '<div class="statvalue">—</div>' : content) +
+      '<div class="statnote">' + (k === 'splits' ? (recent.length ? 'Por tipo de entrenamiento' : 'Sin entrenamientos en este periodo') : stats[k][1]) + '</div></article>';
+  }).join('');
+  $('statsEmpty').hidden = items.length > 0;
+  $('statsWorkload').hidden = !items.includes('workload');
+  $('statsBody').hidden = !items.includes('body');
+}
+
+function openStatsEditor() {
+  const prefs = getStatsPreferences();
+  $('modalTitle').textContent = 'Editar estadísticas';
+  $('modalContent').innerHTML = '<form id="statsForm"><p class="hint">Elige las tarjetas y gráficas que quieres ver en este perfil.</p>' +
+    ['Entrenamiento','Medidas','Sensaciones'].map(group => '<fieldset class="stats-options"><legend>' + group + '</legend>' +
+      Object.entries(statsCatalog).filter(([,item]) => item.group === group).map(([key,item]) =>
+        '<label><input type="checkbox" name="stat" value="' + key + '"' + (prefs.items.includes(key) ? ' checked' : '') + '><span>' + item.label + '</span></label>').join('') +
+      '</fieldset>').join('') +
+    '<div class="stats-editor-actions"><button type="button" class="btn ghost" id="resetStats">Restaurar selección</button><button type="submit" class="btn primary">Guardar</button></div></form>';
+  $('resetStats').onclick = () => {
+    $('statsForm').querySelectorAll('input').forEach(input => {input.checked = initialStats.includes(input.value)});
+  };
+  $('statsForm').onsubmit = event => {
+    event.preventDefault();
+    const items = new FormData(event.currentTarget).getAll('stat');
+    if (!saveStatsPreferences({...prefs,items})) return;
+    closeModal();
+    renderProgress();
+    $('editStats').focus();
+    toast('Estadísticas actualizadas');
+  };
+  $('modalBack').classList.add('show');
+  $('statsForm').querySelector('input').focus();
+}
+$('editStats').onclick = openStatsEditor;
+$('configureStats').onclick = openStatsEditor;
+$('statsPeriod').onchange = event => {
+  saveStatsPreferences({...getStatsPreferences(),days:Number(event.target.value)});
+  renderProgress();
+};
+
+$('sessionDate').value=today();$('measureDate').value=today();$('sessionWeight').value=data.profile.weight??'';$('profileAge').value=data.profile.age;$('profileHeight').value=data.profile.height;updateAccountHeader();renderDashboard();renderProfile();renderLibrary();syncSplitCards();syncSessionContext();syncSessionSteps();showAccountGate('choose');if(storageReadFailed)alert('No se han podido leer los perfiles existentes. No se sobrescribirán. Recupera una copia JSON desde Perfil y medidas.');
 </script>
 </body>
 </html>
