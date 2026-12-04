@@ -114,8 +114,8 @@ button,input,select,textarea{touch-action:manipulation}summary{cursor:pointer;pa
 .metric-note {font-size:13px;color:#c1cede;line-height:1.35}
 #lastWorkout {--tone:#ffbf89;opacity:1}
 #lastWorkout strong {font-size:clamp(22px,4vw,34px);overflow-wrap:anywhere}
-#lastWorkout:enabled::after {content:'↗';position:absolute;right:16px;top:16px;color:var(--tone);font-size:21px}
-#lastWorkout:disabled {cursor:default}
+
+
 [data-fast-split=push],#lastWorkout[data-split=push] {--tone:#66e4cd}
 [data-fast-split=pull],#lastWorkout[data-split=pull] {--tone:#a1baff}
 [data-fast-split=legs],#lastWorkout[data-split=legs] {--tone:#ffbc87}
@@ -197,6 +197,35 @@ button:disabled {opacity:.53;cursor:default}
   @media(max-width:630px){.context-grid{grid-template-columns:minmax(0,1fr)}}
   @media(max-width:380px){.context-basics,.context-section,.context-notes{margin:8px}.context-card{padding:8px}}
 
+
+.session-type .daydot {color:var(--tone);background:color-mix(in srgb,var(--tone) 15%,#101a2d);flex:none}
+.daydot svg {width:30px;height:30px;display:block}
+.session-type[aria-pressed=true] .daydot {background:var(--tone);color:#101b2c}
+.overview {align-items:stretch;overflow-anchor:none}
+.metric {cursor:pointer;overflow:hidden;isolation:isolate}
+.metric-head {display:flex;flex-direction:column;align-items:flex-start;gap:inherit;flex:1;width:100%;min-width:0}
+.metric-head:focus-visible {outline-offset:4px;border-radius:6px}
+.metric.expanded {grid-column:1/-1;z-index:2;cursor:default;align-self:start}
+.metric.covered {visibility:hidden;pointer-events:none}
+.metric-detail {width:100%;min-width:0;margin-top:6px;border-top:1px solid #ffffff24;padding-top:15px;color:#dce9f6;font-size:14px;line-height:1.45}
+.metric-detail[hidden] {display:none}
+.metric-detail .weight-plot {display:block;width:100%;height:170px;stroke:none;fill:currentColor;margin:0;touch-action:pan-y pinch-zoom;user-select:none;cursor:crosshair}
+.weight-caption,.scale-labels {display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+.weight-caption output {color:var(--tone);font-weight:650}
+.weight-period {font-size:13px;color:#c0d8dc}
+.weight-hint {font-size:12px;color:#b2cbd1;margin-top:4px}
+.bmi-track {height:8px;background:linear-gradient(90deg,#61728c,#b6c8df);border-radius:6px;position:relative;margin:25px 6px 14px}
+.bmi-marker {position:absolute;top:50%;transform:translate(-50%,-50%);height:22px;width:6px;background:white;border-radius:4px;box-shadow:0 0 0 3px #14253b}
+.scale-labels {font-size:12px;color:#c3d2e5}
+.week-strip {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;font-size:12px}
+.week-strip time {display:grid;justify-items:center;gap:5px}
+.week-strip b {display:grid;place-items:center;border-radius:50%;width:min(100%,36px);aspect-ratio:1;background:#233249}
+.week-strip .trained b {background:var(--tone);color:#111d30}
+.week-strip em {font-style:normal;font-size:11px;min-height:16px}
+.session-preview {display:block;width:100%;text-align:left;border:0;background:transparent;color:inherit;padding:0;font:inherit;cursor:pointer;overflow-wrap:anywhere}
+.session-preview span {display:block;padding:5px 0}
+.session-preview span:first-child {color:var(--tone);font-weight:650}
+
 </style>
 </head>
 <body>
@@ -220,30 +249,42 @@ button:disabled {opacity:.53;cursor:default}
 
   <section class="page active" id="page-dashboard">
 <div class="overview">
-    <div class="metric">
+    <div class="metric" data-detail-kind="weight">
+      <div class="metric-head" role="button" tabindex="0" aria-expanded="false" aria-controls="detail-weight">
       <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM7 9q5-5 10 0m-5 3 2-4"/></svg>
       <span class="metric-label">Peso actual</span>
       <strong><span id="homeWeight"></span> <small id="weightUnit">kg</small></strong>
       <span class="metric-note" id="weightDate"></span>
+      </div>
+      <div class="metric-detail" id="detail-weight" hidden></div>
     </div>
-    <div class="metric">
+    <div class="metric" data-detail-kind="bmi">
+      <div class="metric-head" role="button" tabindex="0" aria-expanded="false" aria-controls="detail-bmi">
       <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 16 16 4l4 4L8 20zM8 12l2 2m1-5 2 2m1-5 2 2"/></svg>
       <span class="metric-label">IMC</span>
       <strong><span id="homeBmi"></span></strong>
       <span class="metric-note" id="bmiNote"></span>
+      </div>
+      <div class="metric-detail" id="detail-bmi" hidden></div>
     </div>
-    <div class="metric">
+    <div class="metric" data-detail-kind="week">
+      <div class="metric-head" role="button" tabindex="0" aria-expanded="false" aria-controls="detail-week">
       <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5h14a2 2 0 0 1 2 2v13H3V7a2 2 0 0 1 2-2ZM7 3v4m10-4v4M3 10h18m-13 5 3 2 5-4"/></svg>
       <span class="metric-label">Sesiones</span>
       <strong><span id="weekCount"></span></strong>
       <span class="metric-note" id="weekNote">Últimos 7 días</span>
+      </div>
+      <div class="metric-detail" id="detail-week" hidden></div>
     </div>
-    <button id="lastWorkout" type="button" class="metric">
+    <div class="metric" id="lastWorkout" data-detail-kind="last">
+      <div class="metric-head" role="button" tabindex="0" aria-expanded="false" aria-controls="detail-last">
       <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12h2m2-6h2v12H5V6zm3 6h8m0-6h3v12h-3zm3 6h2"/></svg>
       <span class="metric-label">Último entrenamiento</span>
       <strong><span id="lastType"></span></strong>
       <span class="metric-note" id="lastDate"></span>
-    </button>
+      </div>
+      <div class="metric-detail" id="detail-last" hidden></div>
+    </div>
   </div>
   </section>
 
@@ -254,10 +295,10 @@ button:disabled {opacity:.53;cursor:default}
         <span class="tag green">Sesión nueva</span>
       </div>
       <div class="session-types">
-        <button class="session-type active" type="button" data-fast-split="push"><span class="daydot push">P</span><span><strong>Empuje</strong><small>Pecho · hombro · tríceps</small></span></button>
-        <button class="session-type" type="button" data-fast-split="pull"><span class="daydot pull">T</span><span><strong>Tirón</strong><small>Espalda · bíceps</small></span></button>
-        <button class="session-type" type="button" data-fast-split="legs"><span class="daydot legs">L</span><span><strong>Pierna</strong><small>Cuádriceps · isquios</small></span></button>
-        <button class="session-type" type="button" data-fast-split="full"><span class="daydot" style="background:#2e3d5a;color:#b9d1ff">FC</span><span><strong>Completo / otro</strong><small>Full body o sesión libre</small></span></button>
+        <button class="session-type active" type="button" data-fast-split="push"><span class="daydot"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="14" r="2.6"/><path d="M16 18v10m-6 0v-7l-3-5V7m15 21v-7l3-5V7M3 7h26M5 4v6m22-6v6"/></svg></span><span><strong>Empuje</strong><small>Pecho · hombro · tríceps</small></span></button>
+        <button class="session-type" type="button" data-fast-split="pull"><span class="daydot"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="7" r="2.6"/><path d="m11 12 3 10H5m9 0 6-5 6 8m-16-12 6 3 6-4m0-2v5m1-3 6-5M3 25h12m9 2h5"/></svg></span><span><strong>Tirón</strong><small>Espalda · bíceps</small></span></button>
+        <button class="session-type" type="button" data-fast-split="legs"><span class="daydot"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="6" r="2.5"/><path d="m17 10-7 8 11 1-5 9h7M17 11l6 3 4-3M5 10h16M7 7v6m-3-5v4"/></svg></span><span><strong>Pierna</strong><small>Cuádriceps · isquios</small></span></button>
+        <button class="session-type" type="button" data-fast-split="full"><span class="daydot"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h8v8H5zM19 19h8v8h-8zM19 9h8m-4-4v8M5 23h8m-4-4v8"/></svg></span><span><strong>Completo / otro</strong><small>Full body o sesión libre</small></span></button>
       </div>
       <div class="session-start-foot"><div class="quick-repeat"><span class="hint">¿Repites una rutina?</span><button class="btn ghost tiny" id="repeatLastSession">↻ Repetir última sesión de este tipo</button></div></div>
     </div>
@@ -531,7 +572,14 @@ $('sidebar').addEventListener('touchend',e=>{
  if(dx< -65&&Math.abs(dx)>Math.abs(dy)*1.3)closeSidebar();
 },{passive:true});
 $('sidebar').addEventListener('touchcancel',()=>{sidebarTouchStart=null});
-function syncSplitCards(){document.querySelectorAll('[data-fast-split]').forEach(b=>b.classList.toggle('active',b.dataset.fastSplit===$('sessionSplit').value));}
+function syncSplitCards(){
+  const split=$('sessionSplit').value;
+  document.querySelectorAll('[data-fast-split]').forEach(button=>{
+    const selected=button.dataset.fastSplit===(split==='other'?'full':split);
+    button.classList.toggle('active',selected);
+    button.setAttribute('aria-pressed',String(selected));
+  });
+}
 document.querySelectorAll('[data-fast-split]').forEach(b=>b.onclick=()=>{$('sessionSplit').value=b.dataset.fastSplit==='full'?'full':b.dataset.fastSplit;syncSplitCards();});
 $('sessionSplit').addEventListener('change',syncSplitCards);
 $('repeatLastSession').onclick=()=>{const last=[...data.sessions].filter(s=>s.split===$('sessionSplit').value&&s.id!==editingSessionId).sort((a,b)=>b.date.localeCompare(a.date))[0];if(!last){toast('No hay sesiones anteriores de este tipo');return}if(draftHasContent()&&!confirm('Esto sustituirá los ejercicios añadidos en el formulario actual. ¿Continuar?'))return;$('sessionSplit').value=last.split;syncSplitCards();draftExercises=(last.exercises||[]).map(ex=>({...JSON.parse(JSON.stringify(ex)),id:uid(),sets:(ex.sets||[]).map(st=>({...st,reps:'',rir:'',rpe:'',notes:''}))}));renderDraft();persistDraft();$('exerciseBuilder').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});toast('Rutina cargada. Introduce las repeticiones de hoy; las marcas anteriores son una referencia.');};
@@ -541,18 +589,22 @@ function splitIcon(s){return ({push:'P',pull:'T',legs:'L',full:'FC',other:'•'}
 function loadLabel(l){return ({stack:'Torre de placas',plate:'Discos / plate-loaded',free:'Peso libre',cable:'Poleas',body:'Peso corporal / asistida'})[l]||'Equipo'}
 function getSessionVol(s){return (s.exercises||[]).reduce((a,e)=>a+(e.sets||[]).filter(set=>(set.type||'work')!=='warmup').reduce((b,set)=>b+(Number(set.load)||0)*(Number(set.reps)||0),0),0)}
 function sessionExerciseCount(s){return (s.exercises||[]).length}
-function latestWeight() {
+function datedWeights() {
   const entries = [
     ...data.sessions.map(s => ({date:s.date, weight:s.bodyWeight, time:s.updatedAt || s.createdAt})),
     ...data.measurements.map(m => ({date:m.date, weight:m.values?.peso, time:m.recordedAt}))
   ];
-  let latest = null;
+  const byDay = new Map();
   for (const entry of entries) {
     if (!(Number(entry.weight) > 0) || !validDate(entry.date) || entry.date > today()) continue;
-    if (!latest || entry.date > latest.date ||
-        (entry.date === latest.date && (!entry.time || !latest.time || entry.time >= latest.time))) latest = entry;
+    const latest=byDay.get(entry.date);
+    if (!latest || !entry.time || !latest.time || entry.time >= latest.time) byDay.set(entry.date,entry);
+
   }
-  return latest || {weight:data.profile.weight, date:null};
+  return [...byDay.values()].sort((a,b)=>a.date.localeCompare(b.date));
+}
+function latestWeight() {
+  return datedWeights().at(-1) || {weight:data.profile.weight,date:null};
 }
 
 function openHistoryEntry(id) {
@@ -561,6 +613,215 @@ function openHistoryEntry(id) {
   go('history');
   showSession(id);
 }
+
+const overview = document.querySelector('.overview');
+const homeCards = [...overview.querySelectorAll('.metric')];
+let expandedCard = null;
+let homeSessions = [];
+let weightPeriod = 1;
+const weightPeriods = [7,30,null];
+
+function drawWeightDetail(panel) {
+  const days = weightPeriods[weightPeriod];
+  const start = days ? statsFromDaysAgo(days - 1) : '';
+  const points = datedWeights().filter(p => p.date >= start);
+  panel.innerHTML = '<div class="weight-caption"><span class="weight-period"></span><output aria-live="polite"></output></div>' +
+    '<div class="weight-hint">Desliza para cambiar de periodo</div>' +
+    '<svg class="weight-plot" tabindex="0" role="img" aria-label="Evolución del peso. Desliza para cambiar de periodo. Usa las flechas izquierda y derecha para recorrer los puntos y arriba o abajo para cambiar de periodo."></svg>';
+  panel.querySelector('.weight-period').textContent = days ? 'Últimos ' + days + ' días' : 'Histórico';
+  const plot = panel.querySelector('svg');
+  const output = panel.querySelector('output');
+  const width = Math.max(210,plot.clientWidth);
+  plot.setAttribute('viewBox','0 0 ' + width + ' 170');
+  const weights = points.map(p => Number(p.weight));
+  const min = Math.min(...weights), max = Math.max(...weights);
+  const first = Date.parse(points[0]?.date), last = Date.parse(points.at(-1)?.date);
+  const coords = points.map(p => ({
+    x:first === last ? width/2 : 15 + (width-30)*(Date.parse(p.date)-first)/(last-first),
+    y:max === min ? 74 : 128 - 106*(Number(p.weight)-min)/(max-min)
+  }));
+  let selected = points.length-1;
+  function selectPoint(index) {
+    if (!points.length) return;
+    selected = Math.max(0,Math.min(index,points.length-1));
+    const p = points[selected];
+    output.textContent = fmt(p.weight) + ' kg · ' + dateFmt(p.date);
+    const marker = plot.querySelector('.selected-point');
+    marker.setAttribute('cx',coords[selected].x);
+    marker.setAttribute('cy',coords[selected].y);
+  }
+  if (points.length) {
+    plot.innerHTML = '<path d="M12 22H'+(width-12)+'M12 75H'+(width-12)+'M12 128H'+(width-12)+'" stroke="#ffffff22"/>' +
+      (max!==min ? '<text x="12" y="12" font-size="11">'+fmt(max)+' kg</text>' : '') +
+      '<polyline fill="none" stroke="var(--tone)" stroke-width="2.5" stroke-linejoin="round" points="'+coords.map(c=>c.x+','+c.y).join(' ')+'"/>' +
+      coords.map(c=>'<circle cx="'+c.x+'" cy="'+c.y+'" r="3.5" fill="var(--tone)"/>').join('') +
+      '<circle class="selected-point" r="6" fill="var(--tone)" stroke="#fff" stroke-width="2"/>' +
+      '<text x="12" y="158" font-size="11">'+dateFmt(points[0].date)+'</text>' +
+      (points.length>1?'<text x="'+(width-12)+'" y="158" font-size="11" text-anchor="end">'+dateFmt(points.at(-1).date)+'</text>':'');
+    selectPoint(selected);
+  } else {
+    plot.innerHTML = '<text x="50%" y="50%" text-anchor="middle" font-size="13">Sin pesos fechados en este periodo</text>';
+  }
+  function shiftPeriod(step) {
+    const next = Math.max(0,Math.min(2,weightPeriod+step));
+    if (next === weightPeriod) return;
+    const focused = document.activeElement === plot;
+    weightPeriod = next;
+    drawWeightDetail(panel);
+    if (focused) panel.querySelector('svg').focus({preventScroll:true});
+  }
+  let origin;
+  plot.onpointerdown = e => {
+    if (!e.isPrimary) return;
+    origin = {x:e.clientX,y:e.clientY};
+    plot.setPointerCapture(e.pointerId);
+  };
+  plot.onpointercancel = () => {origin=null};
+  plot.onpointerup = e => {
+    if (!origin || !e.isPrimary) return;
+    const dx=e.clientX-origin.x, dy=e.clientY-origin.y;
+    origin=null;
+    if (Math.abs(dx)>36 && Math.abs(dx)>Math.abs(dy)*1.3) {
+      shiftPeriod(dx<0?1:-1);
+    } else if (Math.hypot(dx,dy)<14 && coords.length) {
+      const rect=plot.getBoundingClientRect();
+      const x=(e.clientX-rect.left)*width/rect.width;
+      selectPoint(coords.reduce((best,c,i)=>Math.abs(c.x-x)<Math.abs(coords[best].x-x)?i:best,0));
+    }
+  };
+  plot.onkeydown = e => {
+    if (!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)) return;
+    e.preventDefault();
+    if (e.key==='ArrowLeft' || e.key==='ArrowRight') selectPoint(selected+(e.key==='ArrowLeft'?-1:1));
+    else shiftPeriod(e.key==='ArrowUp'?1:-1);
+  };
+}
+
+function fillHomeDetail(card) {
+  const panel = card.querySelector('.metric-detail');
+  switch (card.dataset.detailKind) {
+    case 'weight':
+      weightPeriod=1;
+      drawWeightDetail(panel);
+      break;
+    case 'bmi': {
+      const kg=Number(latestWeight().weight), height=Number(data.profile.height);
+      if (!(kg>0 && height>0)) {panel.textContent=$('bmiNote').textContent;break}
+      const bmi=kg/(height/100)**2;
+      const low=Math.min(15,Math.floor(bmi/5)*5);
+      const high=Math.max(40,Math.ceil(bmi/5)*5);
+      const position=100*(bmi-low)/(high-low);
+      panel.innerHTML='<div class="bmi-track"><span class="bmi-marker" style="left:'+position+'%"></span></div>'+
+        '<div class="scale-labels">'+Array.from({length:6},(_,i)=>'<span>'+fmt(low+(high-low)*i/5)+'</span>').join('')+'</div>';
+      break;
+    }
+    case 'week':
+      panel.innerHTML='<div class="week-strip">'+Array.from({length:7},(_,i)=>{
+        const day=statsFromDaysAgo(6-i), date=new Date(day+'T12:00:00');
+        const count=homeSessions.filter(s=>s.date===day).length;
+        return '<time datetime="'+day+'" class="'+(count?'trained':'')+'" aria-label="'+dateFmt(day)+', '+count+' sesiones">'+
+          date.toLocaleDateString('es-ES',{weekday:'short'})+'<b>'+date.getDate()+'</b><em>'+(count?'×'+count:'')+'</em></time>';
+      }).join('')+'</div>';
+      break;
+    case 'last': {
+      const session=homeSessions[0];
+      if (!session) {panel.textContent='Aquí verás tu primera sesión guardada.';break}
+      const exercises=session.exercises;
+      const preview=document.createElement('button');
+      preview.type='button';
+      preview.className='session-preview';
+      preview.setAttribute('aria-label','Ver sesión completa · '+splitName(session.split)+' · '+dateFmt(session.date));
+      const lines=[exercises.length+(exercises.length===1?' ejercicio':' ejercicios'),...exercises.slice(0,4).map(e=>e.name)];
+      if (exercises.length>4) lines.push('Y '+(exercises.length-4)+' más');
+      for (const line of lines) {
+        const span=document.createElement('span');
+        span.textContent=line;
+        preview.append(span);
+      }
+      preview.onclick=event=>{event.stopPropagation();expandHomeCard(null,false);openHistoryEntry(session.id)};
+      panel.replaceChildren(preview);
+      break;
+    }
+  }
+}
+
+function expandHomeCard(next,animate=true) {
+  const previous=expandedCard;
+  if (previous===next) return;
+  const moving=next || previous;
+  const before=moving.getBoundingClientRect();
+  const head=moving.querySelector('.metric-head');
+  const headHeight=head.getBoundingClientRect().height;
+  const tops=homeCards.map(card=>card.getBoundingClientRect().top);
+  const oldPanel=previous?.querySelector('.metric-detail');
+  const oldTop=oldPanel?.offsetTop;
+  for (const card of homeCards) {
+    card.getAnimations({subtree:true}).forEach(a=>a.cancel());
+    const panel=card.querySelector('.metric-detail');
+    panel.removeAttribute('style');
+    panel.hidden=card!==next;
+    card.classList.toggle('expanded',card===next);
+    card.classList.toggle('covered',!!next && card!==next && card.style.gridRow===next.style.gridRow);
+    card.style.gridColumn=card===next?'1 / -1':String(homeCards.indexOf(card)%2+1);
+    card.querySelector('.metric-head').setAttribute('aria-expanded',String(card===next));
+  }
+  expandedCard=next;
+  if (next) fillHomeDetail(next);
+  if (!animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const after=moving.getBoundingClientRect();
+  const duration=310;
+  const timing={duration,easing:'cubic-bezier(.22,.75,.22,1)'};
+  head.animate([
+    {flex:'none',height:headHeight+'px'},
+    {flex:'none',height:head.getBoundingClientRect().height+'px'}
+  ],timing);
+  homeCards.forEach((card,index)=>{
+    if (card===moving || card.classList.contains('covered')) return;
+    const offset=tops[index]-card.getBoundingClientRect().top;
+    if (offset) card.animate([{transform:'translateY('+offset+'px)'},{transform:'none'}],timing);
+    if (!next && card.style.gridRow===moving.style.gridRow) {
+      card.animate([{opacity:0},{opacity:0,offset:.55},{opacity:1}],{duration});
+    }
+  });
+  moving.animate([
+    {width:before.width+'px',height:before.height+'px',transform:'translate('+(before.left-after.left)+'px,'+(before.top-after.top)+'px)',zIndex:3},
+    {width:after.width+'px',height:after.height+'px',transform:'translate(0,0)',zIndex:3}
+  ],timing);
+  if (next) {
+    next.querySelector('.metric-detail').animate([{opacity:0},{opacity:0,offset:.32},{opacity:1}],{duration});
+  } else {
+    oldPanel.hidden=false;
+    Object.assign(oldPanel.style,{position:'absolute',top:oldTop+'px',marginTop:'0',pointerEvents:'none'});
+    const fade=oldPanel.animate([{opacity:1},{opacity:0}],{duration:145,fill:'forwards'});
+    fade.onfinish=()=>{
+      if (expandedCard===previous) return;
+      oldPanel.hidden=true;
+      oldPanel.removeAttribute('style');
+      fade.cancel();
+    };
+  }
+}
+homeCards.forEach((card,index)=>{
+  const head=card.querySelector('.metric-head');
+  card.style.gridRow=String(1+Math.floor(index/2));
+  card.style.gridColumn=String(index%2+1);
+  card.addEventListener('click',()=>expandHomeCard(card));
+  head.addEventListener('keydown',event=>{
+    if (event.key==='Enter' || event.key===' ') {
+      event.preventDefault();
+      expandHomeCard(card);
+    }
+  });
+});
+document.addEventListener('click',event=>{
+  if (expandedCard && !expandedCard.contains(event.target)) expandHomeCard(null);
+});
+document.addEventListener('keydown',event=>{
+  if (event.key==='Escape' && expandedCard) {
+    expandedCard.querySelector('.metric-head').focus({preventScroll:true});
+    expandHomeCard(null);
+  }
+});
 
 function renderDashboard() {
   const end = today();
@@ -583,9 +844,10 @@ function renderDashboard() {
   $('weekCount').textContent = sessions.filter(s => s.date >= firstDay).length;
   $('lastType').textContent = last ? splitName(last.split) : '—';
   $('lastDate').textContent = last ? dateFmt(last.date) : 'Sin sesiones';
-  $('lastWorkout').disabled = !last;
+  expandHomeCard(null,false);
+  homeSessions=sessions;
   $('lastWorkout').dataset.split = last?.split || '';
-  $('lastWorkout').onclick = last ? () => openHistoryEntry(last.id) : null;
+
   $('headerName').textContent = data.profile.name || 'Deportista';
 
 }
