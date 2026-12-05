@@ -227,6 +227,34 @@ button:disabled {opacity:.53;cursor:default}
 .session-preview span:first-child {color:var(--tone);font-weight:650}
 
 </style>
+<style>
+#trainingAnalysis{display:grid;gap:12px;grid-template-columns:minmax(0,1fr);margin-top:16px;overflow-wrap:anywhere}
+#trainingAnalysis details{margin:0;padding:0;min-width:0}
+#trainingAnalysis summary{cursor:pointer;min-height:44px;padding:13px 4px;color:#c9d8e7;line-height:1.4}
+#trainingAnalysis .il-finding{--ink:#84baff;background:linear-gradient(115deg,#1b2939,#121c29);border:1px solid #37495e;border-radius:18px;overflow:hidden}
+#trainingAnalysis .il-finding.up{--ink:#61dfbb}
+#trainingAnalysis .il-finding.watch{--ink:#ffb674}
+#trainingAnalysis .il-finding.neutral{--ink:#c0ccdb}
+#trainingAnalysis .il-finding>summary{display:grid;gap:7px;padding:16px 17px;list-style:none;text-align:left}
+#trainingAnalysis .il-finding>summary::-webkit-details-marker{display:none}
+#trainingAnalysis .il-head{display:flex;align-items:center;gap:9px;font-weight:700;color:var(--ink);font-size:15px}
+.il-head svg{width:23px;height:23px;flex:none;stroke:currentColor;stroke-width:2;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.il-head:after{content:'';width:7px;height:7px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg);margin-left:auto;flex:none}
+.il-finding[open]>.il-head:after,.il-finding[open]>summary .il-head:after{transform:rotate(225deg)}
+.il-label{color:#c5d2df;font-size:14px}
+.il-number{display:flex;align-items:center;flex-wrap:wrap;gap:10px;color:#f5f9ff;font-weight:750;font-size:clamp(19px,5.5vw,26px);font-variant-numeric:tabular-nums;letter-spacing:-.025em}
+.il-bars{width:64px;display:grid;gap:5px;margin-left:auto}
+.il-bars i{height:5px;background:var(--ink);border-radius:4px}
+.il-bars i:first-child{background:#8295aa}
+.il-body{padding:15px 17px 6px;border-top:1px solid #354458;color:#d1dce7;line-height:1.5;font-size:14px}
+#trainingAnalysis .il-body p{margin:8px 0;color:inherit;font-size:inherit}
+.il-next{padding:10px 12px;background:#101a26;border-radius:10px;margin:12px 0 3px}
+.il-next b{display:block;color:var(--ink)}
+.il-source{display:block;width:100%;text-align:left;padding:10px;min-height:44px;background:#172231;color:#dceaff;border:1px solid #405063;border-radius:10px;margin-bottom:7px}
+#trainingAnalysis .il-more .il-finding{margin-bottom:10px}
+#trainingAnalysis :focus-visible{outline:2px solid #91ceff;outline-offset:-3px}
+@media(prefers-reduced-motion:no-preference){.il-finding[open]>.il-body{animation:ilReveal .17s ease-out}@keyframes ilReveal{from{opacity:0;transform:translateY(-4px)}}}
+</style>
 </head>
 <body>
 <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div><div class="rest-clock" id="restClock" hidden role="region" aria-label="Temporizador de descanso"><output id="restOutput">2:00</output><button class="btn ghost tiny" id="restMore">+30 s</button><button class="btn ghost tiny" id="restStop" aria-label="Cerrar descanso">×</button></div><div class="app">
@@ -375,7 +403,7 @@ button:disabled {opacity:.53;cursor:default}
       <p class="chart-empty-note" id="bodyChartNote">Introduce medidas fechadas desde Perfil y medidas. No se interpolan datos ni se inventan valores.</p>
     </div>
 
-    </div><div data-performance-panel="analysis" hidden><div class="card analytics-section"><h2>Análisis del rendimiento</h2><p class="hint">Observaciones de tus registros y próximos pasos. Se actualizan al guardar entrenamientos.</p><div id="trainingAnalysis" aria-live="polite"></div></div></div><div data-performance-panel="ips"><div class="card analytics-section" id="unifiedPerformance"><div class="chart-card-head"><div><div class="eyebrow">PROGRESO PERSONAL</div><h2>Tu rendimiento</h2><p>Una sola gráfica para explorar regiones y músculos. IPS: estándares internos estimados. También puedes consultar tu evolución personal.</p></div></div>
+    </div><div data-performance-panel="analysis" hidden><div class="card analytics-section"><h2>Análisis del rendimiento</h2><div id="trainingAnalysis" aria-live="polite"></div></div></div><div data-performance-panel="ips"><div class="card analytics-section" id="unifiedPerformance"><div class="chart-card-head"><div><div class="eyebrow">PROGRESO PERSONAL</div><h2>Tu rendimiento</h2><p>Una sola gráfica para explorar regiones y músculos. IPS: estándares internos estimados. También puedes consultar tu evolución personal.</p></div></div>
 <div class="field"><label>Modo de rendimiento</label><select id="ipsMode"><option value="ips">Estandarizado · IPS</option><option value="personal">Personal · base 100</option></select></div><div class="formgrid two" style="margin-top:14px"><div class="field"><label>Región</label><select id="unifiedRegion"><option>Global</option><option>Pierna</option><option>Tirón</option><option>Empuje</option><option>Otros</option></select></div><div class="field"><label>Detalle</label><select id="unifiedTarget"></select></div></div>
 <div class="analytics-mini-grid" style="margin-top:12px"><div class="analytics-mini"><div class="statlabel" id="ipsLabel">IPS / 100</div><div class="statvalue" id="unifiedValue">—</div><div class="statnote" id="unifiedChange">Sin referencia</div></div><div class="analytics-mini"><div class="statlabel">Cobertura</div><div class="statvalue" id="unifiedCoverage">—</div><div class="statnote" id="unifiedCoverageNote">Sin datos comparables</div></div></div>
 <div class="chartbox" id="unifiedChartWrap" hidden><canvas id="unifiedChart"></canvas></div><p class="chart-empty-note" id="unifiedNote"></p><div id="ipsRankLegend" style="display:flex;flex-wrap:wrap;gap:8px;margin:8px 0"><span style="color:#dc6262;font-size:12px;border:1px solid #dc6262;border-radius:8px;padding:4px 7px">Hierro 0–19</span><span style="color:#b77c48;font-size:12px;border:1px solid #b77c48;border-radius:8px;padding:4px 7px">Bronce 20–39</span><span style="color:#9ca9bb;font-size:12px;border:1px solid #9ca9bb;border-radius:8px;padding:4px 7px">Plata 40–59</span><span style="color:#d8b43e;font-size:12px;border:1px solid #d8b43e;border-radius:8px;padding:4px 7px">Oro 60–74</span><span style="color:#37b99b;font-size:12px;border:1px solid #37b99b;border-radius:8px;padding:4px 7px">Platino 75–89</span><span style="color:#479de8;font-size:12px;border:1px solid #479de8;border-radius:8px;padding:4px 7px">Diamante 90–97</span><span style="color:#ad79e8;font-size:12px;border:1px solid #ad79e8;border-radius:8px;padding:4px 7px">Maestro 98–100</span></div><p class="hint">Puntos: sesiones · Amarillo: media móvil de 3 sesiones · Línea discontinua: 50 IPS o 100 personal · Cuadrado gris: sin datos</p><details><summary>Detalle de todas las sesiones</summary><div id="unifiedSessionDetails"></div></details>
@@ -1237,60 +1265,198 @@ function selectPerformanceTab(tab){
  renderProgress();
 }
 document.querySelectorAll('[data-performance-tab]').forEach(b=>b.onclick=()=>selectPerformanceTab(b.dataset.performanceTab));
-function trainingFeedback(sessions,profile){
- const out=[],add=(priority,title,evidence,action,confidence)=>out.push({priority,title,evidence,action,confidence});
- const valid=(v,min,max)=>v!==''&&v!=null&&Number.isFinite(Number(v))&&Number(v)>=min&&Number(v)<=max;
- const avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
- const ss=[...sessions].sort((a,b)=>a.date.localeCompare(b.date));
- const recent=ss.slice(-12), hist=ipsHistory(ss,profile);
- const points=ipsPoints(ss,hist,null,'General');
- const byId=new Map(ss.map((s,i)=>[s.id,points[i]]));
- const pain=recent.filter(s=>valid(s.pain,0,10)&&Number(s.pain)>=5);
- if(pain.length&&pain.some(s=>ss.slice(-3).includes(s)))add(100,'Molestias que conviene revisar',pain.length+' sesiones recientes con molestias de 5/10 o más.','Evita movimientos que agraven el dolor; si persiste o limita tu actividad, consulta a un profesional.','Registro directo');
- const sleep=recent.filter(s=>valid(s.sleep,0,24));
- if(sleep.length>=3&&avg(sleep.map(s=>Number(s.sleep)))<7)add(75,'Prioriza el descanso','Media de '+fmt(avg(sleep.map(s=>Number(s.sleep))))+' h en '+sleep.length+' sesiones con sueño registrado.','Intenta dormir 7–9 horas y observa tu respuesta.','Orientativa');
- for(const [field,label,lo,hi,cut,action] of [['sleep','Sueño',0,24,7,'Prioriza noches de descanso suficiente.'],['fatigue','Fatiga',1,5,4,'Revisa la recuperación y la distribución de las sesiones.'],['energy','Energía',1,5,3,'Revisa descanso y alimentación antes de entrenar.']]){
-  const pairs=[];
-  for(const split of new Set(recent.map(s=>s.split))){
-   const rows=recent.filter(s=>s.split===split&&valid(s[field],lo,hi)&&byId.get(s.id)?.value!=null&&byId.get(s.id).compared.length>=3);
-   const bad=rows.filter(s=>field==='fatigue'?Number(s[field])>=cut:Number(s[field])<cut),good=rows.filter(s=>!bad.includes(s));
-   if(bad.length>=3&&good.length>=3){const delta=avg(good.map(s=>byId.get(s.id).value))-avg(bad.map(s=>byId.get(s.id).value));if(delta>=3)pairs.push({split,delta,n:rows.length})}
-  }
-  if(pairs.length){const p=pairs.sort((a,b)=>b.delta-a.delta)[0];add(65,label+' y rendimiento',splitName(p.split)+': diferencia media de '+fmt(p.delta)+' puntos IPS en '+p.n+' sesiones con datos válidos.',' '+action+' Es una asociación, no una causa demostrada.','Exploratoria')}
- }
- const series=new Map();
- for(const s of ss)for(const e of s.exercises||[]){
-  const key=JSON.stringify([e.machineId,normExercise(e.name),normExercise(e.setup),normExercise(e.loadBasis)]);
-  const work=(e.sets||[]).filter(t=>t.type!=='warmup'&&valid(t.load,0,9999)&&valid(t.reps,1,1000));
-  if(!work.length)continue;
-  const arr=series.get(key)||[];arr.push({s,e,work});series.set(key,arr);
- }
- for(const arr of series.values()){
-  if(arr.length<2||!recent.includes(arr[arr.length-1].s))continue;
-  const a=arr[arr.length-2],b=arr[arr.length-1];
-  if(a.s.id===b.s.id)continue;
-  const x=a.work[0],y=b.work[0];
-  if(Number(x.load)===Number(y.load)&&Number(x.reps)===Number(y.reps)&&valid(x.rir,0,10)&&valid(y.rir,0,10)&&Number(y.rir)-Number(x.rir)>=1)add(45,'Más margen en '+b.e.name,'Primera serie: misma carga y repeticiones, RIR '+x.rir+' → '+y.rir+'.','Confirma la tendencia antes de subir la carga.','Orientativa');
-  if(arr.length>=4&&!normExercise(b.e.loadBasis).includes('asistencia')){
-   const last=arr.slice(-4),scores=last.map(z=>Math.max(...z.work.filter(t=>Number(t.reps)<=15).map(t=>Number(t.load)*(1+Number(t.reps)/30))));
-   if(scores.every(v=>Number.isFinite(v)&&v>0)&&Math.max(...scores)/Math.min(...scores)<=1.025)add(35,'Marca estable: '+b.e.name,'Cuatro exposiciones comparables con una variación inferior al 2,5 % en la mejor marca estimada.','Revisa técnica, RIR y descansos; no cambies el programa solo por esta señal.','Orientativa');
+function trainingFeedback(sessions,profile={},measures=[]){
+ const num=v=>v==null||String(v).trim()===''||!Number.isFinite(+v)?null:+v;
+ const f=v=>Number(v.toFixed(2)).toLocaleString('es-ES'),med=a=>{const b=a.filter(Number.isFinite).sort((x,y)=>x-y),i=b.length>>1;return b.length?(b[i]+b[(b.length-1)>>1])/2:null};
+ const day=d=>Date.parse(d+'T00:00:00Z')/86400000,clean=v=>String(v||'').trim().toLowerCase().replace(/\s+/g,' ');
+ const ss=sessions.slice().sort((a,b)=>a.date.localeCompare(b.date)||String(a.createdAt||'').localeCompare(String(b.createdAt||'')));
+ if(!ss.length)return [];
+ const end=day(ss.at(-1).date),weights=new Map(),groups=new Map(),weeks=new Map(),out=[],vol=new Map();
+ for(const m of measures)if(+m.values?.peso>0)weights.set(m.date,+m.values.peso);
+ for(const s of ss)if(+s.bodyWeight>0)weights.set(s.date,+s.bodyWeight);
+ const region=e=>{const m=unifiedMuscle(e);return ['Empuje','Tirón','Pierna'].find(k=>UNIFIED_GROUPS[k].includes(m))||'Otro'};
+ const add=(kind,rank,title,label,value,detail,action,rows,tone='info',bars=null)=>{
+  const item={kind,rank,title,label,value,detail:[detail],action,rows:rows.slice(),tone,bars};out.push(item);return item
+ };
+ for(const s of ss){
+  const bw=+s.bodyWeight>0?+s.bodyWeight:weights.get(s.date),d=day(s.date);
+  let order=0;
+  for(const e of s.exercises||[]){
+   const work=(e.sets||[]).filter(t=>(t.type||'work')==='work'&&num(t.load)!=null&&+t.load>=0&&+t.reps>0);
+   if(!work.length)continue;
+   const g=region(e),basis=normExercise(e.loadBasis),n=normExercise(e.name),assist=/asistencia/.test(basis)||/asistid/.test(n),body=assist||basis==='peso corporal'||/dominada|fondos en paralelas|flexiones/.test(n);
+   const pos=order++;
+   if(!weeks.has(g))weeks.set(g,new Map());
+   const w=weeks.get(g),v=w.get(s.id)||{s,d,count:0};v.count+=work.length;w.set(s.id,v);
+   if(body&&!bw)continue;
+   const sets=work.map(t=>{
+    const raw=+t.load,base=!assist&&body&&basis==='peso corporal'&&Math.abs(raw-bw)<=bw*.2?0:raw;
+    return {k:+((body?bw:0)+(assist?-base:base)).toFixed(3),raw,r:+t.reps,rir:num(t.rir),rest:+t.rest>0?+t.rest:null}
+   });
+   if(sets.some(t=>t.k<0))continue;
+   const key=JSON.stringify([clean(e.name),e.machineId,clean(e.setup),clean(e.loadBasis),assist,body&&/flexion|hiperextension|abdominal|elevacion de piernas/.test(n)?bw:null]);
+   if(!groups.has(key))groups.set(key,[]);
+   const arr=groups.get(key),prev=arr.at(-1);
+   if(prev?.s===s){prev.sets.push(...sets);continue}
+   arr.push({s,d,g,e,sets,pos,body,assist,bw});
   }
  }
- const restPairs=[];
- for(const arr of series.values())for(const z of arr.filter(z=>recent.includes(z.s)))for(let i=1;i<z.work.length;i++){
-  const a=z.work[i-1],b=z.work[i];if(Number(a.load)>0&&Number(a.load)===Number(b.load)&&valid(a.rest,1,3600))restPairs.push({short:Number(a.rest)<90,drop:1-Number(b.reps)/Number(a.reps),key:JSON.stringify([z.e.machineId,normExercise(z.e.name),normExercise(z.e.setup),normExercise(z.e.loadBasis)])});
+ // Four complete rolling weeks immediately before the latest seven logged calendar days.
+ for(const [g,map] of weeks){
+  const rows=[...map.values()].filter(x=>end-x.d<35),bins=Array.from({length:5},(_,i)=>rows.filter(x=>Math.floor((end-x.d)/7)===i));
+  const totals=bins.map(b=>b.reduce((a,x)=>a+x.count,0)),base=med(totals.slice(1)),now=totals[0];
+  if(!now||end-day(ss[0].date)<28||bins.slice(1).filter(b=>b.length).length<3||!base||Math.abs(now-base)<Math.max(2,base*.25,2*med(totals.slice(1).map(t=>Math.abs(t-base)))))continue;
+  const context=[];
+  for(const [k,label] of [['fatigue','Fatiga'],['pain','Molestias'],['rpe','RPE global']]){
+   const values=b=>b.map(x=>num(x.s[k])).filter(Number.isFinite),a=values(bins.slice(1).flat()),b=values(bins[0]);
+   if(a.length>=3&&b.length>=2&&med(b)>=med(a)+1)context.push(label+' de sesión '+f(med(a))+' → '+f(med(b)));
+  }
+  vol.set(g,{rows,used:false,context,base,now,msg:g+' · '+f(base)+' → '+now+' series de trabajo. Últimos 7 días frente a la mediana de los cuatro bloques anteriores ('+totals.slice(1).reverse().join(', ')+').'});
  }
- for(const key of new Set(restPairs.map(x=>x.key))){const rows=restPairs.filter(x=>x.key===key),a=rows.filter(x=>x.short),b=rows.filter(x=>!x.short);if(a.length>=4&&b.length>=4&&avg(a.map(x=>x.drop))-avg(b.map(x=>x.drop))>=.15){add(55,'Descansos entre series','En un mismo ejercicio, la caída media de repeticiones es mayor con pausas inferiores a 90 s ('+rows.length+' transiciones).','Prueba descansos más largos y compara series equivalentes.','Exploratoria');break}}
- return out.sort((a,b)=>b.priority-a.priority);
+ const first=x=>x.sets[0],seq=x=>x.sets.map(t=>t.r).join('–'),sum=x=>x.sets.reduce((a,t)=>a+t.r,0);
+ const similar=(x,y)=>x.sets.length===y.sets.length&&x.sets.every((t,i)=>{
+  const u=y.sets[i];return t.k===u.k&&(i===x.sets.length-1||!t.rest||!u.rest||Math.abs(t.rest-u.rest)<=Math.max(15,.2*u.rest))
+ });
+ const stable=[],stuck=[];
+ for(const history of groups.values()){
+  let h=history.slice(),b=h.at(-1);
+  if(h.length<2||end-b.d>28)continue;
+  const label=b.g+' · '+b.e.name,unit=b.body?' kg netos aprox.':' kg',load=k=>f(k)+unit;
+  const meta=[b.e.loadBasis,b.e.setup,b.e.machineId&&!String(b.e.machineId).startsWith('exercise-')&&machineById(b.e.machineId).name].filter(Boolean).join(' · ');
+  const gaps=h.slice(1).map((x,i)=>x.d-h[i].d);
+  let cut=0;
+  for(let i=3;i<gaps.length;i++){const usual=med(gaps.slice(Math.max(0,i-6),i));if(gaps[i]>=Math.max(14,usual*2.5)){
+   cut=i+1;if(cut===h.length-1)add('return',77,'Vuelta al ejercicio',label,gaps[i]+' días','Intervalo habitual de '+f(usual)+' días. Esta sesión inicia una nueva referencia.','Repite en condiciones similares antes de valorar la tendencia.',h.slice(Math.max(0,i-6)))
+  }}
+  h=h.slice(cut);if(h.length<2)continue;
+  const a=h.at(-2),x=first(a),y=first(b),local=[];
+  const emit=(kind,rank,title,value,detail,action,rows,tone,bars)=>{
+   const item=add(kind,rank,title,label,value,detail,action,rows,tone,bars);local.push(item);return item
+  };
+  const equal=h.filter(z=>first(z).k===y.k),same=equal.filter(z=>first(z).r===y.r);
+  const margin=(p,q)=>p.rir!=null&&q.rir!=null?' RIR '+f(p.rir)+' → '+f(q.rir)+'.':'';
+  const prev=equal.at(-2),heavy=h.slice(0,-1).reverse().find(z=>first(z).r===y.r);
+  const match=h.slice(0,-1).reverse().find(z=>similar(z,b));
+  let decline=null;
+  // Compare a fixed first work set, using the same baseline for both recent exposures.
+  for(const reps of [true,false]){
+   const pool=reps?equal:h.filter(z=>first(z).r===y.r),val=z=>reps?first(z).r:first(z).k;
+   if(pool.length<2||decline)continue;
+   for(const count of [2,1]){
+    const ref=pool.slice(-6-count,-count),last=pool.slice(-count);
+    if(!ref.length||count===2&&(ref.length<4||last[0]!==a))continue;
+    const mid=med(ref.map(val)),mad=med(ref.map(z=>Math.abs(val(z)-mid)));
+    if(!last.every(z=>mid-val(z)>=Math.max(reps?1:.025*mid,2*mad,.01)))continue;
+    const notes=[];
+    for(const [key,name,suffix,dir,limit] of [['sleep','Sueño',' h',-1,1],['fatigue','Fatiga','',1,1],['pain','Molestias de sesión','',1,1],['energy','Energía','',-1,1],['rpe','RPE global','',1,1]]){
+     const v=num(b.s[key]),m=med(ref.map(z=>num(z.s[key])));
+     if(v!=null&&(m!=null&&(v-m)*dir>=limit||key==='sleep'&&v<7||key==='pain'&&v>=4||key==='fatigue'&&v>=4))notes.push(name+' '+f(v)+suffix+(m!=null?' (habitual '+f(m)+suffix+')':''));
+    }
+    if(b.pos>med(ref.map(z=>z.pos)))notes.push('Ejercicio más tarde en la sesión');
+    const volume=end-b.d<7?vol.get(b.g):null;
+    if(ref.length<4&&(!notes.length||last[0]!==b||!reps))continue;
+    if(count===1&&ref.length<4&&val(a)===val(b)&&pool.at(-2)===a)continue;
+    decline=emit('drop',count===2?96:notes.length||volume?72:23,count===2?'Descenso repetido':'Bajada puntual',f(mid)+' → '+last.map(z=>f(val(z))).join(' → ')+(reps?' reps':unit),'Primera serie '+(reps?'con '+load(y.k):'de '+y.r+' reps')+'. Mediana previa ('+ref.length+') frente a '+(count===2?'las dos últimas.':'la última.')+(margin(first(ref.at(-1)),y)?' Frente a la anterior de referencia.'+margin(first(ref.at(-1)),y):''),'Repite la carga y el orden para comprobar si la bajada se mantiene.',ref.concat(last),'watch');
+    if(notes.length)decline.detail.push('Coincidencia en la última sesión · '+notes.join(' · ')+'.');
+    if(volume){volume.used=true;decline.detail.push(volume.msg,...volume.context);decline.rows.push(...volume.rows)}
+    break
+   }
+  }
+  if(!decline&&match&&b.sets.length>1&&first(match).r===y.r){
+   const comparable=h.filter(z=>similar(z,b)&&first(z).r===y.r),ref=comparable.slice(-8,-2),last=comparable.slice(-2),mid=med(ref.map(sum));
+   if(ref.length>=4&&last[0]===a&&last.every(z=>mid-sum(z)>=Math.max(2,2*med(ref.map(q=>Math.abs(sum(q)-mid)))))){
+    decline=emit('drop',94,'Descenso entre series',mid+' → '+last.map(sum).join(' → ')+' reps','Total de '+b.sets.length+' series a las mismas cargas. Mediana de '+ref.length+' sesiones frente a las dos últimas.','Mantén la carga y registra las pausas para comparar las últimas series.',ref.concat(last),'watch');
+    const v=vol.get(b.g);if(v&&end-b.d<7){v.used=true;decline.detail.push(v.msg,...v.context);decline.rows.push(...v.rows)}
+    const notes=['sleep','fatigue','pain','rpe'].map((k,j)=>num(b.s[k])==null?'':['Sueño','Fatiga','Molestias de sesión','RPE global'][j]+' '+f(+b.s[k])+(j?'':' h')).filter(Boolean);
+    if(notes.length)decline.detail.push('Coincidencia en la última sesión · '+notes.join(' · '));
+   }
+  }
+  if(!decline&&match&&match.sets.length>1&&first(match).r===y.r&&sum(b)>sum(match)){
+   emit('series',85,'Más repeticiones entre series',seq(match)+' → '+seq(b),'Mismas cargas por serie ('+b.sets.map(t=>f(t.k)).join(' / ')+unit+'). '+sum(match)+' → '+sum(b)+' reps totales.'+margin(first(match),y),'Mantén las pausas y comprueba si consolidas las últimas series.',[match,b],'up',[sum(match),sum(b)]);
+  }else if(!decline&&prev&&first(prev).r<y.r){
+   emit('direct',84,'Más repeticiones',load(y.k)+' · '+first(prev).r+' → '+y.r+' reps','Primera serie frente a la anterior con esa carga.'+margin(first(prev),y),'Comprueba si repites la marca con el mismo margen.',[prev,b],'up');
+  }else if(!decline&&heavy&&first(heavy).k<y.k){
+   emit('direct',84,b.assist&&first(heavy).raw>y.raw?'Menos asistencia':'Más carga',f(first(heavy).k)+' → '+load(y.k),'Primera serie de '+y.r+' reps.'+margin(first(heavy),y)+(b.assist?' Asistencia '+first(heavy).raw+' → '+y.raw+' kg.':''),'Repite las mismas repeticiones y compara el esfuerzo.',[heavy,b],'up');
+  }
+  if(!decline&&!local.length&&a.sets.length===b.sets.length){
+   const j=b.sets.findIndex((t,i)=>{
+    const p=a.sets[i];
+    return i>0&&((p.k===t.k&&p.r<t.r)||(p.r===t.r&&p.k<t.k))&&b.sets.slice(0,i).every((u,k)=>{
+     const old=a.sets[k];return old.k===u.k&&old.r===u.r&&(!old.rest||!u.rest||Math.abs(old.rest-u.rest)<=Math.max(15,.2*old.rest))
+    })
+   });
+   if(j>0&&b.sets.slice(j+1).every((t,i)=>t.k>=a.sets[j+i+1].k&&t.r>=a.sets[j+i+1].r)){
+    const p=a.sets[j],q=b.sets[j];
+    emit('direct',80,'Mejora en la serie '+(j+1),p.k===q.k?load(q.k)+' · '+p.r+' → '+q.r+' reps':f(p.k)+' → '+load(q.k),'Serie '+(j+1)+' de '+q.r+' reps con el mismo trabajo previo.'+margin(p,q),'Repite las series previas y comprueba si mantienes la mejora.',[a,b],'up')
+   }
+  }
+  const rr=same.slice(-4);
+  if(rr.length===4&&rr.every(z=>first(z).rir!=null)){
+   const old=med(rr.slice(0,2).map(z=>first(z).rir));
+   if(rr.slice(-2).every(z=>first(z).rir>=old+1))emit('margin',79,'Más margen percibido','RIR '+f(old)+' → '+f(med(rr.slice(-2).map(z=>first(z).rir))),load(y.k)+' × '+y.r+' en la primera serie. Medianas de dos sesiones frente a otras dos.','Comprueba si mantienes ese margen con la misma técnica.',rr,'up')
+  }
+  const pattern=(key,title,left,right,L,R,score,unitText,action,min=1)=>{
+   if(L.length<3||R.length<3)return;
+   const u=med(L.map(score)),v=med(R.map(score));
+   if(u-v<min||L.filter(z=>score(z)>v).length<L.length*.6||R.filter(z=>score(z)<u).length<R.length*.6)return;
+   const msg='Patrón observado · '+title+' con '+load(y.k)+'. '+left+' ('+L.length+'): '+f(u)+unitText+'. '+right+' ('+R.length+'): '+f(v)+unitText+'. Medianas a igual carga. La coincidencia no demuestra la causa.';
+   if(unitText===' reps perdidas'&&u<=0)return;
+   if(decline){decline.detail.push(msg);decline.rows.push(...L,...R)}
+   else emit(key,54,title,left+' · '+f(u)+unitText,msg,action,L.concat(R),'info',[u,v]);
+  };
+  const pool=equal.slice(-16),score=z=>first(z).r;
+  pattern('order','Más reps al empezar','Primero','Después',pool.filter(z=>!z.pos),pool.filter(z=>z.pos),score,' reps','Prueba a colocarlo primero y compara la primera serie.');
+  for(const [k,title,threshold,lowGood] of [['sleep','Sueño y primera serie',7,false],['fatigue','Fatiga y primera serie',4,true],['pain','Molestias de sesión y primera serie',1,true],['energy','Energía y primera serie',3,false]]){
+   const valid=pool.filter(z=>num(z.s[k])!=null),lo=valid.filter(z=>+z.s[k]<threshold),hi=valid.filter(z=>+z.s[k]>=threshold),t=threshold+(k==='sleep'?' h':'');
+   pattern('context',title,lowGood?'< '+t:'≥ '+t,lowGood?'≥ '+t:'< '+t,lowGood?lo:hi,lowGood?hi:lo,score,' reps','Vuelve a registrar este dato y compara la primera serie en el mismo orden.');
+  }
+  const pairs=same.slice(-16).filter(z=>z.sets[1]?.k===y.k&&first(z).rest),pause=pairs.map(z=>first(z).rest).sort((a,b)=>a-b)[Math.floor((pairs.length-1)/2)];
+  if(pause)pattern('rest','Más caída con pausas cortas','Hasta '+f(pause)+' s','Más de '+f(pause)+' s',pairs.filter(z=>first(z).rest<=pause),pairs.filter(z=>first(z).rest>pause),z=>y.r-z.sets[1].r,' reps perdidas','Prueba una pausa más larga tras la primera serie y compara la segunda.');
+  for(const item of local){
+   if(meta)item.detail.push(meta);
+   if(item.kind==='series'&&item.rows.some(z=>z.sets.slice(0,-1).some(t=>!t.rest)))item.detail.push('Faltan pausas para comparar todos los descansos.');
+   if(b.body)item.detail.push('Carga aproximada con el peso del día y el lastre o la asistencia registrados.');
+  }
+  const span=h.slice(-8);
+  if(span.length>=4&&span.every(z=>similar(z,b)&&seq(z)===seq(b))&&!local.some(i=>['direct','margin','series','drop'].includes(i.kind))){
+   const rising=span.some((z,i)=>span.slice(0,i).some(p=>z.sets.some((t,j)=>t.rir!=null&&p.sets[j].rir!=null&&t.rir>p.sets[j].rir)));
+   if(!rising){
+    const plateau=['strength','hypertrophy'].includes(profile.goal)&&span.length>=6&&b.d-span[0].d>=35;
+    (plateau?stuck:stable).push({label,span});
+   }
+  }
+ }
+ const discomfort=ss.slice(-3).filter(s=>+s.pain>=5&&!out.some(i=>i.kind==='drop'&&i.rows.some(z=>z.s===s)));
+ if(discomfort.length)add('pain',90,'Molestias registradas','Sesión · '+dateFmt(discomfort.at(-1).date),discomfort.at(-1).pain+' / 10','Valor global de la sesión.','Revisa tus notas y evita los movimientos que agraven las molestias.',discomfort.map(s=>({s})),'watch');
+ for(const [g,v] of vol)if(!v.used){
+  const item=add('volume',v.context.length?78:48,'Cambio de volumen',g,f(v.base)+' → '+v.now+' series',v.msg,'Compara el esfuerzo la próxima semana antes de ajustar las series.',v.rows,v.context.length?'watch':'info',[v.base,v.now]);item.detail.push(...v.context)
+ }
+ for(const list of [stable,stuck])if(list.length){
+  const plateau=list===stuck,maint=profile.goal==='maintenance';
+  add(plateau?'plateau':'stable',plateau?51:30,plateau?'Posible estancamiento':maint?'En línea con mantenimiento':'Trabajo estable',list.length===1?list[0].label:'Balance por ejercicio',list.length+' ejercicio'+(list.length===1?'':'s'),(plateau?'Al menos cinco semanas sin avances en las series comparables. ':'Mismas cargas y repeticiones. ')+'El margen solo se compara cuando consta. '+list.map(z=>z.label+' ('+z.span.length+')').join(' · '),plateau?'Si buscas progresar, prueba una repetición más con margen y registra el RIR.':'',list.flatMap(z=>z.span),plateau?'info':'neutral')
+ }
+ return out.sort((a,b)=>b.rank-a.rank||b.rows.at(-1).s.date.localeCompare(a.rows.at(-1).s.date))
 }
 function renderTrainingAnalysis(){
- const root=$('trainingAnalysis');if(!root)return;
- const items=trainingFeedback(data.sessions,data.profile);
- const render=x=>'<article style="border-top:1px solid #34445a;padding:14px 0"><strong>'+escapeHtml(x.title)+'</strong><p style="margin:6px 0">'+escapeHtml(x.evidence)+'</p><p style="margin:6px 0;color:#67d2cb">'+escapeHtml(x.action)+'</p><span class="hint">'+escapeHtml(x.confidence)+'</span></article>';
- root.innerHTML=items.length?items.slice(0,3).map(render).join('')+(items.length>3?'<details><summary>Más observaciones ('+(items.length-3)+')</summary>'+items.slice(3).map(render).join('')+'</details>':''):'<div class="empty"><b>Sin señales destacadas por ahora</b>Continúa registrando sesiones. La falta de datos no significa que todo esté bien ni que exista un problema.</div>';
- root.innerHTML+='<details><summary>Cómo se analiza</summary><p class="hint">Solo datos registrados. Las asociaciones son exploratorias, no causales. Las comparaciones de marcas requieren el mismo equipo y ajustes. Los umbrales son orientativos, no diagnósticos. El IPS no cambia.</p></details>';
+ const root=$('trainingAnalysis');if(!root||performanceTab!=='analysis')return;
+ const items=trainingFeedback(data.sessions,data.profile,data.measurements),esc=escapeHtml;
+ const top=[],extra=[],seen=new Set();
+ for(const i of items){
+  if(top.length<3&&!seen.has(i.kind)&&!top.some(t=>t.label===i.label)&&!(i.kind==='drop'&&i.rank===23&&items.some(t=>t.rank>23))){top.push(i);seen.add(i.kind)}
+  else extra.push(i)
+ }
+ const origins=[];
+ function card(i){
+  const sources=[...new Map(i.rows.map(x=>[x.s.id,x.s])).values()].sort((a,b)=>b.date.localeCompare(a.date));
+  const icon={up:'M4 17 10 11 14 14 21 5 M14 5H21V12',watch:i.kind==='drop'?'M4 6 10 12 14 9 21 18 M14 18H21V11':'M12 4 22 20H2Z M12 10V13 M12 16v.2',neutral:'M4 9H20 M4 15H20',info:'M5 18V12 M12 18V5 M19 18V9'}[i.tone];
+  const bars=i.bars&&Math.min(...i.bars)>=0?'<span class="il-bars" aria-hidden="true">'+i.bars.map(v=>'<i style="width:'+100*v/Math.max(...i.bars,1)+'%"></i>').join('')+'</span>':'';
+  return '<details class="il-finding '+i.tone+'"><summary><span class="il-head"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+icon+'"/></svg>'+esc(i.title)+'</span><span class="il-label">'+esc(i.label)+'</span><span class="il-number">'+esc(i.value)+bars+'</span></summary><div class="il-body"><strong>'+sources.length+' sesiones</strong>'+i.detail.map(t=>'<p>'+esc(t)+'</p>').join('')+(i.action?'<div class="il-next"><b>Próxima sesión</b> '+esc(i.action)+'</div>':'')+'<details><summary>Consultar registros</summary>'+sources.map(s=>'<button type="button" class="il-source" data-origin="'+(origins.push(s.id)-1)+'">'+esc(dateFmt(s.date))+' · '+esc(splitName(s.split))+'</button>').join('')+'</details></div></details>'
+ }
+ const grouped=new Map();
+ for(const i of extra){if(!grouped.has(i.kind))grouped.set(i.kind,[]);grouped.get(i.kind).push(i)}
+ root.innerHTML=top.length?top.map(card).join('')+(extra.length?'<details class="il-more"><summary>Ver más ('+extra.length+')</summary>'+[...grouped.values()].map(list=>list.length===1?card(list[0]):'<details><summary>'+esc(list[0].title)+' y similares ('+list.length+')</summary>'+list.map(card).join('')+'</details>').join('')+'</details>':''):'<p class="hint">Sin cambios destacados. Repite ejercicios en condiciones similares para comparar.</p>';
+ root.onclick=ev=>{const btn=ev.target.closest('[data-origin]');if(btn)showSession(origins[+btn.dataset.origin])};
 }
-
 function renderProgress(){renderTrainingAnalysis();renderUnifiedPerformance();renderMusclePerformance();renderStats();if(performanceTab==='stats'){if(!$('statsBody').hidden)renderBodyProgress();if(!$('statsWorkload').hidden)renderWorkloadProgress();}const hist=collectExerciseHistory(),sel=$('progressExercise');const old=sel.value;const entries=Object.entries(hist).sort((a,b)=>a[1][0].name.localeCompare(b[1][0].name));sel.innerHTML=entries.length?entries.map(([k,v])=>`<option value="${escapeHtml(k)}">${escapeHtml(v[0].name)} · ${escapeHtml(machineById(v[0].machineId).brand)}${v[0].setup?' · '+escapeHtml(v[0].setup):''}</option>`).join(''):'<option value="">Registra ejercicios primero</option>';if(entries.some(([k])=>k===old))sel.value=old;updateProgressChart();}
 function updateProgressChart(){const series=getSelectedSeries();let metric=$('progressMetric').value;if(series.length&&series[0].assisted&&metric==='e1rm'){$('progressMetric').value='reps';metric='reps';}drawChart($('progressChart'),series,metric);const vals=series.map(x=>metricVal(x,metric));$('bestMark').textContent=vals.length?fmt(Math.max(...vals))+(metric==='volume'?' kg':metric==='reps'?' reps':' kg'):'—';$('lastMark').textContent=vals.length?fmt(vals[vals.length-1])+(metric==='reps'?' reps':' kg'):'—';const delta=vals.length>1?changePct(vals[0],vals[vals.length-1]):null;$('changeMark').textContent=delta===null?'—':`${delta>0?'+':''}${fmt(delta)}%`;$('changeMark').style.color=delta===null?'var(--text)':delta>=0?'var(--green)':'var(--red)';renderInsights();}
 $('progressExercise').onchange=updateProgressChart;$('progressMetric').onchange=updateProgressChart;$('progressWindow').onchange=updateProgressChart;window.addEventListener('resize',()=>{if($('page-progress').classList.contains('active')){renderUnifiedPerformance();updateProgressChart();renderMusclePerformance();renderBodyProgress();renderWorkloadProgress()}});
