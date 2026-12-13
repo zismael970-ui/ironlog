@@ -627,7 +627,95 @@ body .mgWord{display:block;color:#f5fbf8;line-height:0}
 .measureActions{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}.measureEdit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.measureEdit .field{min-width:0}.measureEdit input{min-width:0;width:100%}.measureEdit .field:first-child,.measureEdit .field:last-of-type{grid-column:1/-1}#measureHistory .workoutrow{flex-wrap:wrap;overflow-wrap:anywhere}#measureHistory .rowright{max-width:100%}.measureActions button,.measureEdit button{min-height:44px}
 .backupActions{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}.backupActions :is(h3,p,.divider){margin:0}.backupActions button,.backupActions summary{min-height:44px;white-space:normal}.backupActions details{margin-top:8px}.backupActions #resetAll{margin-top:12px}
 #modalClose{min-height:44px;min-width:44px;flex-shrink:0}.modalhead{gap:12px}#modalTitle{overflow-wrap:anywhere}:focus-visible{outline:2px solid #ffc670;outline-offset:3px}
-.exercise-card-head .orderLabel{display:grid;gap:4px;color:#cad5cf;font-size:12px;line-height:1.2;text-align:center;margin:0}.exercise-card-head select.orderExercise{border-radius:11px;background-color:#202824;border-color:#637369}.exercise-card-head .removeExercise{min-width:44px;min-height:44px}#toast{pointer-events:none}#historyList .historyEntry{min-height:48px}</style></head>
+.exercise-card-head .orderLabel{display:grid;gap:4px;color:#cad5cf;font-size:12px;line-height:1.2;text-align:center;margin:0}.exercise-card-head select.orderExercise{border-radius:11px;background-color:#202824;border-color:#637369}.exercise-card-head .removeExercise{min-width:44px;min-height:44px}#toast{pointer-events:none}#historyList .historyEntry{min-height:48px}</style><style>
+/* Inicio. La cabecera conserva toda su superficie táctil. */
+#page-dashboard .metric {
+  --tile-tint: color-mix(in srgb, var(--tone) 12%, transparent);
+  background:
+    radial-gradient(ellipse at 0% 0%, color-mix(in srgb, var(--tone) 13%, transparent), transparent 78%),
+    linear-gradient(125deg, #202623, #1a201e);
+  border-color: color-mix(in srgb, var(--tone) 23%, #242b28);
+  box-shadow: inset 0 1px 0 #ffffff08, 0 5px 16px #00000014;
+}
+#page-dashboard .metric:first-child {
+  background: linear-gradient(135deg, #164642, #1b2c28 76%);
+  border-color: #33776b;
+}
+#page-dashboard .metric-head {
+  position: relative;
+  -webkit-tap-highlight-color: transparent;
+}
+@supports selector(:has(*)) {
+  #page-dashboard .metric:has(.metric-head:focus-visible) {
+    outline: 2px solid #ffc670;
+    outline-offset: 2px;
+  }
+  #page-dashboard .metric-head:focus-visible {outline: none}
+}
+#page-dashboard .metric-head > svg {
+  background: var(--tile-tint);
+  border-radius: 12px;
+  padding: 6px;
+  width: 39px;
+  height: 39px;
+  margin: -4px 0 0 -4px;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tone) 13%, transparent);
+}
+#page-dashboard .metric-head[aria-expanded="false"]::after {
+  content: "";
+  position: absolute;
+  right: 3px;
+  top: 7px;
+  width: 8px;
+  height: 8px;
+  border: solid var(--tone);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  opacity: .8;
+  pointer-events: none;
+}
+#page-dashboard .metric-note {color: #c4d2cc}
+#page-dashboard .metric-head > strong {font-variant-numeric: tabular-nums}
+#page-dashboard .metric.expanded {
+  border-color: color-mix(in srgb, var(--tone) 68%, #22312b);
+  box-shadow: inset 0 1px 0 #ffffff0a, 0 8px 22px #0002;
+}
+#page-dashboard .expanded .metric-head > svg {
+  background: var(--tone);
+  stroke: #16231e;
+}
+#page-dashboard .metric-detail {
+  border-color: color-mix(in srgb, var(--tone) 22%, transparent);
+}
+#page-dashboard > .btn {
+  display: flex;
+  justify-content: center;
+  max-width: 800px;
+  margin-inline: auto;
+}
+#page-dashboard #resumeHome[hidden] {display: none}
+@media (hover: hover) and (pointer: fine) {
+  #page-dashboard .metric:not(.expanded):hover {border-color: var(--tone)}
+  #page-dashboard .metric-head:hover::after {opacity: 1}
+}
+@media (prefers-reduced-motion: no-preference) {
+  #page-dashboard .metric {transition: border-color 150ms ease-out}
+  #page-dashboard .metric-head > svg {transition: background-color 150ms ease-out, stroke 150ms ease-out}
+  #page-dashboard .expanded .metric-head > svg {animation: homeIconPress 220ms ease-out}
+  @keyframes homeIconPress {
+    0% {transform: scale(.9)}
+    62% {transform: scale(1.035)}
+    100% {transform: scale(1)}
+  }
+}
+@media (max-width: 500px) and (max-height: 600px) {
+  body:has(#page-dashboard.active) .topbar {margin-bottom: 4px; padding-block: 0}
+  #page-dashboard .overview {margin-top: 6px}
+  #page-dashboard .homeHistory {margin-top: 12px}
+}
+
+</style>
+</head>
 <body>
 <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div><div class="rest-clock" id="restClock" hidden role="region" aria-label="Temporizador de descanso"><output id="restOutput">2:00</output><button class="btn ghost tiny" id="restLess" aria-label="Restar 30 segundos">−30 s</button><button class="btn ghost tiny" id="restMore">+30 s</button><button class="btn ghost tiny" id="restStop" aria-label="Cerrar descanso">×</button></div><div class="app">
 <aside class="sidebar" id="sidebar">
@@ -1001,7 +1089,7 @@ body:has(#page-wellness.active) #pageTitle{display:inline-block}
 <path d="M135 15L126 24C122 19 117 17 111 17C102 17 97 23 97 31S103 45 112 45C117 45 120 44 123 42V37H110V27H136V48C130 54 121 57 111 57C94 57 83 46 83 31C83 15 95 4 111 4C122 4 129 8 135 15Z"/>
 <path d="M137 18H151L160 41L168 18H182L165 59Q160 71 148 71Q141 71 136 68L140 58Q148 62 151 57L152 55Z"/>
 <path d="M185 56V18H198V23Q202 17 210 17Q218 17 222 24Q227 17 236 17Q250 17 250 32V56H237V35Q237 28 231 28Q225 28 225 35V56H212V35Q212 28 206 28Q198 28 198 36V56Z"/>
-</g></svg></strong><small>4.2</small></div></div>
+</g></svg></strong><small>4.2.1</small></div></div>
     <div id="accountView"></div>
   </div>
 </div>
