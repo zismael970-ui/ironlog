@@ -319,7 +319,7 @@ button:disabled {opacity:.53;cursor:default}
 #rankLegend{display:flex;flex-wrap:wrap;gap:12px;padding:12px 0}
 .trendFilters{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:7px;margin:14px 0 6px}
 .trendFilters select,#rawDetail select{min-width:0;width:100%;text-overflow:ellipsis;padding:8px}
-#unifiedChart{width:100%;height:clamp(220px,32vh,370px);display:block;touch-action:pan-y;user-select:none;cursor:crosshair}
+#unifiedChart{width:100%;height:clamp(220px,32vh,370px);display:block;touch-action:pan-y;user-select:none;cursor:grab}#unifiedChart,#mgWake .graph,#mgWake .hits button{-webkit-user-select:none;-webkit-touch-callout:none}
 #periods button{font-size:13px}
 .trendKey{margin:10px 0;flex-wrap:wrap;gap:12px}
 .trendKey span:before{content:'';display:inline-block;width:16px;height:3px;background:#59dbcf;vertical-align:middle;margin-right:6px}
@@ -1192,7 +1192,7 @@ body .mgWord{display:block;color:#f5fbf8;line-height:0}
 <path d="M135 15L126 24C122 19 117 17 111 17C102 17 97 23 97 31S103 45 112 45C117 45 120 44 123 42V37H110V27H136V48C130 54 121 57 111 57C94 57 83 46 83 31C83 15 95 4 111 4C122 4 129 8 135 15Z"/>
 <path d="M137 18H151L160 41L168 18H182L165 59Q160 71 148 71Q141 71 136 68L140 58Q148 62 151 57L152 55Z"/>
 <path d="M185 56V18H198V23Q202 17 210 17Q218 17 222 24Q227 17 236 17Q250 17 250 32V56H237V35Q237 28 231 28Q225 28 225 35V56H212V35Q212 28 206 28Q198 28 198 36V56Z"/>
-</g></svg></strong><small>4.3</small></div></div>
+</g></svg></strong><small>4.3.1</small></div></div>
     <div id="accountView"></div>
   </div>
 </div>
@@ -2864,7 +2864,7 @@ function workingLoad(e,raw,mass){
  const legacyTotal=legacyBodyTotal(e,weight,mass);
  return +(mass*fraction+(legacyTotal?0:weight)).toFixed(3)
 }
-const trend={months:0,points:[],start:0,size:0,selected:null,profile:null};
+const trend={months:0,points:[],offset:0,start:0,size:0,selected:null,profile:null};
 
 const shortDate=d=>new Date(d+'T12:00:00').toLocaleDateString('es-ES',{day:'numeric',month:'short'});
 const clampGym=(v,min,max)=>Math.max(min,Math.min(max,v));
@@ -2998,19 +2998,23 @@ function renderUnifiedPerformance(history){
 }
 const scrollTrend=chartPan({
  bounds:()=>[0,Math.max(0,trend.points.length-trend.size)],
- read:()=>trend.start,
- preview:position=>paintTrend(position),
- commit:position=>moveWindow(position,trend.size)
+ read:()=>trend.offset,
+ write:value=>{
+  trend.offset=value;
+  trend.start=Math.round(value);
+ },
+ paint:paintTrend
 });
-function paintTrend(offset){
- const {points,size}=trend;
- const scrolling=Number.isFinite(offset);
- const position=scrolling?offset:trend.start;
- const start=Math.round(position);
- const selected=scrolling?null:trend.selected;
+function paintTrend(){
+ const {points,size,start,selected,offset:position}=trend;
  const visible=points.slice(start,start+size);
- const index=selected??start+size-1,p=points[index];
- $('older').disabled=!start;$('newer').disabled=start+size>=points.length;
+ const index=selected??trend.defaultIndex,p=points[index];
+ $('older').disabled=position<=0;$('newer').disabled=position+size>=points.length;
+ const canvas=$('unifiedChart');
+ // Refresh the summary only when its content changes.
+ const infoKey=[selected,start,size,$('rankLegend').hidden].join('/');
+ if(!p||trend.summaryPoint!==p||trend.infoKey!==infoKey){
+ trend.summaryPoint=p;trend.infoKey=infoKey;
  $('unifiedValue').textContent=p?p.value.toLocaleString('es-ES',{maximumFractionDigits:2}):'—';
  $('rankButton').hidden=!p;$('pointLink').hidden=!p;$('unifiedChartWrap').hidden=!p;
  $('rankTrack').hidden=!p;
@@ -3026,13 +3030,15 @@ function paintTrend(offset){
  $('pointNote').textContent=p.matched?p.matched+'/'+p.rows.length+' comparables':'Referencia inicial';
  $('windowDates').textContent=shortDate(visible[0].session.date)+' – '+shortDate(visible.at(-1).session.date);
  if(selected!=null)$('windowDates').textContent=shortDate(p.session.date)+' · tendencia '+fmt(p.mean);
- const canvas=$('unifiedChart'),w=canvas.clientWidth,h=canvas.clientHeight;
+
  canvas.setAttribute('aria-label',dateFmt(p.session.date)+' · '+p.value+' · '+rank[1]+'. Flechas para cambiar de sesión.');
+ }
+ const w=canvas.clientWidth,h=canvas.clientHeight;
  if(!w||!h)return;
  const ctx=canvas.getContext('2d'),scale=devicePixelRatio||1;
  if(canvas.width!==Math.round(w*scale)||canvas.height!==Math.round(h*scale)){canvas.width=Math.round(w*scale);canvas.height=Math.round(h*scale)}
  ctx.setTransform(scale,0,0,scale,0,0);ctx.clearRect(0,0,w,h);
- let low=p.value,high=p.value;
+ let low=Infinity,high=-Infinity;
  for(const q of visible){low=Math.min(low,q.value,q.mean);high=Math.max(high,q.value,q.mean)}
  const full=$('fullScale').checked;
  let min=Math.min(full?0:Infinity,Math.floor(low-4)),max=Math.max(full?90:-Infinity,Math.ceil(high+5));
@@ -3067,16 +3073,10 @@ function paintTrend(offset){
  const first=position===start?start:Math.floor(position);
  const last=position===start?start+size-1:Math.ceil(position)+size-1;
  const series=points.slice(first,last+1);
- if(scrolling){
-  for(let i=first;i<=last;i++){
-   const px=x(i-start);
-   if(i%stride===0&&px>=left-3&&px<=w-18)ctx.fillText(shortDate(points[i].session.date),Math.min(w-26,px),h-7);
-  }
- }else{
-  for(let j=0;j<ticks;j++){
-   const i=ticks===1?0:Math.round(j*(size-1)/(ticks-1));
-   ctx.fillText(shortDate(visible[i].session.date),Math.min(w-26,x(i)),h-7);
-  }
+ // Anchor each label to its observation, independent of how the chart was moved.
+ for(let i=first;i<=last;i++){
+  const px=x(i-start);
+  if((points.length-1-i)%stride===0&&px>=left-3&&px<=w-10)ctx.fillText(shortDate(points[i].session.date),Math.min(w-26,px),h-7);
  }
  ctx.save();
  ctx.beginPath();ctx.rect(left-6,top-6,right-left+12,bottom-top+12);ctx.clip();
@@ -3120,15 +3120,16 @@ function resetTrendWindow(){
   end.setDate(Math.min(day,new Date(end.getFullYear(),end.getMonth()+1,0).getDate()));
   start=points.findIndex(p=>new Date(p.session.date+'T12:00:00')>=end)
  }
- trend.start=start;trend.size=points.length-start;trend.selected=null;
+ trend.offset=trend.start=start;trend.size=points.length-start;trend.defaultIndex=points.length-1;trend.selected=null;
  document.querySelectorAll('[data-months]').forEach(b=>b.setAttribute('aria-pressed',String(!count&&+b.dataset.months===trend.months)));
  paintTrend()
 }
-function moveWindow(start,size){
+function moveWindow(start,size,zoom=false){
  scrollTrend.cancel();
  trend.size=clampGym(Math.round(size),Math.min(2,trend.points.length),trend.points.length);
- trend.start=clampGym(Math.round(start),0,trend.points.length-trend.size);
- trend.selected=null;paintTrend()
+ trend.offset=trend.start=clampGym(Math.round(start),0,trend.points.length-trend.size);
+ if(!zoom){trend.defaultIndex=trend.start+trend.size-1;trend.selected=null}
+ paintTrend()
 }
 function initTrend(){
 
@@ -3151,45 +3152,65 @@ function initTrend(){
  const fingers=new Map();
  let drag=null,lastTap=null;
  const fraction=x=>clampGym((x-trend.geometry.left)/(trend.geometry.right-trend.geometry.left),0,1);
- function inspect(x){trend.selected=trend.start+Math.round(fraction(x)*(trend.size-1));paintTrend()}
+ function inspect(x){
+  trend.selected=clampGym(Math.round(trend.offset+fraction(x)*(trend.size-1)),0,trend.points.length-1);
+  paintTrend();
+ }
  const position=e=>({x:e.clientX-canvas.getBoundingClientRect().left,y:e.clientY-canvas.getBoundingClientRect().top});
  const distance=(a,b)=>Math.max(1,Math.hypot(a.x-b.x,a.y-b.y));
  canvas.addEventListener('pointerdown',event=>{
-  if(!trend.geometry||!trend.size)return;
-  canvas.setPointerCapture(event.pointerId);fingers.set(event.pointerId,position(event));
+  if(!trend.geometry||!trend.size||event.button!==0||fingers.size>=2)return;
+  canvas.setPointerCapture(event.pointerId);
+  fingers.set(event.pointerId,position(event));
   const [a,b]=fingers.values();
-  drag={...a,start:scrollTrend.begin(),size:trend.size,time:performance.now(),inspect:false,moved:false};
+  drag={...a,start:trend.offset,size:trend.size,span:trend.geometry.right-trend.geometry.left};
+  drag.braking=scrollTrend.begin(event,drag.span/Math.max(1,drag.size-1),drag.span);
+  if(drag.braking)lastTap=null;
   if(b){drag.distance=distance(a,b);drag.anchor=fraction((a.x+b.x)/2);lastTap=null}
  });
- canvas.addEventListener('pointermove',event=>{
-  if(!drag||!fingers.has(event.pointerId))return;
-  fingers.set(event.pointerId,position(event));const [a,b]=fingers.values();
+ function trackTrend(event){
+  if(!drag||!trend.geometry||!fingers.has(event.pointerId))return;
+  fingers.set(event.pointerId,position(event));
+  const [a,b]=fingers.values();
   if(b&&drag.distance){
-   const size=clampGym(Math.round(drag.size*drag.distance/distance(a,b)),2,trend.points.length);
-   moveWindow(drag.start+(drag.size-1)*drag.anchor-(size-1)*fraction((a.x+b.x)/2),size);return
+   if(event.type==='pointermove'){
+    const size=clampGym(Math.round(drag.size*drag.distance/distance(a,b)),2,trend.points.length);
+    moveWindow(drag.start+(drag.size-1)*drag.anchor-(size-1)*fraction((a.x+b.x)/2),size,true);
+   }
+   return;
   }
-  const dx=a.x-drag.x;
-  if(Math.abs(dx)<5&&!drag.moved)return;
-  if(!drag.moved){
-   if(Math.abs(a.y-drag.y)>Math.abs(dx))return;
-   drag.inspect=performance.now()-drag.time>260||drag.size===trend.points.length;
-   lastTap=null;
+  if(!panAxis(drag,a.x,a.y))return;
+  lastTap=null;
+  if(drag.axis==='x'){
+   const target=drag.start-(a.x-drag.x)*Math.max(1,drag.size-1)/drag.span;
+   const actual=scrollTrend.follow(target,event);
+   if(actual!==target){drag.start=actual;drag.x=a.x}
   }
-  drag.moved=true;
-  if(drag.inspect)inspect(a.x);
-  else scrollTrend.follow(drag.start-dx*Math.max(1,drag.size-1)/(trend.geometry.right-trend.geometry.left))
- });
- function release(event){
-  if(event.type==='pointerup'&&drag&&!drag.distance&&!drag.moved){
-   const now=performance.now(),x=position(event).x;
-   if(lastTap&&now-lastTap.time<330&&Math.abs(x-lastTap.x)<28){resetTrendWindow();lastTap=null}
-   else{inspect(x);lastTap={time:now,x}}
-  }
-  if(drag?.moved&&!drag.inspect&&!drag.distance)scrollTrend.finish(event.type==='pointerup');
-  fingers.delete(event.pointerId);drag=null
  }
- canvas.addEventListener('pointerup',release);canvas.addEventListener('pointercancel',release);
- canvas.addEventListener('touchmove',e=>{if(e.touches.length>1&&e.cancelable)e.preventDefault()},{passive:false});
+ canvas.addEventListener('pointermove',trackTrend);
+ function release(event){
+  if(!fingers.has(event.pointerId))return;
+  if(event.type==='pointerup'&&trend.geometry&&drag&&!drag.distance){
+   trackTrend(event);
+   if(!drag.axis){
+    const now=performance.now(),x=position(event).x;
+    if(lastTap&&now-lastTap.time<330&&Math.abs(x-lastTap.x)<28){
+     const selected=trend.selected;
+     resetTrendWindow();
+     if(selected!=null){trend.selected=selected;paintTrend()}
+     lastTap=null;
+    }else{
+     if(!drag.braking)inspect(x);
+     lastTap={time:now,x};
+    }
+   }
+  }else lastTap=null;
+  scrollTrend.finish(event,drag?.axis==='x'&&!drag.distance);
+  fingers.delete(event.pointerId);
+  drag=null;
+ }
+ for(const name of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(name,release);
+ canvas.addEventListener('touchmove',e=>{if(e.cancelable&&(e.touches.length>1||drag?.axis==='x'))e.preventDefault()},{passive:false});
  canvas.addEventListener('wheel',e=>{
   if(!e.ctrlKey&&!e.metaKey){
    const dx=e.shiftKey&&!e.deltaX?e.deltaY:e.deltaX;
@@ -3201,11 +3222,11 @@ function initTrend(){
   }
   e.preventDefault();
   const anchor=fraction(position(e).x),size=clampGym(trend.size+Math.sign(e.deltaY)*Math.max(1,Math.round(trend.size*.12)),2,trend.points.length);
-  moveWindow(trend.start+(trend.size-size)*anchor,size)
+  moveWindow(trend.offset+(trend.size-size)*anchor,size,true)
  },{passive:false});
  canvas.onkeydown=e=>{
   if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
-  e.preventDefault();trend.selected=clampGym((trend.selected??trend.start+trend.size-1)+(e.key==='ArrowLeft'?-1:1),trend.start,trend.start+trend.size-1);paintTrend()
+  e.preventDefault();trend.selected=clampGym((trend.selected??trend.defaultIndex)+(e.key==='ArrowLeft'?-1:1),trend.start,trend.start+trend.size-1);paintTrend()
  }
 }
 const WELLNESS_FIELDS={sleep:{label:'sueño',unit:'h',min:0,max:24},energy:{label:'energía',unit:'/5',min:1,max:5},fatigue:{label:'fatiga',unit:'/5',min:1,max:5},pain:{label:'molestias',unit:'/10',min:0,max:10},rpe:{label:'esfuerzo',unit:'/10',min:1,max:10}};
@@ -3308,69 +3329,74 @@ function recoveryFinding(history){
   detail:[hi.length+' días en rango y ambas valoraciones ≥ 4/5.',lo.length+' días con al menos dos condiciones sin cumplir. Misma variante frente a la sesión comparable anterior.'],priority:97,tone:'pattern'}];
 }
 
-// Follow the finger at sub-point resolution, then settle on a real day or session.
-function chartPan({bounds,read,preview,commit}) {
- let frame=0, timer=0, position=null, velocity=0, time=0;
- const limit=value=>clampGym(value,...bounds());
- function cancel() {
+// Keep fractional offsets even after release. Drawing never owns the scroll position.
+function chartPan({bounds,read,write,paint}){
+ let frame=0,coast=0,trail=[],scale=1,span=1;
+ function cancel(){
   cancelAnimationFrame(frame);
-  clearTimeout(timer);
-  frame=timer=0;
-  velocity=0;
-  position=null;
+  cancelAnimationFrame(coast);
+  frame=coast=0;
+  trail=[];
  }
- function begin() {
-  const start=position??read();
+ function flush(){if(frame){cancelAnimationFrame(frame);frame=0;paint()}}
+ function begin(event,pixelsPerUnit,width){
+  const braking=!!coast;
+  flush();
   cancel();
-  time=performance.now();
-  return start;
+  scale=pixelsPerUnit;
+  span=width;
+  if(event.pointerType==='touch')trail=[{time:event.timeStamp,pos:read()}];
+  return braking;
  }
- function follow(value) {
-  const now=performance.now(), next=limit(value);
-  const elapsed=Math.max(8,now-time);
-  const speed=(next-(position??read()))/elapsed;
-  velocity=elapsed>100?0:velocity*.4+speed*.6;
-  position=next;
-  time=now;
-  if (!frame) frame=requestAnimationFrame(()=>{
-   frame=0;
-   if (position!=null) preview(position);
-  });
- }
- function settle(target,ms) {
-  const from=position??read();
-  const to=limit(Math.round(target));
-  cancel();
-  if (ms===0 || Math.abs(from-to)<.001 || matchMedia('(prefers-reduced-motion: reduce)').matches) {
-   commit(to);
-   return;
+ function follow(value,event){
+  const next=clampGym(value,...bounds());
+  if(event&&trail.length){
+   const time=event.timeStamp,prev=trail.at(-1);
+   if(prev.pos!==next){
+    if(time-prev.time>100)trail=[];
+    else if(trail.length>1&&(next-prev.pos)*(prev.pos-trail.at(-2).pos)<0)trail=[prev];
+    trail.push({time,pos:next});
+    while(trail.length>2&&time-trail[0].time>90)trail.shift();
+   }
   }
+  if(read()===next)return next;
+  write(next);
+  if(!frame)frame=requestAnimationFrame(flush);
+  return next;
+ }
+ function finish(event,allow){
+  flush();
+  const path=trail;
+  trail=[];
+  if(!allow||event.type!=='pointerup'||path.length<2||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const first=path[0],last=path.at(-1),pause=Math.max(0,event.timeStamp-last.time);
+  if(pause>=80)return;
+  // Use only the final stroke. Velocity is in CSS pixels/ms, independent of zoom.
+  const velocity=(last.pos-first.pos)*scale/Math.max(16,last.time-first.time)*(1-pause/80);
+  if(Math.abs(velocity)<.15)return;
+  const from=read(),to=clampGym(from+clampGym(velocity*145,-span,span)/scale,...bounds());
+  const pixels=Math.abs(to-from)*scale;
+  if(pixels<1)return;
+  const duration=clampGym(3*pixels/Math.abs(velocity),125,435);
   const start=performance.now();
-  function draw(now) {
-   const t=clampGym((now-start)/ms,0,1);
-   if (t===1) {cancel();commit(to);return}
-   position=from+(to-from)*(1-(1-t)**3);
-   preview(position);
-   frame=requestAnimationFrame(draw);
+  function tick(now){
+   const t=clampGym((now-start)/duration,0,1);
+   write(from+(to-from)*(1-(1-t)**3));
+   paint();
+   coast=t<1?requestAnimationFrame(tick):0;
   }
-  frame=requestAnimationFrame(draw);
+  coast=requestAnimationFrame(tick);
  }
- function finish(inertia=true) {
-  if (position==null) return;
-  const coast=inertia&&performance.now()-time<80&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const distance=coast?clampGym(velocity*86,-4,4):0;
-  settle(position+distance,Math.abs(distance)>.5?235:125);
- }
- function wheel(delta) {
-  const start=position??read();
-  cancel();
-  position=limit(start+delta);
-  preview(position);
-  timer=setTimeout(()=>finish(false),100);
- }
- return {begin,follow,finish,settle,cancel,wheel};
+ // Trackpads already supply momentum in their wheel events.
+ function wheel(delta){flush();cancel();follow(read()+delta)}
+ return {cancel,begin,follow,finish,flush,wheel};
 }
-
+// Lock the gesture once. A vertical scroll must never become a tap or a chart drag.
+function panAxis(gesture,x,y){
+ const dx=Math.abs(x-gesture.x),dy=Math.abs(y-gesture.y);
+ if(!gesture.axis && Math.max(dx,dy)>=6)gesture.axis=dx>dy?'x':'y';
+ return gesture.axis;
+}
 // Compare daily observations independently. A date contributes once, even with two workouts.
 function dailyPerformanceFindings(history) {
  const observations = new Map();
@@ -3454,7 +3480,7 @@ const renderWellness=(()=>{
 const root=$('mgWake'),q=s=>root.querySelector(s);
 const colors=['#66efd0','#ffcb83','#afbaff'],keys=[...q('.keys').children],plot=q('.graph svg');
 const graph=q('.graph'),hit=q('.hits'),slider=q('.duration input');
-let selected=today(),end=selected,day=6,days=[],dates=[],low=7,visible=[true,true,true],owner,clock=today();
+let selected=today(),end=selected,rightDay=dayNumber(end),day=6,days=[],dates=[],low=7,visible=[true,true,true],owner,clock=today();
 const label=(d,options)=>new Date(d+'T12:00:00').toLocaleDateString('es-ES',options);
 const short=d=>label(d,{day:'numeric',month:'short',...(d.slice(0,4)!==today().slice(0,4)?{year:'numeric'}:{})});
 function hoursText(h,full=false){
@@ -3465,7 +3491,7 @@ function hoursText(h,full=false){
 function open(reset=false){
  if(reset||owner!==activeProfileId||clock!==today()){
   if(owner!==activeProfileId)visible=[true,true,true];
-  owner=activeProfileId;clock=today();end=selected=clock;
+  owner=activeProfileId;clock=today();end=selected=clock;rightDay=dayNumber(end);
  }
  stopMotion();
  render();
@@ -3492,10 +3518,7 @@ function edit(k,v){
 function render(){
  stopMotion();
  readSamples();
- dates=Array.from({length:7},(_,i)=>wellnessDate(end,i-6));
- day=dates.indexOf(selected);
- days=dates.map(d=>{const r=data.daily?.[d]||{};return [r.sleep,r.quality,r.energy]});
- const [hours,stars,energy]=days[day];
+ const [hours,stars,energy]=dailyValues(selected);
  const band=sleepBand(selected);
  low=band[0];
  const max=Math.max(12,Math.ceil(hours||0));
@@ -3537,30 +3560,42 @@ function render(){
 
 
  $('wakeDate').textContent=(selected===today()?'Hoy · ':'')+short(selected);
- q('.period').textContent=(dates[0].slice(0,7)===end.slice(0,7)?Number(dates[0].slice(-2)):short(dates[0]))+' – '+short(end);
- q('.later').disabled=end>=today();
- chart();
+ chart(true);
 }
 const seriesFields=['sleep','quality','energy'];
+function dailyValues(date){
+ const r=data.daily?.[date]||{};
+ return seriesFields.map(k=>r[k]);
+}
 let samples=[];
 function readSamples() {
  const records=Object.entries(data.daily||{}).filter(([date])=>date<=today()).sort(([a],[b])=>a.localeCompare(b));
  samples=seriesFields.map(key=>records.filter(([,r])=>Number.isFinite(r[key])).map(([date,r])=>({day:dayNumber(date),value:r[key]})));
 }
-function chart() {
- if (!days.length || !plot.clientWidth) return;
- keys.forEach((b,k)=>{
-  b.setAttribute('aria-pressed',String(visible[k]));
-  b.setAttribute('aria-disabled',String(visible[k]&&visible.filter(Boolean).length===1));
-  const value=days[day][k];
-  b.querySelector('b').textContent=!visible[k]||value==null?'—':k?value+'/5':hoursText(value,true);
- });
- dates.forEach((date,i)=>{
-  const button=hit.children[i],values=days[i];
-  button.setAttribute('aria-pressed',String(i===day));
-  button.setAttribute('aria-label',short(date)+', sueño '+hoursText(values[0],true)+', calidad '+(values[1]??'—')+', energía '+(values[2]??'—'));
- });
- drawDays(dayNumber(end));
+function chart(refresh=false){
+ if(!plot.clientWidth)return;
+ const nearest=Math.round(rightDay);
+ if(refresh||nearest!==dayNumber(end)||!dates.length){
+  end=new Date(nearest*86400000).toISOString().slice(0,10);
+  dates=Array.from({length:7},(_,i)=>wellnessDate(end,i-6));
+  day=dates.indexOf(selected);
+  days=dates.map(dailyValues);
+  const current=dailyValues(selected);
+  keys.forEach((b,k)=>{
+   b.setAttribute('aria-pressed',String(visible[k]));
+   b.setAttribute('aria-disabled',String(visible[k]&&visible.filter(Boolean).length===1));
+   const value=current[k];
+   b.querySelector('b').textContent=!visible[k]||value==null?'—':k?value+'/5':hoursText(value,true);
+  });
+  dates.forEach((date,i)=>{
+   const button=hit.children[i],values=days[i];
+   button.setAttribute('aria-pressed',String(i===day));
+   button.setAttribute('aria-label',short(date)+', sueño '+hoursText(values[0],true)+', calidad '+(values[1]??'—')+', energía '+(values[2]??'—'));
+  });
+  q('.period').textContent=(dates[0].slice(0,7)===end.slice(0,7)?Number(dates[0].slice(-2)):short(dates[0]))+' – '+short(end);
+ }
+ q('.later').disabled=rightDay>=dayNumber(clock);
+ drawDays(rightDay);
 }
 // Include one real observation beyond each edge so a line continues across a week boundary.
 function sampleRange(series,first,last) {
@@ -3574,6 +3609,7 @@ function sampleRange(series,first,last) {
  return series.slice(Math.max(0,left-1),stop+1);
 }
 function drawDays(rightDay) {
+
  const width=plot.clientWidth;
  if(!width)return;
  const step=(width-40)/7,first=rightDay-6;
@@ -3591,7 +3627,7 @@ function drawDays(rightDay) {
   if(visible[0]){const n=Math.round(max*j/5);tick(0,y(n,0),n+'h')}
  }
  parts.push('<g clip-path="url(#dailyPlotClip)">');
- const chosen=Math.round(first)+day;
+ const chosen=dayNumber(selected);
  if(visible[0])for(const point of series[0]){
   if(point.day<first-.8||point.day>rightDay+.8)continue;
   const top=y(point.value,0);
@@ -3621,7 +3657,7 @@ function drawDays(rightDay) {
    const cell=document.createElement('span');
    const d=center+i;
    cell.textContent=d<=dayNumber(clock)?new Date(d*86400000).getUTCDate():'';
-   cell.classList.toggle('chosen',i===day);
+   cell.classList.toggle('chosen',d===chosen);
    labels.append(cell);
   }
  }
@@ -3629,57 +3665,62 @@ function drawDays(rightDay) {
 }
 keys.forEach((b,i)=>{
  b.style.setProperty('--ink',colors[i]);
- b.onclick=()=>{stopMotion();if(!visible[i]||visible.filter(Boolean).length>1)visible[i]=!visible[i];chart()};
+ b.onclick=()=>{stopMotion();if(!visible[i]||visible.filter(Boolean).length>1)visible[i]=!visible[i];chart(true)};
 });
 const scrollDays=chartPan({
- bounds:()=>[dayNumber('0001-01-07'),dayNumber(today())],
- read:()=>dayNumber(end),
- preview:drawDays,
- commit:target=>{
-  end=wellnessDate(end,target-dayNumber(end));
-  selected=wellnessDate(end,day-6);
-  render();
- }
+ bounds:()=>[dayNumber('0001-01-07'),dayNumber(clock)],
+ read:()=>rightDay,
+ write:value=>{rightDay=value},
+ paint:chart
 });
 let drag=null,suppress=0;
-function stopMotion(){
- scrollDays.cancel();
- drag=null;
+function stopMotion(){scrollDays.cancel();drag=null}
+function chooseDate(date){
+ stopMotion();
+ selected=date;
+ render();
 }
 for(let i=0;i<7;i++){
  const b=document.createElement('button');
  b.onclick=e=>{
-  if(e.detail&&performance.now()<suppress)return;
-  stopMotion();
-  selected=dates[i];
-  render();
+  if(!e.detail){chooseDate(dates[i]);return}
+  if(performance.now()<suppress)return;
+  const box=hit.getBoundingClientRect();
+  const offset=(e.clientX-box.left)*7/box.width-.5;
+  const date=clampGym(Math.round(rightDay-6+offset),dayNumber('0001-01-01'),dayNumber(clock));
+  chooseDate(new Date(date*86400000).toISOString().slice(0,10));
  };
  hit.append(b);
 }
-function move(n){scrollDays.settle(dayNumber(end)+n,240)}
+function move(n){scrollDays.wheel(n);scrollDays.flush()}
 q('.earlier').onclick=()=>move(-7);
 q('.later').onclick=()=>move(7);
 graph.onpointerdown=e=>{
  if(!e.isPrimary||e.button!==0)return;
  suppress=0;
- drag={id:e.pointerId,x:e.clientX,y:e.clientY,start:scrollDays.begin()};
+ const span=plot.clientWidth-40;
+ const braking=scrollDays.begin(e,span/7,span);
+ drag={id:e.pointerId,x:e.clientX,y:e.clientY,start:rightDay,step:span/7,braking};
 };
-graph.onpointermove=e=>{
+function trackDay(e){
  if(!drag||drag.id!==e.pointerId)return;
- const dx=drag.x-e.clientX,dy=e.clientY-drag.y;
- if(!drag.active){
-  if(Math.max(Math.abs(dx),Math.abs(dy))<6)return;
-  if(Math.abs(dy)>=Math.abs(dx)){drag=null;chart();return}
-  drag.active=true;
-  graph.setPointerCapture(e.pointerId);
- }
- scrollDays.follow(drag.start+dx*7/(plot.clientWidth-40));
-};
+ if(panAxis(drag,e.clientX,e.clientY)!=='x')return;
+ if(e.type==='pointermove'&&!graph.hasPointerCapture(e.pointerId))graph.setPointerCapture(e.pointerId);
+ const target=drag.start+(drag.x-e.clientX)/drag.step;
+ const actual=scrollDays.follow(target,e);
+ if(actual!==target){drag.start=actual;drag.x=e.clientX}
+}
+graph.onpointermove=trackDay;
+// Stop native fling suppression after a horizontal drag without blocking page scroll.
+graph.addEventListener('touchmove',e=>{
+ if(e.cancelable&&e.touches.length===1&&drag?.axis==='x')e.preventDefault();
+},{passive:false});
 graph.onpointerup=graph.onpointercancel=graph.onlostpointercapture=e=>{
  if(e.type==='lostpointercapture'&&e.target!==graph)return;
  if(drag?.id!==e.pointerId)return;
- if(drag.active){suppress=performance.now()+350;scrollDays.finish(e.type==='pointerup')}
- else chart();
+ if(e.type==='pointerup')trackDay(e);
+ if(drag.axis||drag.braking||e.type!=='pointerup')suppress=performance.now()+400;
+ scrollDays.finish(e,drag.axis==='x');
  drag=null;
 };
 graph.addEventListener('wheel',e=>{
@@ -3688,7 +3729,7 @@ graph.addEventListener('wheel',e=>{
  e.preventDefault();
  scrollDays.wheel(dx*(e.deltaMode?20:1)*7/(plot.clientWidth-40));
 },{passive:false});
-new ResizeObserver(chart).observe(plot);
+new ResizeObserver(()=>chart()).observe(plot);
 
 
 
@@ -4058,7 +4099,7 @@ function renderProgress(){
 }
 function updateProgressChart(){const series=getSelectedSeries();let metric=$('progressMetric').value;if(series.length&&series[0].assisted&&metric==='e1rm'){$('progressMetric').value='reps';metric='reps';}drawChart($('progressChart'),series,metric);const vals=series.map(x=>metricVal(x,metric));$('bestMark').textContent=vals.length?fmt(Math.max(...vals))+(metric==='volume'?' kg':metric==='reps'?' reps':' kg'):'—';$('lastMark').textContent=vals.length?fmt(vals[vals.length-1])+(metric==='reps'?' reps':' kg'):'—';const delta=vals.length>1?changePct(vals[0],vals[vals.length-1]):null;$('changeMark').textContent=delta===null?'—':`${delta>0?'+':''}${fmt(delta)}%`;$('changeMark').style.color=delta===null?'var(--text)':delta>=0?'var(--green)':'var(--red)';renderInsights();}
 window.addEventListener('resize',()=>{
- if($('page-wellness').classList.contains('active'))renderWellness();
+ // The plot observer resizes the graph without cancelling an active drag.
  if(!$('page-progress').classList.contains('active'))return;
  if(performanceTab==='level'){paintTrend();renderRaw()}
  if(performanceTab==='stats')drawVisibleStats();
