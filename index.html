@@ -288,7 +288,7 @@ button:disabled {opacity:.53;cursor:default}
 .gymRow .field{margin:0;min-width:0;display:block}
 .gymRow .field span{display:none}
 .gymRow input{text-align:center;padding:6px 1px;font-weight:700;min-width:0;width:100%;font-variant-numeric:tabular-nums}
-.gymRow button,#rankButton,.mobileExtras button{border:0;background:#36403a;color:#ace3f4;border-radius:11px;min-height:44px}
+.gymRow button,.mobileExtras button{border:0;background:#36403a;color:#ace3f4;border-radius:11px;min-height:44px}
 .gymRow button[aria-expanded=true]{background:#255955;color:white}
 .gymRow [data-prev]{font-size:13px;overflow-wrap:anywhere;color:#c4d5e6}
 .clockBtn{display:grid;place-items:center}
@@ -315,8 +315,6 @@ button:disabled {opacity:.53;cursor:default}
 .scoreLine{margin:14px 0 2px}
 #unifiedValue{font-size:clamp(34px,6vw,46px);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 #scoreUnit,#scoreMeaning,#pointNote,.trendKey{font-size:13px;color:#c1d0e2;line-height:1.5}
-#rankButton{margin-left:auto;padding:0 12px;font-weight:700;background:#101312}
-#rankLegend{display:flex;flex-wrap:wrap;gap:12px;padding:12px 0}
 .trendFilters{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:7px;margin:14px 0 6px}
 .trendFilters select,#rawDetail select{min-width:0;width:100%;text-overflow:ellipsis;padding:8px}
 #unifiedChart{width:100%;height:clamp(220px,32vh,370px);display:block;touch-action:pan-y;user-select:none;cursor:grab}#unifiedChart,#mgWake .graph,#mgWake .hits button{-webkit-user-select:none;-webkit-touch-callout:none}
@@ -329,8 +327,6 @@ button:disabled {opacity:.53;cursor:default}
 #pointNote{margin-bottom:12px}
 #unifiedPerformance details{border-top:1px solid #36403a}
 #unifiedPerformance summary{min-height:44px;font-size:14px}
-#scaleLabel{display:flex;align-items:center;gap:8px}
-#fullScale{width:20px}
 #rawDetail select{margin-bottom:8px}
 #dock button:focus-visible,.gymRow button:focus-visible,.segments button:focus-visible{outline:2px solid #8de5ff}
 @media(max-width:760px){
@@ -489,7 +485,7 @@ body .account-gate{background:radial-gradient(ellipse at 10% 0%,#303a22,transpar
 .account-item:nth-child(even) .avatar{background:var(--ice)}
 .enterRow strong{font-size:20px;overflow-wrap:anywhere;white-space:normal}
 .enterRow small{font-size:13px;color:#bdc8bf}
-.account-gate [hidden],#pairedProgress[hidden],#scaleOptions[hidden],#rankLegend[hidden]{display:none!important}
+.account-gate [hidden],#pairedProgress[hidden],#scaleOptions[hidden]{display:none!important}
 @media(min-width:900px){.account-gate .account-panel:has(.enterRow){width:min(960px,100%);display:grid;grid-template-columns:1fr 1.2fr;gap:6vw;align-items:center}.account-gate .account-brand strong{font-size:48px}}
 @media(prefers-reduced-motion:no-preference){.account-gate .brandmark{animation:brandIn .16s ease-out}@keyframes brandIn{from{opacity:.45}to{opacity:1}}}
 #manageEquipment{margin:12px 0;width:100%}
@@ -505,8 +501,6 @@ body .account-gate{background:radial-gradient(ellipse at 10% 0%,#303a22,transpar
 #unifiedPerformance>details+details{margin-top:10px}
 #unifiedPerformance details[open]>summary{margin-bottom:10px}
 #unifiedPerformance details details{margin:10px 0}
-#unifiedPerformance #scaleLabel{margin:12px 0}
-#unifiedPerformance #contextScale,#unifiedPerformance #fullScale{min-height:24px}
 #unifiedPerformance #rawDetail select{margin:8px 0}
 #measureHistory .workoutrow{flex-wrap:wrap;grid-template-columns:minmax(0,1fr) auto;gap:12px}
 #measureHistory :is(.rowright,.subline){min-width:0;overflow-wrap:anywhere;white-space:normal;flex-wrap:wrap}
@@ -536,12 +530,8 @@ body .topbar{padding-block:4px 10px}
 .levelHead small,#levelHint,#pointNote{color:#bbc8c1;font-size:12px}
 #unifiedPerformance #unifiedValue{font-size:clamp(34px,8vw,50px);letter-spacing:-.04em;color:#f4faf4;display:block}
 .levelHead>div:last-child{text-align:right}
-#rankButton{font-size:16px;background:#111612;border:1px solid currentColor}
 #levelHint{margin-top:6px}
-#rankLegend{display:flex;gap:10px;flex-wrap:wrap;padding:10px 0;font-size:13px}
-#rankLegend[hidden],#unifiedChartWrap[hidden],#pointLink[hidden]{display:none!important}
-#rankTrack{position:relative;height:5px;border-radius:4px;margin:16px 6px 12px;background:linear-gradient(to right,#b0bfbc 0 27.78%,#eda16c 27.78% 37.78%,#d6dfe8 37.78% 55.56%,#ffcf60 55.56% 66.67%,#70dfbc 66.67% 77.78%,#69d7ff 77.78% 88.89%,#d4a3ff 88.89%)}
-#rankTrack:after{content:'';position:absolute;left:var(--at);top:50%;transform:translate(-50%,-50%);width:11px;height:11px;border-radius:50%;border:2px solid white;background:#151915}
+#unifiedChartWrap[hidden],#pointLink[hidden]{display:none!important}
 #unifiedChart{height:clamp(240px,34vh,390px)}
 .key4{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;font-size:12px;color:#e1e7e1;margin:8px 0 14px}
 .key4 span:before{content:'';display:inline-block;width:19px;border-top:3px solid #75e6df;margin:0 6px 3px 0}
@@ -715,7 +705,23 @@ body .mgWord{display:block;color:#f5fbf8;line-height:0}
 }
 
 </style>
-</head>
+<style>
+#unifiedPerformance .levelHead{gap:10px;align-items:flex-end;flex-wrap:wrap;margin:20px 2px 8px;line-height:1.15}
+#unifiedPerformance .levelHead>div{min-width:0;max-width:100%;overflow-wrap:anywhere}
+#unifiedPerformance .levelHead>div:last-child{margin-left:auto;padding-bottom:3px}
+#unifiedPerformance .levelHead small{display:block;color:#bbc8c1;margin:0 0 5px}
+#unifiedPerformance #unifiedValue{font-size:clamp(29px,8.5vw,43px);letter-spacing:-.04em}
+#unifiedPerformance #stepValue{font-size:clamp(19px,5vw,24px);font-weight:650;color:#d4dfd9}
+#unifiedPerformance #stepValue[data-sign=up]{color:#87e8ce}
+#unifiedPerformance #stepValue[data-sign=down]{color:#ffac98}
+#unifiedPerformance #pointLink{display:block;padding:10px 14px;text-align:center;margin:10px 0 6px}
+#unifiedPerformance #pointNote{font-variant-numeric:tabular-nums}
+#unifiedPerformance .key4{margin:12px 0;gap:8px 14px}
+#unifiedPerformance #periods{gap:8px}
+#unifiedPerformance #periods button{min-height:44px}
+@media(max-width:365px){#unifiedPerformance .levelHead{gap:6px}#unifiedPerformance #levelHint{max-width:100px;margin-left:auto}#unifiedPerformance #windowDates{margin:auto}}
+
+</style></head>
 <body>
 <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div><div class="rest-clock" id="restClock" hidden role="region" aria-label="Temporizador de descanso"><output id="restOutput">2:00</output><button class="btn ghost tiny" id="restLess" aria-label="Restar 30 segundos">−30 s</button><button class="btn ghost tiny" id="restMore">+30 s</button><button class="btn ghost tiny" id="restStop" aria-label="Cerrar descanso">×</button></div><div class="app">
 <aside class="sidebar" id="sidebar">
@@ -863,18 +869,16 @@ body .mgWord{display:block;color:#f5fbf8;line-height:0}
 </div><div data-performance-panel="analysis" hidden><div id="trainingAnalysis"></div></div>
 <div data-performance-panel="level"><div class="card analytics-section" id="unifiedPerformance">
 <div class="trendFilters"><select id="unifiedRegion" aria-label="Región"><option>Global</option><option>Empuje</option><option>Tirón</option><option>Pierna</option><option>Otros</option></select><select aria-label="Músculo" id="unifiedTarget"></select><select aria-label="Ejercicio y equipo" id="unifiedExercise"></select></div>
-<div class="levelHead"><div><small>Progreso personal</small><strong id="unifiedValue">—</strong></div><div><button id="rankButton" aria-expanded="false" aria-controls="rankLegend"></button><div id="levelHint"></div></div></div>
-<div id="rankTrack" aria-hidden="true"></div><div id="rankLegend" hidden></div>
-
+<div class="levelHead"><div><small>Desde el inicio</small><strong id="unifiedValue">—</strong></div><div><small id="levelHint"></small><strong id="stepValue"></strong></div></div>
 <div id="unifiedChartWrap"><canvas id="unifiedChart" tabindex="0" aria-label="Evolución por sesión. Usa las flechas para consultar puntos."></canvas></div>
 <div id="periods" class="segments"><button data-months="1">1 mes</button><button data-months="3">3 meses</button><button data-months="6">6 meses</button><button data-months="12">1 año</button><button data-months="0">Todo</button></div>
-<div class="key4"><span>Nivel</span><span>Tendencia</span><small id="windowDates"></small></div>
+<div id="progressKey" class="key4"><span>Evolución</span><span id="trendKeyLine">Tendencia</span><small id="windowDates"></small></div>
 <button id="pointLink"></button><div id="pointNote"></div>
 <details id="linkReview"><summary>Vincular ejercicios</summary><div id="linkRows"></div></details>
 
 <details id="chartOptions"><summary>Vista y filtros</summary>
 <label>Sesiones<select id="lastCount"><option value="0">Periodo elegido</option><option value="5">Últimas 5</option><option value="10">Últimas 10</option><option value="20">Últimas 20</option><option value="50">Últimas 50</option></select></label>
-<label id="scaleLabel"><input type="checkbox" id="fullScale"> Mostrar todos los rangos</label>
+
 <div class="toolbar"><button class="btn ghost" id="older">Anterior</button><button class="btn ghost" id="newer">Siguiente</button><button class="btn ghost" id="resetTrend">Restablecer</button></div>
 </details>
 
@@ -1192,7 +1196,7 @@ body .mgWord{display:block;color:#f5fbf8;line-height:0}
 <path d="M135 15L126 24C122 19 117 17 111 17C102 17 97 23 97 31S103 45 112 45C117 45 120 44 123 42V37H110V27H136V48C130 54 121 57 111 57C94 57 83 46 83 31C83 15 95 4 111 4C122 4 129 8 135 15Z"/>
 <path d="M137 18H151L160 41L168 18H182L165 59Q160 71 148 71Q141 71 136 68L140 58Q148 62 151 57L152 55Z"/>
 <path d="M185 56V18H198V23Q202 17 210 17Q218 17 222 24Q227 17 236 17Q250 17 250 32V56H237V35Q237 28 231 28Q225 28 225 35V56H212V35Q212 28 206 28Q198 28 198 36V56Z"/>
-</g></svg></strong><small>4.3.1</small></div></div>
+</g></svg></strong><small>4.3.4</small></div></div>
     <div id="accountView"></div>
   </div>
 </div>
@@ -2873,11 +2877,6 @@ function selectChoices(select,choices){
  select.replaceChildren(...choices.map(([value,label])=>new Option(label,value)));
  if(choices.some(([v])=>v===old))select.value=old
 }
-const levels=[
- [0,'Hierro','#b0bfbc'],[25,'Bronce','#eda16c'],[34,'Plata','#d6dfe8'],
- [50,'Oro','#ffcf60'],[60,'Platino','#70dfbc'],[70,'Diamante','#69d7ff'],[80,'Maestro','#d4a3ff']
-];
-const levelFor=value=>levels.findLast(([min])=>value>=min)||levels[0];
 const meanValue=values=>values.reduce((sum,n)=>sum+n,0)/values.length;
 function middle(values){
  const sorted=values.slice().sort((a,b)=>a-b);
@@ -2897,16 +2896,17 @@ function suggestedUnit(e){
 }
 function setPerformance(e,set,mass){
  const reps=Number(set.reps),unit=measureUnit(e);
- if(set.type==='warmup'||!(reps>0))return null;
+ if(set.type==='warmup'||!Number.isFinite(reps)||!(reps>0)||set.load==null||String(set.load).trim()==='')return null;
  const load=unit==='rep'?workingLoad(e,set.load,mass):Number(set.load);
  if(load==null||!Number.isFinite(load)||load<0)return null;
  // Time, distance and unloaded repetitions are compared in their own units.
  const onlyCount=load===0&&loadMode(e)==='external';
  const value=unit==='rep'&&!onlyCount?load*(1+Math.min(reps,12)/30+Math.log1p(Math.max(0,reps-12))/30):reps;
+ if(!(value>0)||!Number.isFinite(value))return null;
  return {load,reps,value,onlyCount,rir:set.rir,rpe:set.rpe};
 }
 function performanceHistory(sessions,measures){
- const last=new Map(),history=[];
+ const last=new Map(),memory=new Map(),history=[];
  for(const session of orderedSessions(scoringSessions(sessions))){
   const mass=sessionMass(session,measures),entries=new Map();
   for(const exercise of session.exercises){
@@ -2916,7 +2916,7 @@ function performanceHistory(sessions,measures){
     if(!set)continue;
     const loadClass=unit!=='rep'?String(set.load):set.onlyCount?'sin carga':'carga';
     const key=JSON.stringify([originalKey(exercise),unit,loadClass]);
-    if(!entries.has(key))entries.set(key,{key,exercise,muscle:unifiedMuscle(exercise),unit,session,sets:[]});
+    if(!entries.has(key))entries.set(key,{key,exerciseKey:JSON.stringify([originalKey(exercise),unit]),exercise,muscle:unifiedMuscle(exercise),unit,session,sets:[]});
     entries.get(key).sets.push(set);
    }
   }
@@ -2926,44 +2926,113 @@ function performanceHistory(sessions,measures){
    row.best=Math.max(...row.sets.map(s=>s.value));
    row.record=!!prior&&row.best>prior.peak*1.00001;
    row.peak=Math.max(row.best,prior?.peak||0);
-   row.delta=null;
-   if(prior){
-    row.before={session:prior.session,sets:prior.sets};
-    const n=Math.min(prior.sets.length,row.sets.length);
-    const score=sets=>{
-     const values=sets.slice(0,n).map(t=>t.value);
-     return .65*Math.max(...values)+.35*meanValue(values);
-    };
-    row.delta=Math.log(score(row.sets)/score(prior.sets));
-   }
+   if(prior)row.before={session:prior.session,sets:prior.sets};
+   row.delta=compareWork(memory,row);
    last.set(row.key,row);
   }
   history.push({session,rows});
  }
  return history;
 }
-// Chain only matched changes. New muscles enter at the current group average.
+// Unwind an earlier gain/loss at the weight at which it was originally credited.
+// Only movement beyond it gets today's weight. Each segment is popped at most once.
+function creditChange(stack,change,weight){
+ let step=0;
+ while(stack.length&&stack.at(-1).change*change<0){
+  const top=stack.at(-1);
+  const reversed=Math.sign(change)*Math.min(Math.abs(change),Math.abs(top.change));
+  step+=reversed*top.weight;
+  top.change+=reversed;
+  change-=reversed;
+  if(Math.abs(top.change)<1e-12)stack.pop();
+ }
+ if(Math.abs(change)>1e-12){
+  if(stack.at(-1)?.weight===weight)stack.at(-1).change+=change;
+  else stack.push({change,weight});
+  step+=change*weight;
+ }
+ return step;
+}
+// Work in log ratios so multiplying every load by k moves the index by exactly k.
+// A block contains positions first observed together. Its size never changes.
+// Missing positions retain their last valid result. Extra positions start at par.
+function blockStrength(values){
+ const center=middle(values),limit=Math.log(1.5);
+ const offsets=values.map(x=>clampGym(x-center,-limit,limit));
+ return center+meanValue(offsets)/3;
+}
+function compareWork(memory,row){
+ const prior=memory.get(row.key)||{blocks:[],size:0};
+ const current=row.sets.map(set=>Math.log(set.value));
+ let pos=0,delta=0;
+ for(const block of prior.blocks){
+  if(pos>=current.length)break;
+  const before=blockStrength(block.values);
+  for(let i=0;i<block.values.length;i++){
+   if(pos<current.length)block.values[i]=current[pos];
+   pos++;
+  }
+  const change=blockStrength(block.values)-before;
+  delta+=creditChange(block.credits,change,block.values.length/prior.size);
+ }
+ const previousSize=prior.size;
+ row.retained=previousSize>current.length;
+ if(current.length>previousSize){
+  prior.blocks.push({values:current.slice(previousSize),credits:[]});
+  prior.size=current.length;
+  memory.set(row.key,prior);
+ }
+ return previousSize?delta:null;
+}
 function evolution(history){
- const muscles=new Map(),points=[];
- let value=40,smooth=40;
+ const points=[],recent=new Map(),credits=new Map();
+ let logIndex=0,mean=0,clock=0,previousDate='';
  for(const {session,rows} of history){
   if(!rows.length)continue;
-  const changes=new Map();
-  for(const row of rows){
-   if(!muscles.has(row.muscle))muscles.set(row.muscle,value);
-   if(row.delta==null)continue;
-   if(!changes.has(row.muscle))changes.set(row.muscle,[]);
-   changes.get(row.muscle).push(row.delta);
+  const counts=new Map();
+  for(const row of rows)if(Number.isFinite(row.delta))
+   counts.set(row.exerciseKey,(counts.get(row.exerciseKey)||0)+1);
+  // Only training in this filter ages the pool. Repeated calendar dates count once.
+  if(counts.size&&previousDate!==session.date){clock++;previousDate=session.date}
+  // Protect at least one full rotation even when a large routine is split one exercise per day.
+  for(const key of counts.keys())recent.set(key,clock);
+
+
+  if(counts.size){
+   // After the protected rotation, phase out over twelve further training dates.
+   // Adjust future contributions only. Never change the index by dropping a key.
+   let units=0;
+   for(const [key,until] of recent){
+    const age=clock-until;
+    if(age>=12)recent.delete(key);
+    else units+=Math.min(12,12-age);
+   }
+   const scope=units/12,steps=[];
+   for(const row of rows){
+    if(!Number.isFinite(row.delta))continue;
+    if(!credits.has(row.key))credits.set(row.key,[]);
+    const weight=1/(scope*counts.get(row.exerciseKey));
+    steps.push(creditChange(credits.get(row.key),row.delta,weight));
+   }
+   const step=steps.sort((a,b)=>a-b).reduce((a,b)=>a+b,0);
+   logIndex+=step;
+   if(Math.abs(logIndex)<1e-12)logIndex=0;
+   const value=100*Math.expm1(logIndex);
+   mean+=.35*(value-mean);
+   points.push({session,rows,value,mean,scope,matched:counts.size,
+    total:new Set(rows.map(r=>r.exerciseKey)).size,change:100*Math.expm1(step)});
   }
-  for(const [muscle,deltas] of changes){
-   muscles.set(muscle,muscles.get(muscle)+10*meanValue(deltas)/Math.log(1.1));
-  }
-  value=meanValue([...muscles.values()]);
-  smooth+=.35*(value-smooth);
-  points.push({session,rows,value:Math.round(value*100)/100,mean:smooth,matched:rows.filter(r=>r.delta!=null).length});
+  for(const r of rows)recent.set(r.exerciseKey,clock);
+  const until=clock+Math.max(12,recent.size);
+  for(const r of rows)recent.set(r.exerciseKey,until);
  }
  return points;
 }
+function progressPercent(v,places=2){
+ const n=+v.toFixed(places);
+ return (n>0?'+':n<0?'−':'')+Math.abs(n).toLocaleString('es-ES',{maximumFractionDigits:places})+' %';
+}
+
 function exerciseLabel(row){
  const e=row.exercise;
  return [titleFor(e),machineLabel(e.machineId),e.setup,e.loadBasis,row.unit!=='rep'?row.sets[0].load+' kg · '+row.unit:''].filter(Boolean).join(' · ');
@@ -2973,7 +3042,7 @@ function renderUnifiedPerformance(history){
   trend.profile=activeProfileId;trend.months=0;
   $('unifiedRegion').value='Global';$('unifiedTarget').value='General';
   $('unifiedExercise').value='';$('lastCount').value='0';
-  $('rankLegend').hidden=true;
+
   for(const d of $('unifiedPerformance').querySelectorAll('details'))d.open=false;
   $('linkRows').replaceChildren();
  }
@@ -2989,9 +3058,10 @@ function renderUnifiedPerformance(history){
  selectChoices($('unifiedExercise'),[['','Todos los ejercicios'],...[...choices].sort((a,b)=>a[1].localeCompare(b[1]))]);
  const key=$('unifiedExercise').value;
  if(key)for(const p of filtered)p.rows=p.rows.filter(r=>r.key===key);
- trend.points=evolution(filtered);
+ trend.observations=filtered.filter(p=>p.rows.length);
+ trend.points=evolution(trend.observations);
  selectChoices($('rawExercise'),key?[[key,choices.get(key)]]:[...choices]);
- $('rawDetail').hidden=!trend.points.length;
+ $('rawDetail').hidden=!trend.observations.length;
  renderRaw();
  if($('linkReview').open)reviewLinks();
  resetTrendWindow();
@@ -3012,61 +3082,58 @@ function paintTrend(){
  $('older').disabled=position<=0;$('newer').disabled=position+size>=points.length;
  const canvas=$('unifiedChart');
  // Refresh the summary only when its content changes.
- const infoKey=[selected,start,size,$('rankLegend').hidden].join('/');
+const infoKey=[selected,start,size].join('/');
  if(!p||trend.summaryPoint!==p||trend.infoKey!==infoKey){
- trend.summaryPoint=p;trend.infoKey=infoKey;
- $('unifiedValue').textContent=p?p.value.toLocaleString('es-ES',{maximumFractionDigits:2}):'—';
- $('rankButton').hidden=!p;$('pointLink').hidden=!p;$('unifiedChartWrap').hidden=!p;
- $('rankTrack').hidden=!p;
- $('rankButton').setAttribute('aria-expanded',String(!$('rankLegend').hidden));
- $('pointNote').textContent='';$('windowDates').textContent='';
- if(!p){$('rankLegend').hidden=true;trend.geometry=null;$('levelHint').textContent='Sin sesiones para este filtro';return}
- const rank=levelFor(p.value),next=levels[levels.indexOf(rank)+1];
- $('rankTrack').style.setProperty('--at',clampGym(p.value/90*100,0,100)+'%');
- $('rankButton').textContent='◆ '+rank[1]+' ⌄';$('rankButton').style.color=rank[2];
- $('levelHint').textContent=next?'A '+(next[0]-p.value).toLocaleString('es-ES',{maximumFractionDigits:2})+' de '+next[1]:'Nivel máximo';
- $('pointLink').textContent=dateFmt(p.session.date)+' · '+splitName(p.session.split)+' ›';
- $('pointLink').onclick=()=>showSession(p.session.id);
- $('pointNote').textContent=p.matched?p.matched+'/'+p.rows.length+' comparables':'Referencia inicial';
- $('windowDates').textContent=shortDate(visible[0].session.date)+' – '+shortDate(visible.at(-1).session.date);
- if(selected!=null)$('windowDates').textContent=shortDate(p.session.date)+' · tendencia '+fmt(p.mean);
-
- canvas.setAttribute('aria-label',dateFmt(p.session.date)+' · '+p.value+' · '+rank[1]+'. Flechas para cambiar de sesión.');
+  trend.summaryPoint=p;trend.infoKey=infoKey;
+  $('unifiedValue').textContent=p?progressPercent(p.value):'—';
+  $('pointLink').hidden=$('unifiedChartWrap').hidden=$('progressKey').hidden=!p;
+  $('windowDates').textContent=$('pointNote').textContent=$('stepValue').textContent='';
+  if(!p){
+   trend.geometry=null;
+   $('levelHint').textContent=trend.observations?.length?'Repite un ejercicio para comparar':'Sin sesiones para este filtro';
+   return;
+  }
+  $('levelHint').textContent=index===0?'Primera comparación':'Vs. punto anterior';
+  $('trendKeyLine').hidden=points.length<2;
+  $('stepValue').textContent=index===0?'':progressPercent(p.change);
+  $('stepValue').dataset.sign=+p.change.toFixed(2)>0?'up':+p.change.toFixed(2)<0?'down':'flat';
+  $('pointLink').textContent=dateFmt(p.session.date)+' · '+splitName(p.session.split)+' ›';
+  $('pointLink').onclick=()=>showSession(p.session.id);
+  $('pointNote').textContent=p.matched+'/'+p.total+' comparables'+(selected==null||points.length<2?'':' · Tendencia '+progressPercent(p.mean));
+  const firstDay=shortDate(visible[0].session.date),lastDay=shortDate(visible.at(-1).session.date);
+  $('windowDates').textContent=firstDay===lastDay?firstDay:firstDay+' – '+lastDay;
+  canvas.setAttribute('aria-label',dateFmt(p.session.date)+' · Desde el inicio '+progressPercent(p.value)+' · Cambio '+progressPercent(p.change)+(points.length>1?' · Tendencia '+progressPercent(p.mean):'')+'. Flechas para cambiar de sesión.');
  }
  const w=canvas.clientWidth,h=canvas.clientHeight;
  if(!w||!h)return;
  const ctx=canvas.getContext('2d'),scale=devicePixelRatio||1;
  if(canvas.width!==Math.round(w*scale)||canvas.height!==Math.round(h*scale)){canvas.width=Math.round(w*scale);canvas.height=Math.round(h*scale)}
  ctx.setTransform(scale,0,0,scale,0,0);ctx.clearRect(0,0,w,h);
- let low=Infinity,high=-Infinity;
- for(const q of visible){low=Math.min(low,q.value,q.mean);high=Math.max(high,q.value,q.mean)}
- const full=$('fullScale').checked;
- let min=Math.min(full?0:Infinity,Math.floor(low-4)),max=Math.max(full?90:-Infinity,Math.ceil(high+5));
- // Interpolate the axis limits while adjacent sessions slide through the edges.
- if (position!==start) {
-  const neighbor=start+Math.sign(position-start);
-  const fraction=Math.abs(position-start);
-  let lower=Infinity,upper=-Infinity;
-  for (const q of points.slice(neighbor,neighbor+size)) {
-   lower=Math.min(lower,q.value,q.mean);
-   upper=Math.max(upper,q.value,q.mean);
-  }
-  min+=(Math.min(full?0:Infinity,Math.floor(lower-4))-min)*fraction;
-  max+=(Math.max(full?90:-Infinity,Math.ceil(upper+5))-max)*fraction;
+ // Keep zero in view. A minimum five-point span avoids magnifying noise.
+ function bounds(list){
+  let low=0,high=0;
+  for(const q of list){low=Math.min(low,q.value,q.mean);high=Math.max(high,q.value,q.mean)}
+  const pad=Math.max((5-(high-low))/2,(high-low)*.12,.4);
+  return [low-pad,high+pad];
  }
- const left=37,right=w-12,top=17,bottom=h-31;
+ let [min,max]=bounds(visible);
+ if(position!==start){
+  const n=start+Math.sign(position-start),f=Math.abs(position-start);
+  const [l,u]=bounds(points.slice(n,n+size));
+  min+=(l-min)*f;max+=(u-max)*f;
+ }
+ const interval=(max-min)/5,base=10**Math.floor(Math.log10(interval));
+ const step=[1,1.5,2,2.5,3,4,5,7.5,10].find(s=>s*base>=interval)*base;
+ const left=49,right=w-12,top=14,bottom=h-31;
  const x=i=>left+(right-left)*(size===1?.5:(i+start-position)/(size-1)),y=v=>bottom-(v-min)*(bottom-top)/(max-min);
  trend.geometry={x,y,left,right,visible};
- ctx.font='12px system-ui';
- for(let i=0;i<levels.length;i++){
-  const [,name,color]=levels[i],a=Math.max(min,i?levels[i][0]:min),b=Math.min(max,levels[i+1]?.[0]??max);
-  if(b<=a)continue;
-  ctx.fillStyle=color+'14';ctx.fillRect(left,y(b),right-left,y(a)-y(b));
-  ctx.fillStyle=color+'60';ctx.fillRect(left,y(b),right-left,1);
-  if(y(a)-y(b)>27){ctx.textAlign='right';ctx.fillStyle=color;ctx.fillText(name,right-5,y(b)+15)}
+ ctx.font='12px system-ui';ctx.textAlign='right';
+ for(let i=Math.ceil(min/step);i<=Math.floor(max/step);i++){
+  const v=i*step,py=Math.round(y(v));
+  ctx.fillStyle=i?'#3a4643':'#778885';ctx.fillRect(left,py,right-left,1);
+  ctx.fillStyle=i?'#bacbc8':'#eff8f5';ctx.fillText(progressPercent(v).replace(' ',''),left-8,py+4,left-9);
  }
- ctx.fillStyle='#c8d2ca';ctx.textAlign='right';
- for(let i=0;i<=4;i++){const v=min+(max-min)*i/4;ctx.fillText(fmt(v),left-6,y(v)+4)}
+
  const ticks=Math.min(size,Math.max(2,Math.floor(w/82)));
  ctx.textAlign='center';
  const stride=ticks<=1?1:Math.ceil((size-1)/(ticks-1));
@@ -3076,7 +3143,7 @@ function paintTrend(){
  // Anchor each label to its observation, independent of how the chart was moved.
  for(let i=first;i<=last;i++){
   const px=x(i-start);
-  if((points.length-1-i)%stride===0&&px>=left-3&&px<=w-10)ctx.fillText(shortDate(points[i].session.date),Math.min(w-26,px),h-7);
+  if(((points.length-1-i)%stride===0||(position===0&&i===0&&(points.length-1)%stride>=stride*.7))&&px>=left-3&&px<=w-10)ctx.fillText(shortDate(points[i].session.date),Math.min(w-26,px),h-7);
  }
  ctx.save();
  ctx.beginPath();ctx.rect(left-6,top-6,right-left+12,bottom-top+12);ctx.clip();
@@ -3101,7 +3168,7 @@ function paintTrend(){
 function renderRaw(){
  if(!$('rawDetail').open)return;
  const entries=[];
- for(const point of trend.points){
+ for(const point of trend.observations||[]){
   const row=point.rows.find(r=>r.key===$('rawExercise').value);
   if(!row)continue;
   const best=row.sets.reduce((a,b)=>a.value>=b.value?a:b);
@@ -3135,14 +3202,11 @@ function initTrend(){
 
  $('linkReview').ontoggle=()=>{if($('linkReview').open)reviewLinks()};
  const canvas=$('unifiedChart');
- $('rankLegend').innerHTML=levels.map(([min,name,color],i)=>'<span style="color:'+color+'">'+name+' '+(i?'≥ '+min:'< 25')+'</span>').join('')+'<small>Inicio en 40 · Cada 10 puntos equivalen a un 10 % de avance acumulado.</small>';
- $('rankButton').onclick=()=>{$('rankLegend').hidden=!$('rankLegend').hidden;paintTrend()};
-
  $('periods').onclick=e=>{if(e.target.dataset.months==null)return;trend.months=+e.target.dataset.months;$('lastCount').value='0';resetTrendWindow()};
- $('lastCount').onchange=resetTrendWindow;$('fullScale').onchange=paintTrend;
+ $('lastCount').onchange=resetTrendWindow;
  $('older').onclick=()=>moveWindow(trend.start-trend.size,trend.size);
  $('newer').onclick=()=>moveWindow(trend.start+trend.size,trend.size);
- $('resetTrend').onclick=()=>{trend.months=0;$('lastCount').value='0';$('fullScale').checked=false;resetTrendWindow()};
+ $('resetTrend').onclick=()=>{trend.months=0;$('lastCount').value='0';resetTrendWindow()};
  $('unifiedRegion').onchange=()=>{$('unifiedTarget').value='General';$('unifiedExercise').value='';renderProgress()};
  $('unifiedTarget').onchange=()=>{$('unifiedExercise').value='';renderProgress()};
  $('unifiedExercise').onchange=renderProgress;
@@ -3173,7 +3237,7 @@ function initTrend(){
   fingers.set(event.pointerId,position(event));
   const [a,b]=fingers.values();
   if(b&&drag.distance){
-   if(event.type==='pointermove'){
+   if(event.type==='pointermove'&&trend.points.length>=2){
     const size=clampGym(Math.round(drag.size*drag.distance/distance(a,b)),2,trend.points.length);
     moveWindow(drag.start+(drag.size-1)*drag.anchor-(size-1)*fraction((a.x+b.x)/2),size,true);
    }
@@ -3221,11 +3285,12 @@ function initTrend(){
    return;
   }
   e.preventDefault();
+  if(trend.points.length<2)return;
   const anchor=fraction(position(e).x),size=clampGym(trend.size+Math.sign(e.deltaY)*Math.max(1,Math.round(trend.size*.12)),2,trend.points.length);
   moveWindow(trend.offset+(trend.size-size)*anchor,size,true)
  },{passive:false});
  canvas.onkeydown=e=>{
-  if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
+  if(!trend.size||!['ArrowLeft','ArrowRight'].includes(e.key))return;
   e.preventDefault();trend.selected=clampGym((trend.selected??trend.defaultIndex)+(e.key==='ArrowLeft'?-1:1),trend.start,trend.start+trend.size-1);paintTrend()
  }
 }
@@ -4030,7 +4095,7 @@ function exerciseFindings(history){
   const a=best(previous.sets),b=best(r.sets);
   let tag='Cambio de rendimiento',value=signedChange(change),summary='',priority=40;
   if(sameLoad&&diff){
-   tag=diff>0?'Más '+(r.unit==='rep'?'repeticiones':r.unit):'Menor rendimiento';
+   tag=(diff>0?'Más ':'Menos ')+(r.unit==='rep'?'repeticiones':r.unit);
    value=(diff>0?'+':'')+diff+' '+r.unit;summary=reps(previous.sets)+' → '+reps(r.sets);
   }else if(b.reps===a.reps&&b.load!==a.load){
    tag=b.load>a.load?'Más carga':'Menor carga';summary=fmt(a.load)+' → '+fmt(b.load)+' kg efectivos';
@@ -4041,13 +4106,14 @@ function exerciseFindings(history){
   else if(repeatDrop){tag='Dos descensos seguidos';priority=100}
   else if(unusual){tag=change<0?'Bajada inusual':'Subida inusual';priority=89}
   else if(sustained){tag='Tres mejoras seguidas';priority=86}
-  else if(r.record){tag='Mejor marca de serie';priority=82}
+  else if(r.record){tag='Mejor marca de serie';priority=82;summary='Serie '+fmt(b.load)+' kg × '+b.reps+' '+r.unit+' · conjunto '+signedChange(change)}
   else if(Math.abs(change)<.05&&!(sameLoad&&diff))continue;
+  if(tag!=='Mejor marca de serie'&&((sameLoad&&diff&&Math.sign(diff)!==Math.sign(change))||(!sameLoad&&b.reps===a.reps&&Math.sign(b.load-a.load)!==Math.sign(change))))summary+=' · conjunto '+signedChange(change);
   const describe=sets=>sets.map(t=>fmt(t.load)+' kg × '+t.reps+' '+r.unit+(t.rir!=null&&t.rir!==''?' · RIR '+t.rir:t.rpe!=null&&t.rpe!==''?' · RPE '+t.rpe:'')).join('   /   ');
   const common=Math.min(previous.sets.length,r.sets.length);
   const bars=[previous.sets,r.sets].map(sets=>sets.slice(0,common).map(t=>t.value));
   cards.push({title:titleFor(r.exercise),tag,value,summary,bars,priority:priority-(end-dayNumber(r.session.date))*.8,
-   tone:change<0?'down':flat?'flat':'up',detail:[exerciseLabel(r),describe(previous.sets),describe(r.sets)],sessions:[previous.session,r.session]});
+   tone:change<0?'down':flat?'flat':'up',detail:[exerciseLabel(r),describe(previous.sets),describe(r.sets),...(r.retained?['Se conservan las últimas marcas de las series omitidas.']:[])],sessions:[previous.session,r.session]});
  }
  return cards;
 }
