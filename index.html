@@ -727,7 +727,7 @@ body .mgWord{display:block;color:#f5fbf8;line-height:0}
 #page-log .setOptions [data-action=removeset]{min-width:44px;min-height:44px;flex-shrink:0;font-size:18px}
 </style></head>
 <body>
-<div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div><div class="rest-clock" id="restClock" hidden role="region" aria-label="Temporizador de descanso"><output id="restOutput">2:00</output><button class="btn ghost tiny" id="restLess" aria-label="Restar 30 segundos">−30 s</button><button class="btn ghost tiny" id="restMore">+30 s</button><button class="btn ghost tiny" id="restStop" aria-label="Cerrar descanso">×</button></div><div class="app">
+<div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div><div class="rest-clock" id="restClock" hidden role="region" aria-label="Temporizador de descanso"><output id="restOutput">2:00</output><span aria-hidden="true" id="restProgress44"></span><button type="button" class="btn ghost tiny" id="autoRest44" aria-label="Iniciar descanso automáticamente al completar series" aria-pressed="false">Auto</button><button class="btn ghost tiny" id="restLess" aria-label="Restar 30 segundos">−30 s</button><button class="btn ghost tiny" id="restMore">+30 s</button><button class="btn ghost tiny" id="restStop" aria-label="Cerrar descanso">×</button></div><div class="app">
 <aside class="sidebar" id="sidebar">
   <div class="brand"><div class="brandmark"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22180%22%20height%3D%22180%22%20viewBox%3D%220%200%20180%20180%22%3E%0A%3Cdefs%3E%0A%3ClinearGradient%20id%3D%22bg%22%20x2%3D%22.95%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23213632%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230b181c%22%2F%3E%3C%2FlinearGradient%3E%0A%3ClinearGradient%20id%3D%22a%22%20x1%3D%22.1%22%20x2%3D%22.92%22%20y2%3D%22.86%22%3E%3Cstop%20stop-color%3D%22%23adffe1%22%2F%3E%3Cstop%20offset%3D%22.54%22%20stop-color%3D%22%235aebd2%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2330bda9%22%2F%3E%3C%2FlinearGradient%3E%0A%3C%2Fdefs%3E%0A%3Crect%20width%3D%22180%22%20height%3D%22180%22%20fill%3D%22url(%23bg)%22%2F%3E%0A%3Cg%20fill%3D%22url(%23a)%22%3E%3Cpath%20d%3D%22M37%20134V46Q37%2039%2044%2039H61L90%2079%20119%2039H136Q143%2039%20143%2046V134Q143%20141%20136%20141H118V80L90%20117%2062%2080V141H44Q37%20141%2037%20134Z%22%2F%3E%0A%3Crect%20x%3D%2214%22%20y%3D%2261%22%20width%3D%2215%22%20height%3D%2258%22%20rx%3D%226%22%2F%3E%3Crect%20x%3D%22151%22%20y%3D%2261%22%20width%3D%2215%22%20height%3D%2258%22%20rx%3D%226%22%2F%3E%3C%2Fg%3E%0A%3Cpath%20d%3D%22M90%2079%20119%2039H136Q143%2039%20143%2046V47L118%2080%2090%20117Z%22%20fill%3D%22%23ecffab%22%20opacity%3D%22.29%22%2F%3E%0A%3C%2Fsvg%3E" alt="" aria-hidden="true"></div><div><strong class="mgWord" aria-label="MiGym"><svg aria-hidden="true" viewBox="0 0 256 73" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><g transform="translate(7 0) skewX(-6)">
 <path d="M0 56V5H14L29 27L44 5H58V56H44V26L29 47L14 26V56Z"/>
@@ -837,8 +837,8 @@ body .mgWord{display:block;color:#f5fbf8;line-height:0}
       <div class="field context-notes"><label>Notas de la sesión</label><textarea id="sessionNotes" placeholder="Sensaciones, cambios de técnica, molestias, incidencias, duración..."></textarea></div></details>
     </div>
     
-    <div class="exercisebuilder" id="exerciseBuilder"></div><button class="btn" id="addExercise">＋ Añadir ejercicio</button><button class="btn" id="manageEquipment" data-go="library">Equipamiento y ajustes</button>
-    <button class="btn primary" id="saveSession">Guardar sesión ✓</button>
+    <div class="exercisebuilder" id="exerciseBuilder"></div><div class="logCommit"><button class="btn" id="addExercise">＋ Añadir ejercicio</button><button class="btn primary" id="saveSession">Guardar sesión ✓</button></div><div id="quickExercises"></div><button class="btn" id="manageEquipment" data-go="library">Equipamiento y ajustes</button>
+
     <button class="btn ghost" id="clearSession" hidden>Descartar borrador</button>
   </section>
 
@@ -1200,13 +1200,308 @@ body .mgWord{display:block;color:#f5fbf8;line-height:0}
 <path d="M135 15L126 24C122 19 117 17 111 17C102 17 97 23 97 31S103 45 112 45C117 45 120 44 123 42V37H110V27H136V48C130 54 121 57 111 57C94 57 83 46 83 31C83 15 95 4 111 4C122 4 129 8 135 15Z"/>
 <path d="M137 18H151L160 41L168 18H182L165 59Q160 71 148 71Q141 71 136 68L140 58Q148 62 151 57L152 55Z"/>
 <path d="M185 56V18H198V23Q202 17 210 17Q218 17 222 24Q227 17 236 17Q250 17 250 32V56H237V35Q237 28 231 28Q225 28 225 35V56H212V35Q212 28 206 28Q198 28 198 36V56Z"/>
-</g></svg></strong><small>4.3.5</small></div></div>
+</g></svg></strong><small>4.4</small></div></div>
     <div id="accountView"></div>
   </div>
 </div>
 <div class="toast" id="toast" role="status"></div>
 <div class="modalback" id="modalBack"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modalhead"><h3 id="modalTitle">Detalle</h3><button class="btn ghost tiny" id="modalClose">Cerrar ✕</button></div><div id="modalContent"></div></div></div>
+<style>/* MiGym 4.4 */
+:root{--ease44:cubic-bezier(.18,.78,.22,1);--ice44:#84e4cf}
+#page-log{max-width:920px;margin-inline:auto}
+#page-log .logTools{margin-bottom:13px;gap:8px}
+#page-log .logTools [type=date]{max-width:52%;flex-shrink:1}
+#page-log .logTools #draftStatus{color:#b4c6bc;font-size:12px}
+#page-log .logTools #newSessionLabel{color:var(--ice44)}
+#page-log #sessionCaption{list-style:none;display:flex;align-items:center;justify-content:space-between;font-size:15px;min-height:44px;padding:8px 0}
+#page-log #sessionCaption::-webkit-details-marker{display:none}
+#page-log #sessionChooser[open] #sessionCaption{font-size:0;display:flex}
+#page-log #sessionCaption i{margin-left:auto}
+#page-log #sessionChooser[open] #sessionCaption:after{content:none}
+#page-log #sessionChooser[open] #sessionCaption:before{content:'Tipo de entrenamiento';font-size:14px}
+#page-log #sessionCaption i,.foldIcon{border:solid #a8c1b6;border-width:0 2px 2px 0;width:8px;height:8px;transform:rotate(45deg);display:inline-block;margin:0 6px 4px;flex-shrink:0}
+#page-log #sessionChooser[open] #sessionCaption i,.toggleExercise[aria-expanded=true] .foldIcon{transform:rotate(225deg);margin-bottom:-4px}
+#page-log .contextWrap{margin-bottom:14px}
+#page-log #addExercise{display:flex;align-items:center;justify-content:center;min-height:50px;margin:14px 0 0;width:100%;border:1px solid #536e60;background:#24372e;color:#b1f1dc;font-size:15px}
+#page-log #exerciseBuilder:has(>.empty)~#addExercise{background:var(--lime);color:#142016;border-color:transparent;font-weight:750}
+#page-log #manageEquipment{margin:8px auto 0;color:#b0beb6;background:transparent;border-color:transparent;font-weight:500;min-height:44px}
+#quickExercises:empty{display:none}
+#quickExercises{margin-top:20px;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+#quickExercises h3{margin:0 0 4px;font-size:15px;letter-spacing:-.02em;color:#e3ebe5}
+#quickExercises button{display:flex;align-items:center;gap:10px;min-width:0;text-align:left;border-radius:15px;border:1px solid #35443c;background:#1c2420;padding:13px 14px;color:#eff7ef;font:inherit;cursor:pointer}
+.fastName{flex:1;min-width:0;display:grid;gap:4px;overflow-wrap:anywhere}
+.fastName strong{font-size:14px;line-height:1.28}
+.fastStar{color:#f8d68e}
+.fastName small{font-size:12px;color:#aabbb0}
+.fastMark{color:var(--ice44);font-size:13px;font-weight:600;max-width:26%;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.fastPlus{color:var(--lime);font-size:21px}
+#page-log .exercise-card{position:relative;background:linear-gradient(125deg,#222b26,#1b211e 80%);padding:14px;border:1px solid #414f47;border-radius:18px}
+#page-log .exercise-card-head{align-items:flex-start;gap:6px}
+#page-log .exercise-card-head h4{font-size:17px}
+#page-log .exercise-card .editEquipment{font-size:13px;min-height:40px;color:var(--ice44);padding-bottom:9px}
+#page-log .exercise-card-head .orderLabel{position:relative;font-size:0;display:block;min-width:44px}
+#page-log .orderLabel .orderExercise{font-size:14px;padding-inline:5px;width:47px}
+.toggleExercise{display:flex;align-items:center;gap:8px;text-align:left;background:none;color:inherit;border:0;width:100%;padding:0;min-height:44px;cursor:pointer;font:inherit}
+.toggleExercise>span:first-child{flex:1;min-width:0;overflow-wrap:anywhere}
+.setCount{font:650 12px/1.3 system-ui;font-variant-numeric:tabular-nums;white-space:nowrap;color:#c6d9ce;background:#313d35;border-radius:8px;padding:5px 7px}
+.setCount.full{color:var(--lime);background:#39472b}
+.setGroup[hidden],#page-log .setOptions[hidden]{display:none!important}
+#page-log .setGroup{min-width:0}
+#page-log .setGroup .hint{margin:0 0 10px;font-size:12px}
+#page-log .rowLabels{font-size:12px;margin:5px 0 9px}
+#page-log .gymRow{border-radius:11px}
+#page-log .gymRow input{border:1px solid #56665d;background:#141c18;font-size:17px;appearance:textfield}
+#page-log .gymRow input::-webkit-inner-spin-button,#page-log .gymRow input::-webkit-outer-spin-button{appearance:none;margin:0}
+#page-log .gymRow input:focus{border-color:var(--ice44);box-shadow:0 0 0 3px #74edcf20;outline:none}
+#page-log .gymRow [data-options]{padding:0;font-size:14px;color:#dde9df}
+#page-log .gymRow .clockBtn{display:grid;place-items:center;background:#2c3932;color:#add9cb}
+#page-log .gymRow [data-prev]:enabled{color:var(--ice44);font-weight:600;font-variant-numeric:tabular-nums}
+#page-log .gymRow [data-prev]:disabled{color:#91a399}
+#page-log .hasValues [data-options]{color:var(--lime);background:#36442b}
+#page-log .gymRow [data-options][aria-expanded=true]{box-shadow:inset 0 0 0 1px var(--ice44)}
+#page-log .hasValues [data-options]::after{content:'✓';margin-left:3px;font-size:12px}
+#page-log .seriesActions{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:8px}
+#page-log .seriesActions .btn{min-height:45px;padding:8px 4px;margin:0;font-size:13px;display:flex;align-items:center;justify-content:center;gap:6px;min-width:0}
+#page-log .seriesActions .add-set{background:#32422b;color:var(--lime);border-color:#516143}
+#page-log .duplicateSet{background:#25332c;color:#b8e4d7;border-color:#48584e}
+#page-log .duplicateSet:disabled{opacity:.52}
+#page-log .exercise-card:has(.toggleExercise[aria-expanded=false]) .editEquipment{display:none}
+#page-log .exercise-card:has(.toggleExercise[aria-expanded=false]){padding-block:8px}
+#page-log .mobile-sets{gap:10px}
+#page-log #restClock:not([hidden]){position:relative;inset:auto;overflow:hidden;padding:7px;gap:5px;background:#1f3630;border:1px solid #466a5e;border-radius:14px}
+#restClock #restOutput{font-size:17px;font-weight:680;min-width:53px;color:#e1fff5}
+#restClock .btn{font-size:12px;padding:4px 6px}
+#restClock #autoRest44{color:#c6e8df;border-color:#56746c}
+#restClock #autoRest44[aria-pressed=true]{color:#10251c;background:var(--ice44)}
+#restProgress44{position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--ice44);transform-origin:left center;pointer-events:none}
+#page-log .logCommit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:14px 0 0}
+#page-log .logCommit :is(#saveSession,#addExercise){width:100%;margin:0;min-height:50px;padding:8px 5px;line-height:1.3}
+#page-log #exerciseBuilder:has(>.empty)~.logCommit #saveSession{display:none}
+#page-log #exerciseBuilder:has(>.empty)~.logCommit #addExercise{grid-column:1/-1;background:var(--lime);color:#142016;border-color:transparent;font-weight:750}
+#page-log .logCommit #addExercise{font-size:14px}
+body:has(#page-log.active) .topbar{margin-bottom:8px}
+#page-log #sessionChooser:not([open]){padding-block:2px}
+#page-log .logTools .actions summary{line-height:1.35}
+#page-log .gymRow .clockBtn[aria-pressed=true]{color:#10251c;background:var(--ice44)}
+#page-log .setCount{min-width:38px;text-align:center}
+#page-log .toggleExercise .foldIcon{margin-right:4px}
+#page-log #sessionChooser .quick-repeat button{min-height:44px}
+#modalBack .modal:has(#exerciseSearch){padding-top:12px}
+#modalBack .pickRow{border-radius:12px}
+#modalBack #exerciseSearch{font-size:16px}
+#page-log input,#page-log select{scroll-margin-block:82px}
+#page-log .exercise-card .setOptions .set-main{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:480px){
+ #page-log .logCommit :is(#saveSession,#addExercise){font-size:13px}
+ #page-log .exercise-card{padding:12px}
+ #page-log .exercise-card-head h4{font-size:16px}
+ #page-log .exercise-card-head{gap:3px}
+ #page-log .toggleExercise{gap:4px}
+ #page-log .gymRow,#page-log .rowLabels{column-gap:7px}
+ #page-log .gymRow [data-prev]{font-size:12px}
+ #page-log .gymRow input{font-size:16px}
+ #page-log .logTools{gap:6px}
+ #page-log .orderLabel .orderExercise{width:44px}
+ #page-log #restClock .btn{padding-inline:3px}
+ #page-log #restClock #restOutput{font-size:15px}
+}
+@media(min-width:761px){
+ #page-log .gymRow,#page-log .rowLabels{grid-template-columns:52px minmax(80px,1fr) repeat(2,minmax(0,1.2fr)) 52px;gap:13px}
+ #page-log .exercise-card{padding:18px 22px}
+ #page-log .exercise-card .setOptions .set-main{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #page-log .logTools{justify-content:flex-start;gap:18px}
+ #page-log .logTools .actions{margin-left:auto}
+ #page-log #sessionChooser .session-types{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #page-log .setCount{margin-left:8px}
+ #page-log .toggleExercise>span:first-child{flex:initial}
+ #page-log .logTools #draftStatus{font-size:13px}
+}
+@media(hover:hover){
+ #quickExercises button:hover,#page-log .exercise-card:hover{border-color:#6a8a78}
+ #page-log .gymRow .copyPrevious:enabled:hover{background:#164036}
+}
+body .page.active,body [data-performance-panel]:not([hidden]),body .just-added,body #sessionChooser[open] .session-types,body .setOptions:not([hidden]){animation:none}
+@media(prefers-reduced-motion:no-preference){
+ .foldIcon,#sessionCaption i,#page-log summary::after{transition:transform 230ms var(--ease44)}
+ #page-log .gymRow button,#page-log .gymRow input,.setCount,.toggleExercise,.session-type,.pickRow,.editEquipment,.historyEntry,#mgWake .keys button,#mgWake .battery button,#mgWake .quality button{transition:background-color .19s,border-color .2s,box-shadow .2s,color .2s,scale .14s,transform .2s var(--ease44)}
+ #mgWake .battery button{transition-delay:var(--delay,0ms)}
+ body .modalback{transition:opacity 190ms ease,visibility 0s 190ms}
+ body .modalback.show{transition:opacity 215ms ease,visibility 0s}
+ body .modalback .modal{translate:none;transform:translateY(17px) scale(.98);transition:transform .19s ease-in}
+ body .modalback.show .modal{translate:none;transform:none;transition:transform .31s var(--ease44)}
+ #sidebar .nav button,#dock button{transition:color .19s,background-color .24s,scale .16s}
+ body #dock button{position:relative}
+ #routeMarker44{position:absolute;bottom:calc(4px + env(safe-area-inset-bottom));width:22px;height:2px;border-radius:2px;background:var(--lime);opacity:.84;pointer-events:none}
+ #toast{transition:transform .26s var(--ease44),opacity .2s ease}
+ .actions[open] #exportDraft{animation:mgUnfold .18s var(--ease44)}
+ @keyframes mgUnfold{from{opacity:0;transform:translateY(-5px)}}
+}
+@media(prefers-reduced-motion:reduce){#routeMarker44{display:none}}
+@media(max-width:760px) and (prefers-reduced-motion:no-preference){
+ body .modalback .modal{transform:translateY(32px)}
+ body #sidebar{transition:left .28s var(--ease44)}
+}
+</style>
 <script>
+// Motion is decorative. State changes never depend on an entry animation ending.
+const motion44=(()=>{
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ const ease='cubic-bezier(.18,.78,.22,1)';
+ const tracks=new WeakMap(),running=new Set(),pending=new WeakMap();
+ const enabled=()=>!reduce.matches&&typeof Element.prototype.animate==='function';
+ function play(node,frames,ms=245,delay=0,channel='enter',curve=ease){
+  if(!node||!node.isConnected||!enabled())return;
+  let map=tracks.get(node);
+  if(!map)tracks.set(node,map=new Map());
+  map.get(channel)?.cancel();
+  const a=node.animate(frames,{duration:ms,delay,easing:curve,fill:'backwards'});
+  map.set(channel,a);running.add(a);
+  const release=()=>{running.delete(a);if(map.get(channel)===a)map.delete(channel)};
+  a.finished.then(release,release);
+  return a;
+ }
+ reduce.addEventListener?.('change',()=>{if(reduce.matches)for(const a of running)a.finish()});
+ function lift(el,delay=0,dy=9){
+  play(el,[{opacity:.12,transform:'translateY('+dy+'px)'},{opacity:1,transform:'none'}],260,delay);
+ }
+ function flash(el,color='#77e8cb'){
+  play(el,[{boxShadow:'0 0 0 0 transparent'},{boxShadow:'0 0 0 2px '+color,offset:.26},{boxShadow:'0 0 0 4px transparent'}],490,0,'pulse','ease-out');
+ }
+ function pop(el){
+  play(el,[{scale:'.91'},{scale:'1.045',offset:.54},{scale:'1'}],250,0,'press');
+ }
+ // Native details keep their semantics and keyboard behavior. During a reversal
+ // start at the actual on-screen height, then release all temporary constraints.
+ function fold(box,open,apply,summary){
+  const prev=pending.get(box);
+  const from=box.getBoundingClientRect().height;
+  if(prev){prev.animation.cancel();pending.delete(box)}
+  const finish=()=>{apply(open);box.style.removeProperty('overflow');box.style.removeProperty('min-height');box.style.removeProperty('max-height')};
+  if(!enabled()||!box.isConnected||!box.getClientRects().length&&!open){finish();return}
+  apply(true);
+  const full=box.getBoundingClientRect().height;
+  let end=open?full:0;
+  if(!open&&summary)end=summary.getBoundingClientRect().bottom-box.getBoundingClientRect().top+parseFloat(getComputedStyle(box).paddingBottom)+parseFloat(getComputedStyle(box).borderBottomWidth);
+  const start=from||0;
+  if(Math.abs(end-start)<3){finish();return}
+  box.style.overflow='hidden';box.style.minHeight='0';box.style.maxHeight='none';
+  const frames=[{height:start+'px'},{height:end+'px'}];
+  if(!summary){frames[0].opacity=open?.25:1;frames[1].opacity=open?1:0}
+  const a=play(box,frames,open?260:190,0,'fold',open?ease:'cubic-bezier(.4,0,.4,1)');
+  if(!a){finish();return}
+  pending.set(box,{open,animation:a});
+  const done=()=>{if(pending.get(box)?.animation===a){pending.delete(box);finish()}};
+  a.finished.then(done,done);
+ }
+ const next=(box,current)=>!(pending.get(box)?.open??current);
+ document.addEventListener('click',ev=>{
+  const head=ev.target.closest('summary');
+  if(!head||ev.defaultPrevented||!enabled()||ev.target.closest('button,a,input,select,textarea'))return;
+  const box=head.parentElement;
+  if(box.tagName!=='DETAILS'||box.classList.contains('actions'))return;
+  ev.preventDefault();
+  const opening=next(box,box.open);
+  fold(box,opening,v=>box.open=v,head);
+  if(opening)lift(head.nextElementSibling,10,5);
+ });
+ // Finish expansion before a field or control inside it changes the layout.
+ function settleControl(ev){
+  for(let n=ev.target;n&&n!==document.body;n=n.parentElement){
+   if(n.tagName==='DETAILS'&&ev.target.closest('summary')?.parentElement===n)continue;
+   pending.get(n)?.animation.finish();
+  }
+ }
+ for(const name of ['pointerdown','focusin','change'])document.addEventListener(name,settleControl,true);
+ function sweep(node,dir){
+  play(node,[{opacity:.12,transform:'translateX('+dir*19+'px)'},{opacity:1,transform:'none'}],285);
+ }
+ function stagger(nodes){
+  if(!enabled())return;
+  Array.from(nodes).slice(0,5).forEach((el,i)=>lift(el,i*31,10));
+ }
+ function plot(el){
+  if(!el||!el.getClientRects().length)return;
+  // Keep the entire hit area available from the first frame, even mid-swipe.
+  const mask={maskImage:'linear-gradient(90deg,black 33.4%,rgba(0,0,0,.2) 61%)',maskSize:'300% 100%'};
+  play(el,[{...mask,maskPosition:'100% 0'},{...mask,maskPosition:'0% 0'}],390,0,'draw');
+ }
+ const pages=['dashboard','wellness','log','progress','history','library','profile'];
+ function page(before,key){
+  const current=$('page-'+key);
+  if(!before||before===current||!enabled()||!$('accountGate').hidden)return;
+  const dir=Math.sign(pages.indexOf(key)-pages.indexOf(before.id.slice(5)))||1;
+  sweep(current,dir);lift($('pageTitle'),0,5);
+  const button=document.querySelector('#dock [aria-current] svg');
+  if(button)pop(button);
+  const old=before.id.slice(5),prev=document.querySelector('#dock [data-dest="'+old+'"]')||document.querySelector('#dock [data-dest=more]');
+  const marker=$('routeMarker44');
+  if(marker&&button&&prev&&button.getClientRects().length){
+   const from=prev.getBoundingClientRect(),to=button.parentElement.getBoundingClientRect();
+   marker.style.left=to.left+to.width/2-11+'px';
+   const dx=from.left+from.width/2-to.left-to.width/2;
+   play(marker,[{transform:'translateX('+dx+'px)'},{transform:'translateX('+dx*.45+'px) scaleX(1.6)',offset:.28},{transform:'none'}],340);
+  }
+  const nav=document.querySelector('.nav button.active');
+  if(nav)play(nav,[{transform:'translateX(-5px)'},{transform:'none'}]);
+  if(key==='progress')performanceIn();
+  if(key==='wellness'){stagger(current.querySelectorAll('.night,.panel'));plot(current.querySelector('.graph'))}
+  if(key==='log')stagger(current.querySelectorAll('#sessionChooser,.contextWrap,.exercise-card'));
+  if(key==='dashboard')stagger(current.querySelectorAll('.metric:not(.expanded)'));
+  if(key==='profile')stagger(current.querySelectorAll('.card'));
+  if(key==='history')stagger(current.querySelectorAll('.historyEntry'));
+  if(key==='library')stagger(current.querySelectorAll('.machine-card'));
+ }
+ function performanceIn(){
+  const panel=document.querySelector('[data-performance-panel]:not([hidden])');
+  if(!panel)return;
+  stagger(panel.querySelectorAll('.finding,.analytics-mini,.statcard'));
+  plot(panel.querySelector('canvas:not([hidden])'));
+ }
+ function tab(before,after){
+  if(before===after)return;
+  const order=['level','analysis','stats'];
+  const b=document.querySelector('[data-performance-tab="'+after+'"]');
+  pop(b);sweep(document.querySelector('[data-performance-panel="'+after+'"]'),Math.sign(order.indexOf(after)-order.indexOf(before)));
+  performanceIn();
+ }
+ function remove(el){
+  if(!el||!enabled())return;
+  const r=el.getBoundingClientRect();
+  if(r.top>innerHeight||r.bottom<0)return;
+  // No duplicate inputs, IDs or handlers during the exit.
+  const layer=document.createElement('div');
+  layer.setAttribute('aria-hidden','true');
+  Object.assign(layer.style,{position:'fixed',pointerEvents:'none',zIndex:'12',left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',borderRadius:'14px',background:'#824f49',opacity:'.25'});
+  document.body.append(layer);
+  const a=play(layer,[{opacity:.26,transform:'scale(1)'},{opacity:0,transform:'translateX(-18px) scale(.96)'}],200);
+  a.finished.then(()=>layer.remove(),()=>layer.remove());
+ }
+ function moves(container){
+  if(!enabled())return ()=>{};
+  const before=new Map();
+  function each(cb){container.querySelectorAll('.exercise-card,.set-card').forEach(el=>{
+   const key=el.matches('.set-card')?el.querySelector('[data-options]')?.gymSet:el.exerciseRef;
+   if(key)cb(key,el);
+  })}
+  each((key,el)=>before.set(key,el.getBoundingClientRect().top+scrollY));
+  return ()=>{
+   const shifts=[];
+   each((key,el)=>{
+    if(!before.has(key))return;
+    const rect=el.getBoundingClientRect();
+    if(rect.top>innerHeight||rect.bottom<0)return;
+    const parent=el.closest('.exercise-card');
+    let delta=before.get(key)-rect.top-scrollY;
+    if(parent!==el&&before.has(parent.exerciseRef)&&Math.abs(before.get(parent.exerciseRef)-parent.getBoundingClientRect().top-scrollY)>1)return;
+    if(Math.abs(delta)>1)shifts.push([el,delta]);
+   });
+   for(const [el,delta] of shifts)play(el,[{transform:'translateY('+Math.max(-110,Math.min(110,delta))+'px)'},{transform:'none'}],295);
+  }
+ }
+ return {lift,pop,flash,tab,page,plot,play,stagger,remove,fold,next,moves,enabled};
+})();
+
+
 const SOURCES=[
  {brand:'Technogym',title:'Informe corporativo — líneas Selection y Pure Strength',url:'https://corporate.technogym.com/~/media/Files/T/Technogym-Corporate/reports-and-presentation/2024/annual-report-2024-en.pdf'},
  {brand:'Life Fitness',title:'Insignia Series — lista de modelos y códigos',url:'https://support.lifefitness.com/hc/en-us/articles/360043013553-Life-Fitness-Insignia-Series'},
@@ -1307,7 +1602,7 @@ function showAccountGate(mode='choose'){
 function activateProfile(id){if(persistDraft()===false){alert('No se pudo guardar el borrador. Exporta la sesión antes de cambiar de perfil.');return false;}const account=profileStore.accounts.find(a=>a.id===id);if(!account)return;activeProfileId=id;data=normalizeData(account.data);account.name=data.profile.name||account.name;if(!persistProfileStore())return false;$('accountGate').hidden=true;updateAccountHeader();$('sessionDate').value=today();$('measureDate').value=today();$('sessionWeight').value=data.profile.weight||'';clearMeasureForm();restoreDraft();renderDashboard();renderProfile();renderLibrary();go('dashboard');return true;}
 $('profileSwitch').onclick=()=>showAccountGate('choose');
 
-function go(page){updateDock(page);document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$('page-'+page).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));const names={dashboard:['MiGym','Resumen'],log:['REGISTRO DE SESIÓN','Registrar entrenamiento'],history:['TU HISTÓRICO','Historial'],progress:['TU PROGRESO','Rendimiento'],wellness:['MiGym','Bienestar'],library:['BASE DE EQUIPAMIENTO','Equipamiento'],profile:['DATOS DEL DEPORTISTA','Perfil y medidas']};$('eyebrow').textContent=names[page][0];$('pageTitle').textContent=names[page][1];closeSidebar();if(page==='dashboard')renderDashboard();syncDraftActions();if(page==='log'){refreshEmptyDate();syncSessionSteps();refreshPrevious()}if(page==='history')renderHistory();if(page==='progress')renderProgress();if(page==='wellness')renderWellness(true);if(page==='library')renderLibrary();if(page==='profile')renderProfile();}
+function go(page){updateDock(page);document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$('page-'+page).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));const names={dashboard:['MiGym','Resumen'],log:['REGISTRO DE SESIÓN','Registrar entrenamiento'],history:['TU HISTÓRICO','Historial'],progress:['TU PROGRESO','Rendimiento'],wellness:['MiGym','Bienestar'],library:['BASE DE EQUIPAMIENTO','Equipamiento'],profile:['DATOS DEL DEPORTISTA','Perfil y medidas']};$('eyebrow').textContent=names[page][0];$('pageTitle').textContent=names[page][1];closeSidebar();if(page==='dashboard')renderDashboard();syncDraftActions();if(page==='log'){refreshEmptyDate();recent44();syncSessionSteps();refreshPrevious()}if(page==='history')renderHistory();if(page==='progress')renderProgress();if(page==='wellness')renderWellness(true);if(page==='library')renderLibrary();if(page==='profile')renderProfile();}
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));function setSidebarOpen(open){
  const enabled=window.matchMedia('(max-width:760px)').matches;
  const active=Boolean(open&&enabled);
@@ -1344,12 +1639,20 @@ function syncSplitCards(){syncSessionSteps();
     button.setAttribute('aria-pressed',String(selected));
   });
 }
+document.addEventListener('change',event=>{if(['sessionDate','sessionSplit','otherKind'].includes(event.target.id))recent44()});
 document.querySelectorAll('[data-fast-split]').forEach(b=>b.onclick=()=>{$('sessionSplit').value=b.dataset.fastSplit;syncSplitCards();});
+document.querySelectorAll('[data-fast-split]').forEach(b=>b.addEventListener('click',()=>{recent44();motion44.pop(b)}));
 $('sessionSplit').addEventListener('change',syncSplitCards);
 $('repeatLastSession').onclick=()=>{
- const last=orderedSessions(data.sessions).reverse().find(s=>s.split===$('sessionSplit').value&&s.id!==editingSessionId);
+ const last=comparableSplit44($('sessionSplit').value);
  if(last&&(!draftExercises.length||confirm('¿Sustituir los ejercicios del borrador?')))repeatExercises(last)
 };
+function comparableSplit44(split){
+ const d=$('sessionDate').value;let last;
+ for(const s of data.sessions)if(s.split===split&&s.id!==editingSessionId&&s.date<=d&&
+  (!last||s.date>last.date||s.date===last.date&&String(s.createdAt||'')>=String(last.createdAt||'')))last=s;
+ return last;
+}
 
 function splitName(s){return ({push:'Empuje',pull:'Tirón',legs:'Pierna',full:'Cuerpo completo',other:'Otro'})[s]||s}
 
@@ -1669,11 +1972,11 @@ function renderDashboard() {
 
 function revealAddition(element) {
   if (!element) return;
-  element.classList.add('just-added');
-  setTimeout(() => element.classList.remove('just-added'),850);
+  motion44.lift(element,0,13);motion44.flash(element);
+
   const rect = element.getBoundingClientRect();
   const top = 12;
-  if (rect.top < top || rect.top + Math.min(155,rect.height) > window.innerHeight) {
+  if (rect.top < top || rect.top + Math.min(155,rect.height) > (window.visualViewport?.height||innerHeight)-($('dock')?.offsetHeight||0)) {
     window.scrollBy({top:rect.top - top,behavior:'instant'});
   }
 }
@@ -1703,9 +2006,9 @@ function placeRestClock() {
 function renderDraft(){const root=$('exerciseBuilder');
  const expanded=new Set([...root.querySelectorAll('[data-options][aria-expanded=true]')].map(b=>b.gymSet));
   if (root.contains($('restClock'))) root.before($('restClock'));
-root.innerHTML=draftExercises.length?draftExercises.map((e,i)=>{return `<article class="exercise-card" data-ex-index="${i}">${exerciseHeader(e,i)}${loadMode(e)==='body'?'<p class="hint">Anota solo el lastre añadido. Sin lastre, usa 0 kg.</p>':''}<div class="rowLabels"><span>Serie</span><span>Anterior</span><span>${loadMode(e)==='assist'?'Ayuda kg':loadMode(e)==='body'?'Lastre kg':'Kg'}</span><span>${measureUnit(e)==="rep"?"Reps":measureUnit(e)}</span></div><div class="mobile-sets">${e.sets.map((s,j)=>`<div class="set-card"><div class="gymRow"><button data-options aria-expanded="${expanded.has(s)}" aria-controls="options-${i}-${j}"></button><button class="copyPrevious" data-prev="${j}" disabled></button>${setInput('load',loadMode(e)==='body'?'Lastre en kg':'Carga en kg',s.load,i,j,0,9999,'any')}${setInput('reps',measureUnit(e)==='rep'?'Repeticiones':measureUnit(e),s.reps,i,j,1,1000,1)}<button class="clockBtn" aria-label="Descanso tras serie ${j+1}" data-action="rest" data-i="${i}" data-j="${j}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="14" r="8"/><path d="M9 2h6m-3 0v4m0 4v5l3 1m3-9 2-2"/></svg></button></div><div class="setOptions" id="options-${i}-${j}" ${expanded.has(s)?'':'hidden'}><div class="set-heading"><select aria-label="Tipo de serie ${j+1}" data-field="type" data-i="${i}" data-j="${j}"><option value="work" ${s.type!=='warmup'?'selected':''}>Trabajo</option><option value="warmup" ${s.type==='warmup'?'selected':''}>Calentamiento</option></select><button class="btn danger tiny" aria-label="Eliminar serie ${j+1}" data-action="removeset" data-i="${i}" data-j="${j}">×</button></div><div class="set-main">${setInput('rir','RIR · opcional',s.rir,i,j,0,10,'any')}${setInput('rpe','RPE',s.rpe,i,j,1,10,'any')}${setInput('rest','Descanso · s',s.rest,i,j,0,3600,1)}<label class="field">Notas<input data-field="notes" data-i="${i}" data-j="${j}" value="${escapeHtml(s.notes||'')}" /></label></div></div></div>`).join('')}</div><button class="btn primary add-set" data-action="addset" data-i="${i}">＋ Añadir serie</button></article>`}).join(''):'<div class="empty">Añade tu primer ejercicio.</div>';
+root.innerHTML=draftExercises.length?draftExercises.map((e,i)=>{return `<article class="exercise-card" data-ex-index="${i}">${exerciseHeader(e,i)}${loadMode(e)==='body'?'<p class="hint">Anota solo el lastre añadido. Sin lastre, usa 0 kg.</p>':''}<div class="rowLabels"><span>Serie</span><span>Anterior</span><span>${loadMode(e)==='assist'?'Ayuda kg':loadMode(e)==='body'?'Lastre kg':'Kg'}</span><span>${measureUnit(e)==="rep"?"Reps":measureUnit(e)}</span></div><div class="mobile-sets">${e.sets.map((s,j)=>`<div class="set-card"><div class="gymRow"><button data-options aria-expanded="${expanded.has(s)}" aria-controls="options-${i}-${j}"></button><button class="copyPrevious" data-prev="${j}" disabled></button>${setInput('load',loadMode(e)==='body'?'Lastre en kg':loadMode(e)==='assist'?'Ayuda en kg':'Carga en kg',s.load,i,j,0,9999,'any')}${setInput('reps',measureUnit(e)==='rep'?'Repeticiones':measureUnit(e),s.reps,i,j,1,1000,1)}<button class="clockBtn" aria-label="Descanso tras serie ${j+1}" data-action="rest" data-i="${i}" data-j="${j}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="14" r="8"/><path d="M9 2h6m-3 0v4m0 4v5l3 1m3-9 2-2"/></svg></button></div><div class="setOptions" id="options-${i}-${j}" ${expanded.has(s)?'':'hidden'}><div class="set-heading"><select aria-label="Tipo de serie ${j+1}" data-field="type" data-i="${i}" data-j="${j}"><option value="work" ${s.type!=='warmup'?'selected':''}>Trabajo</option><option value="warmup" ${s.type==='warmup'?'selected':''}>Calentamiento</option></select><button class="btn danger tiny" aria-label="Eliminar serie ${j+1}" data-action="removeset" data-i="${i}" data-j="${j}">×</button></div><div class="set-main">${setInput('rir','RIR · opcional',s.rir,i,j,0,10,'any')}${setInput('rpe','RPE',s.rpe,i,j,1,10,'any')}${setInput('rest','Descanso · s',s.rest,i,j,0,3600,1)}<label class="field">Notas<input data-field="notes" data-i="${i}" data-j="${j}" value="${escapeHtml(s.notes||'')}" /></label></div></div></div>`).join('')}</div><button class="btn primary add-set" data-action="addset" data-i="${i}">＋ Añadir serie</button></article>`}).join(''):'<div class="empty">Añade tu primer ejercicio.</div>';
  root.querySelectorAll('[data-options]').forEach(b=>{const timer=b.parentElement.querySelector('[data-action=rest]');b.gymSet=draftExercises[timer.dataset.i].sets[timer.dataset.j]});
- refreshPrevious();placeRestClock();syncSessionSteps();}
+ mountCards44();refreshPrevious();placeRestClock();markRest44();syncSessionSteps();}
 function setInput(field,label,value,i,j,min,max,step){return `<label class="field"><span>${label}</span><input aria-label="${label} · serie ${j+1}" type="number" enterkeyhint="${field==='load'?'next':'done'}" inputmode="${step===1?'numeric':'decimal'}" min="${min}" max="${max}" step="${step}" data-field="${field}" data-i="${i}" data-j="${j}" value="${escapeHtml(value??'')}" placeholder="${field==='load'?'0':field==='reps'?'—':'Opcional'}"></label>`}
 
 
@@ -2335,7 +2638,7 @@ function finishExercise(ex,index){
   if(index==null){
     const first=card.querySelector('[data-field=load]');
     const target=first?.value?card.querySelector('[data-field=reps]'):first;
-    target?.focus({preventScroll:true});
+    aim44(target);
   }
 }
 function blankExercise(item,machine){
@@ -2344,7 +2647,7 @@ function blankExercise(item,machine){
     loading:machine?.loading||'unknown',loadEntry:'added',loadBasis,setup:'',
     sets:[{type:'work',load:'',reps:'',rir:'',rpe:'',rest:'',notes:''}]};
 }
-function editEquipment(ex,index,create=false){
+function editEquipment(ex,index,create=false,replacing=null){
   const fresh=index==null,oldMachine=machineLabel(ex.machineId)?ex.machineId:'';
   const family=catalogEntry(ex)?.base||genericFamilies.get(ex.variantId)?.name;
   const alternatives=family?EXERCISE_CATALOG.filter(e=>!e.hidden&&e.base===family&&e.id!==catalogEntry(ex)?.id):[];
@@ -2356,7 +2659,8 @@ function editEquipment(ex,index,create=false){
     '<label>Máquina opcional<input id="machineFilter" placeholder="Marca, nombre o modelo"></label><select aria-label="Máquina" id="modalMachine"></select>'+
     '<label>Medida<select id="measureUnit">'+[['rep','Repeticiones'],['s','Segundos'],['m','Metros']].map(([v,t])=>'<option value="'+v+'" '+(measureUnit(ex)===v?'selected':'')+'>'+t+'</option>').join('')+'</select></label>'+
     '<label>Carga<select id="modalLoadBasis">'+selectOptions([...new Set([...basisOptions,ex.loadBasis].filter(Boolean))],ex.loadBasis)+'</select></label>'+
-    '<button class="btn primary" id="confirmAdd">'+(fresh?'Añadir ejercicio':'Guardar ajustes')+'</button></div>';
+    '<button class="btn primary" id="confirmAdd">'+(fresh?'Añadir ejercicio':'Guardar ajustes')+'</button>'+(fresh?'':'<button class="btn ghost" id="swapExercise">Sustituir ejercicio</button>')+'</div>';
+  if(!fresh)$('swapExercise').onclick=()=>swapExercise44(index);
   const machine=$('modalMachine');
   function machines(){
     const selected=machine.value||(!machine.options.length?oldMachine:'');
@@ -2402,7 +2706,7 @@ function editEquipment(ex,index,create=false){
     next.loading=machine.value?machineById(machine.value).loading:'unknown';
     if(!fresh&&ex.sets.some(s=>s.reps)&&exerciseKey(next)!==exerciseKey(ex)&&!confirm('¿Aplicar el cambio a las series de este ejercicio y conservar sus valores?'))return;
     if(fresh&&exerciseKey(next)!==exerciseKey(ex))next.sets=[{type:'work',load:'',reps:'',rir:'',rpe:'',rest:'',notes:''}];
-    finishExercise(next,index);
+    if(replacing!=null)choose44(next,replacing);else finishExercise(next,index);
   };
   $('modalBack').classList.add('show');
   $('modalContent').closest('.modal').scrollTop=0;
@@ -2414,19 +2718,19 @@ $('exerciseBuilder').addEventListener('click',event=>{
 $('exerciseBuilder').addEventListener('keydown',event=>{
   if(event.key!=='Enter'||event.target.dataset.field!=='load')return;
   event.preventDefault();
-  event.target.closest('.gymRow').querySelector('[data-field=reps]').focus();
+  aim44(event.target.closest('.gymRow').querySelector('[data-field=reps]'));
 });
 $('machineGrid').addEventListener('click',event=>{
   const button=event.target.closest('[data-use-machine]');
   if(button){go('log');openExerciseModal(machineById(button.dataset.useMachine))}
 });
-function openExerciseModal(machine=null){
+function openExerciseModal(machine=null,replacing=null){
   $('modalTitle').textContent=machine?machine.name:'Añadir ejercicio';
   $('modalContent').innerHTML='<input class="control" type="search" autocomplete="off" id="exerciseSearch" aria-label="Buscar ejercicio" placeholder="Buscar ejercicio o variante">'+
     '<div class="pickerFilters"><select id="pickGroup" aria-label="Grupo"><option value="">Todos los grupos</option>'+selectOptions(Object.keys(EXERCISE_GROUPS))+'</select><select id="pickTool" aria-label="Material"><option value="">Todo el material</option>'+selectOptions([...new Set(EXERCISE_CATALOG.map(equipmentFor))].sort())+'</select></div>'+
     '<div id="exerciseResults" class="exercise-results"></div><button class="btn ghost" id="createExercise">＋ Crear ejercicio</button>';
   const input=$('exerciseSearch'),root=$('exerciseResults'),recent=new Map(),expanded=new Set();
-  for(const session of orderedSessions(data.sessions).reverse()){
+  for(const session of past44()){
     for(const e of session.exercises){
       const key=exerciseKey(e);
       if(!recent.has(key))recent.set(key,{e,session});
@@ -2520,17 +2824,17 @@ function openExerciseModal(machine=null){
       if(b.hasAttribute('data-pin')){
         if(pins.has(key))pins.delete(key);
         else{const {sets,id,...config}=e;pins.set(key,config)}
-        data.pins=[...pins.values()];saveData();draw();return;
+        data.pins=[...pins.values()];saveData();draw();recent44();motion44.pop(root.querySelector('[data-pin][aria-pressed=true]'));return;
       }
       const ex=session?reuseExercise(e,session):{...e,id:uid(),sets:[{type:'work',load:'',reps:'',rir:'',rpe:'',rest:'',notes:''}]};
-      if(b.hasAttribute('data-config'))editEquipment(ex,null);
-      else finishExercise(ex,null);
+      if(b.hasAttribute('data-config'))editEquipment(ex,null,false,replacing);
+      else choose44(ex,replacing);
     };
   }
   function reset(){limit=24;showAllSaved=false;expanded.clear();draw();root.closest('.modal').scrollTop=0}
   input.oninput=reset;$('pickGroup').onchange=reset;$('pickTool').onchange=reset;
-  $('createExercise').onclick=()=>editEquipment(blankExercise({name:input.value.trim(),group:$('pickGroup').value||'Otros'},machine),null,true);
-  $('modalBack').classList.add('show');reset();input.focus();
+  $('createExercise').onclick=()=>editEquipment(blankExercise({name:input.value.trim(),group:$('pickGroup').value||'Otros'},machine),null,true,replacing);
+  $('modalBack').classList.add('show');reset();motion44.stagger(root.querySelectorAll(".pickRow"));input.focus();
 }
 
 function updateDock(page){
@@ -2547,9 +2851,9 @@ function syncSessionSteps(){
  const chooser=$('sessionChooser'),has=!!draftExercises.length;
  if(chooser.dataset.hasRows!==String(has)){chooser.open=!has;chooser.dataset.hasRows=String(has)}
  const split=$('sessionSplit').value;
- $('sessionCaption').textContent=splitName(split);
+ $('sessionCaption').textContent=splitName(split);$('sessionCaption').append(document.createElement('i'));
  $('repeatLastSession').textContent='Repetir última sesión de '+splitName(split).toLowerCase();
- $('repeatLastSession').hidden=!data.sessions.some(s=>s.split===split&&s.id!==editingSessionId)
+ $('repeatLastSession').hidden=!comparableSplit44(split)
 }
 function setsForReuse(exercise,session){
  const mass=sessionMass(session,data.measurements);
@@ -2561,7 +2865,7 @@ function reuseExercise(exercise,session){
 }
 function repeatExercises(session){
  draftExercises=session.exercises.map(e=>reuseExercise(e,session));
- renderDraft();persistDraft();toast('Rutina preparada')
+ renderDraft();persistDraft();motion44.stagger(document.querySelectorAll("#exerciseBuilder .exercise-card"));toast('Rutina preparada')
 }
 function refreshPrevious(){
  const ordered=orderedSessions(data.sessions);
@@ -2583,11 +2887,11 @@ function refreshPrevious(){
       if((set.reps||set.load!==''&&+set.load!==+previous.load)&&!confirm('¿Sustituir el peso y las repeticiones por los de la serie anterior?'))return;
       set.load=previous.load;set.reps=previous.reps;
       for(const field of ['load','reps'])ref.parentElement.querySelector('[data-field='+field+']').value=set[field];
-      syncSessionSteps();persistDraft();
+      updateRows44(card,true);motion44.flash(ref.parentElement);syncSessionSteps();persistDraft();autoRest44(set);
     };
 
    const button=ref.previousElementSibling;
-   button.textContent=(type==='warmup'?'C':String(j+1))+' ›';
+   button.textContent=(type==='warmup'?'C':String(j+1))+(ready44(exercise,set)?'':' ›');
    button.setAttribute('aria-label',(type==='warmup'?'Calentamiento':'Serie')+' '+(j+1)+', opciones')
   })
  })
@@ -2623,24 +2927,64 @@ function renderHistory(){
 $('moreHistory').hidden=sessions.length<=historyLimit;
  $('historyCount').textContent=sessions.length?Math.min(historyLimit,sessions.length)+' de '+sessions.length+' '+(sessions.length===1?'sesión':'sesiones'):'';
 }
-$('exerciseBuilder').addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(!b)return;const i=+b.dataset.i,j=+b.dataset.j;const a=b.dataset.action;if(a==='rest'){restingSet=draftExercises[i].sets[j];placeRestClock();startRest(draftExercises[i].sets[j].rest||120);persistDraft();return}if(a==='removeex'){if(!confirm('¿Quitar este ejercicio y sus series del borrador?'))return;draftExercises.splice(i,1)}if(a==='addset'){const last=draftExercises[i].sets.at(-1)||{};draftExercises[i].sets.push({type:last.type||'work',load:last.load??'',reps:'',rir:'',rpe:'',rest:last.rest??'',notes:''})}if(a==='removeset'){if(!confirm('¿Quitar esta serie del borrador?'))return;draftExercises[i].sets.splice(j,1)}renderDraft();persistDraft();
-  if(a==='addset'){
-    const card=document.querySelector('[data-ex-index="'+i+'"] .set-card:last-child');
-    revealAddition(card);
-    const load=card?.querySelector('[data-field=load]');
-    (load?.value?card.querySelector('[data-field=reps]'):load)?.focus({preventScroll:true});
+$('exerciseBuilder').addEventListener('click',ev=>{
+ const btn=ev.target.closest('[data-action]');if(!btn)return;
+ const i=+btn.dataset.i,j=+btn.dataset.j,a=btn.dataset.action;
+ const ex=draftExercises[i],sets=ex?.sets;if(!ex)return;
+ if(a==='rest'){
+  restingSet=sets[j];placeRestClock();startRest(+sets[j].rest||120);persistDraft();return;
+ }
+ if(a==='removeex'&&!confirm('¿Quitar este ejercicio y sus series del borrador?'))return;
+ if(a==='removeset'&&!confirm('¿Quitar esta serie del borrador?'))return;
+ const adding=a==='addset'||a==='duplicate',copy=a==='duplicate';
+ const prepared=copy&&repeatTarget44(ex);
+ if(prepared){
+  const {a:previous,b:row,i:index}=prepared;
+  const card=btn.closest('.exercise-card'),node=card.querySelectorAll('.set-card')[index];
+  row.load=previous.load;row.reps=previous.reps;
+  for(const key of ['load','reps'])node.querySelector('[data-field='+key+']').value=row[key]??'';
+  updateRows44(card,true);persistDraft();followSet44(node,true);
+  if(node.getBoundingClientRect().top<0)node.scrollIntoView({block:'center',behavior:'instant'});
+  return;
+ }
+ const reflow=motion44.moves($('exerciseBuilder'));
+ if(adding){
+  const last=sets.at(-1),next=emptySet44(last);
+  if(!copy)autoRest44(last);
+  if(copy){
+   if(!last||!ready44(ex,last))return;
+   next.reps=last.reps;
   }
+  sets.push(next);
+ }else if(a==='removeex'){
+  motion44.remove(btn.closest('.exercise-card'));draftExercises.splice(i,1);
+ }else if(a==='removeset'){
+  motion44.remove(btn.closest('.set-card'));sets.splice(j,1);
+ }else return;
+ renderDraft();persistDraft();reflow();
+ if(adding){
+  const node=$('exerciseBuilder').querySelectorAll('[data-ex-index]')[i].querySelectorAll('.set-card')[sets.length-1];
+  revealAddition(node);followSet44(node,copy);
+ }
 });
+
+
+
+
+
+
+
 $('exerciseBuilder').addEventListener('input',e=>{const f=e.target.dataset.exField;if(f){const i=+e.target.dataset.i;draftExercises[i][f]=e.target.value;}});
-$('exerciseBuilder').addEventListener('change',e=>{const f=e.target.dataset.field;if(!f)return;const i=+e.target.dataset.i,j=+e.target.dataset.j;draftExercises[i].sets[j][f]=e.target.value;syncSessionSteps();});
-$('exerciseBuilder').addEventListener('input',e=>{const f=e.target.dataset.field;if(!f)return;const i=+e.target.dataset.i,j=+e.target.dataset.j;draftExercises[i].sets[j][f]=e.target.value;syncSessionSteps();});
+$('exerciseBuilder').addEventListener('change',bindSet44);
+$('exerciseBuilder').addEventListener('input',bindSet44);
+
 $('sessionDate').value=today();$('measureDate').value=today();
 function clearGymDraft(){editingSessionId=null;$('saveSession').textContent='Guardar sesión ✓';['sessionNotes','sessionSleep','sessionRpe','sessionPain'].forEach(id=>$(id).value='');$('sessionDate').value=today();$('sessionSplit').value='push';syncSplitCards();$('sessionWeight').value=data.profile.weight||'';$('sessionEnergy').value='';$('sessionFatigue').value='';resetDraft();syncSessionContext();removeDraft();stopRest()}
 $('clearSession').onclick=()=>{if(confirm('¿Descartar el borrador y perder los cambios sin guardar?'))clearGymDraft()};
 $('saveSession').onclick=()=>{if(!validateSession())return;const before=structuredClone(data),oldEditing=editingSessionId;const date=$('sessionDate').value;if(!date){toast('Indica la fecha de la sesión');return}if(!draftExercises.length){toast('Añade al menos un ejercicio');return}let valid=0;const exercises=draftExercises.map(e=>({...e,sets:e.sets.filter(s=>s.reps!==''&&s.load!=='').map(s=>({type:s.type||'work',load:Number(s.load),reps:Number(s.reps),rir:s.rir==null||s.rir===''?null:Number(s.rir),rpe:s.rpe==null||s.rpe===''?null:Number(s.rpe),rest:s.rest==null||s.rest===''?null:Number(s.rest),notes:s.notes||''}))})).filter(e=>e.sets.length);valid=exercises.reduce((a,e)=>a+e.sets.length,0);if(!valid){toast('Introduce carga y repeticiones en al menos una serie');return}const s={id:uid(),date,split:$('sessionSplit').value,bodyWeight:$('sessionWeight').value===''?null:Number($('sessionWeight').value),sleep:$('sessionSleep').value===''?null:Number($('sessionSleep').value),energy:$('sessionEnergy').value===''?null:Number($('sessionEnergy').value),fatigue:$('sessionFatigue').value===''?null:Number($('sessionFatigue').value),rpe:$('sessionRpe').value===''?null:Number($('sessionRpe').value),pain:$('sessionPain').value===''?null:Number($('sessionPain').value),notes:$('sessionNotes').value,exercises,createdAt:new Date().toISOString()};const wasEditing=!!editingSessionId;if(wasEditing){const ix=data.sessions.findIndex(x=>x.id===editingSessionId);if(ix>=0){s.id=editingSessionId;s.createdAt=data.sessions[ix].createdAt||s.createdAt;data.sessions[ix]=s;}editingSessionId=null;$('saveSession').textContent='Guardar sesión ✓';}else{data.sessions.push(s);}if(!wasEditing&&(s.sleep!=null||s.energy!=null)){const legacy=migrateDaily({sessions:[s]})[date];if(legacy)data.daily[date]={...legacy,...data.daily[date]}}s.updatedAt = new Date().toISOString();data.profile.weight = latestWeight().weight;if(!saveData()){data=before;const a=profileStore.accounts.find(a=>a.id===activeProfileId);if(a){a.data=structuredClone(before);a.name=before.profile.name;}editingSessionId=oldEditing;$('saveSession').textContent=oldEditing?'Actualizar sesión ✓':'Guardar sesión ✓';persistDraft();alert('La sesión NO se ha guardado. Conservamos el formulario. Exporta una copia y libera espacio antes de volver a guardar.');return}resetDraft();$('sessionNotes').value='';$('sessionSleep').value='';$('sessionRpe').value='';$('sessionPain').value='';$('sessionWeight').value=data.profile.weight||'';$('sessionEnergy').value='';$('sessionFatigue').value='';$('sessionDate').value=today();$('sessionSplit').value='push';$('sessionWeight').value=data.profile.weight??'';syncSplitCards();syncSessionContext();removeDraft();stopRest();toast(`Sesión ${wasEditing?'actualizada':'guardada'} · ${valid} series registradas`);go('dashboard');};
 function closeModal(){$('modalBack').classList.remove('show')} $('modalClose').onclick=closeModal;$('modalBack').addEventListener('click',e=>{if(e.target===$('modalBack'))closeModal()});
 // History / details
-$('historySearch').oninput=$('historyFilter').onchange=$('historyMonth').onchange=()=>{historyLimit=40;renderHistory()};
+$('historySearch').oninput=$('historyFilter').onchange=$('historyMonth').onchange=()=>{historyLimit=40;renderHistory();motion44.stagger($('historyList').querySelectorAll('.historyEntry'))};
 $('moreHistory').onclick=()=>{const n=historyLimit;historyLimit+=40;renderHistory();$('historyList').querySelectorAll('[data-detail]')[n]?.focus()};
 $('historyList').addEventListener('click',e=>{const button=e.target.closest('[data-detail]');if(button)showSession(button.dataset.detail)});
 function showSession(id){const s=data.sessions.find(x=>x.id===id);if(!s)return;const obs=data.daily?.[s.date]||{};$('modalTitle').textContent=`${splitName(s.split)} · ${dateFmt(s.date)}`;$('modalContent').innerHTML=`<details class="sessionActions"><summary>Opciones ···</summary><div class="toolbar"><button class="btn primary" data-edit-session="${s.id}">Editar sesión</button><button class="btn ghost" data-repeat="${s.id}">Repetir sesión</button><button class="btn danger" data-remove-history="${s.id}">Eliminar</button></div></details><div class="bodymap">${s.bodyWeight?`<span class="tag">Peso ${fmt(s.bodyWeight)} kg</span>`:''}${obs.sleep!=null?`<span class="tag">Sueño ${fmt(obs.sleep)} h</span>`:''}${obs.energy?`<span class="tag">Energía ${obs.energy}/5</span>`:''}${s.rpe?`<span class="tag">RPE sesión ${s.rpe}/10</span>`:''}${s.pain?`<span class="tag ${s.pain>=4?'red':'orange'}">Molestias ${s.pain}/10</span>`:''}</div>${s.notes?`<p class="hint">${escapeHtml(s.notes)}</p>`:''}<div class="divider"></div>${s.exercises.map(ex=>{const m=machineById(ex.machineId);return `<div style="margin-bottom:15px"><b>${escapeHtml(titleFor(ex))}</b><div class="subline">${escapeHtml(m.brand)} · ${escapeHtml(m.line)} ${m.code!=='—'?'· '+escapeHtml(m.code):''} · ${escapeHtml(bodyConvention(ex).loadBasis||'')}</div>${ex.setup?`<div class="hint">Ajustes: ${escapeHtml(ex.setup)}</div>`:''}<div class="tablewrap"><table class="settable"><thead><tr><th>Serie</th><th>Tipo</th><th>${loadMode(ex)==='body'?'Lastre':'Carga'} kg</th><th>${measureUnit(ex)==="rep"?"Reps":measureUnit(ex)}</th><th>RIR</th><th>RPE</th><th>Descanso</th></tr></thead><tbody>${setsForReuse(ex,s).map((st,i)=>`<tr><td>${i+1}</td><td>${st.type==='warmup'?'Calent.':'Trabajo'}</td><td>${fmt(st.load)}</td><td>${st.reps}</td><td>${st.rir??'—'}</td><td>${st.rpe??'—'}</td><td>${st.rest??'—'} s</td></tr>`).join('')}</tbody></table></div></div>`}).join('')}`;$('modalBack').classList.add('show');}
@@ -4043,10 +4387,11 @@ return open;
 
 let performanceTab='level';
 function selectPerformanceTab(tab){
- performanceTab=tab;
+ const prev44=performanceTab;performanceTab=tab;
  document.querySelectorAll('[data-performance-panel]').forEach(p=>{p.hidden=p.dataset.performancePanel!==tab;p.style.display=p.hidden?'none':''});
  document.querySelectorAll('[data-performance-tab]').forEach(b=>{const on=b.dataset.performanceTab===tab;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});
  renderProgress();
+ motion44.tab(prev44,tab);
 }
 document.querySelectorAll('[data-performance-tab]').forEach(b=>b.onclick=()=>selectPerformanceTab(b.dataset.performanceTab));
 function wellnessPatterns(history){
@@ -4310,9 +4655,9 @@ document.querySelectorAll('[data-fast-split]').forEach(b=>b.addEventListener('cl
 document.addEventListener('visibilitychange',()=>{if(document.hidden)persistDraft();else updateRest()});
 window.addEventListener('pagehide',persistDraft);
 window.addEventListener('beforeunload',e=>{persistDraft();if(draftHasContent()&&$('draftStatus').textContent.startsWith('No se')){e.preventDefault();e.returnValue=''}});
-function startRest(seconds){restUntil=Date.now()+Math.max(1,Number(seconds))*1000;$('restClock').hidden=false;clearInterval(restInterval);restInterval=setInterval(updateRest,500);updateRest()}
-function updateRest(){if(!restUntil)return;const left=Math.max(0,Math.ceil((restUntil-Date.now())/1000));$('restOutput').textContent=left?`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`:'¡A por la siguiente!';if(!left){clearInterval(restInterval);restInterval=null;restUntil=0}}
-function stopRest(){restingSet=null;clearInterval(restInterval);restUntil=0;$('restClock').hidden=true}
+function startRest(seconds){restUntil=Date.now()+Math.max(1,Number(seconds))*1000;$('restClock').hidden=false;clearInterval(restInterval);restInterval=setInterval(updateRest,500);restMeter44(seconds);updateRest()}
+function updateRest(){if(!restUntil)return;const left=Math.max(0,Math.ceil((restUntil-Date.now())/1000));$('restOutput').textContent=left?`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`:'¡A por la siguiente!';if(!left){resetClock44();motion44.flash($('restClock'));clearInterval(restInterval);restInterval=null;restUntil=0}}
+function stopRest(){resetClock44();restingSet=null;clearInterval(restInterval);restUntil=0;$('restClock').hidden=true}
 function timerSnapshot(){
  if(restUntil<=Date.now()||!restingSet)return null;
  const exercise=draftExercises.findIndex(e=>e.sets.includes(restingSet));
@@ -4333,7 +4678,10 @@ $('restStop').onclick=()=>{stopRest();persistDraft()};
 $('restMore').onclick=()=>changeRest(30);
 $('restLess').onclick=()=>changeRest(-30);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateRest()});
-function validateSession(){const date=$('sessionDate').value;if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||date>today()){toast('Introduce una fecha válida, hasta hoy');return false}const invalid=[...$('page-log').querySelectorAll('input')].find(x=>!x.checkValidity());if(invalid){revealInvalid(invalid);return false}let incomplete=0;for(const ex of draftExercises){for(const s of ex.sets){const hasLoad=s.load!==''&&s.load!==null&&s.load!==undefined,hasReps=s.reps!==''&&s.reps!==null&&s.reps!==undefined;if(!hasReps){if(hasLoad||s.rir!==''&&s.rir!=null||s.rpe!==''&&s.rpe!=null||s.notes||Number(s.rest)>0)incomplete++;continue}if(!hasLoad){if(loadMode(ex)==='body'||measureUnit(ex)!=='rep')s.load=0;else{toast('Falta la carga en una serie con repeticiones');return false}}if(!Number.isFinite(Number(s.load))||Number(s.load)<0||!Number.isInteger(Number(s.reps))||Number(s.reps)<1){toast('Revisa las cargas y repeticiones');return false}}}if(incomplete&&!confirm(`${incomplete} serie(s) sin repeticiones no se guardarán. ¿Finalizar igualmente?`))return false;if(editingSessionId&&!data.sessions.some(s=>s.id===editingSessionId)){alert('La sesión que estabas editando ya no existe. Exporta el borrador antes de continuar.');return false}return true}
+function validateSession(){const date=$('sessionDate').value;if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||date>today()){toast('Introduce una fecha válida, hasta hoy');return false}const invalid=[...$('page-log').querySelectorAll('input')].find(x=>!x.checkValidity());if(invalid){revealInvalid(invalid);return false}let incomplete=0;for(const ex of draftExercises){for(const s of ex.sets){const hasLoad=s.load!==''&&s.load!==null&&s.load!==undefined,hasReps=s.reps!==''&&s.reps!==null&&s.reps!==undefined;if(!hasReps){if(hasLoad||s.rir!==''&&s.rir!=null||s.rpe!==''&&s.rpe!=null||s.notes||Number(s.rest)>0)incomplete++;continue}if(!hasLoad){if(loadMode(ex)==='body'||measureUnit(ex)!=='rep')s.load=0;else{const card=$('exerciseBuilder').querySelectorAll('.exercise-card')[draftExercises.indexOf(ex)];
+ const input=card?.querySelectorAll('[data-field=load]')[ex.sets.indexOf(s)];
+ if(input){unfoldInvalid44(input);aim44(input);motion44.flash(input,'#ffb299')}
+ toast('Falta la carga en una serie con repeticiones');return false}}if(!Number.isFinite(Number(s.load))||Number(s.load)<0||!Number.isInteger(Number(s.reps))||Number(s.reps)<1){toast('Revisa las cargas y repeticiones');return false}}}if(incomplete&&!confirm(`${incomplete} serie(s) sin repeticiones no se guardarán. ¿Finalizar igualmente?`))return false;if(editingSessionId&&!data.sessions.some(s=>s.id===editingSessionId)){alert('La sesión que estabas editando ya no existe. Exporta el borrador antes de continuar.');return false}return true}
 // Make legacy null optional values editable without turning them into zero.
 const originalRestoreDraft=restoreDraft;
 restoreDraft=function(){originalRestoreDraft();draftExercises.forEach(e=>e.sets.forEach(s=>['rir','rpe','rest','load','reps'].forEach(k=>{if(s[k]==null)s[k]=''})));renderDraft()};
@@ -4350,7 +4698,12 @@ let committedStore=structuredClone(profileStore),committedActive=activeProfileId
 function rollbackMemory(){profileStore=structuredClone(committedStore);activeProfileId=committedActive;data=normalizeData(profileStore.accounts.find(a=>a.id===activeProfileId)?.data||defaults)}
 function storageMatches(){return localStorage.getItem(PROFILE_STORAGE_KEY)===observedRaw}
 persistProfileStore=function(){try{if(storageReadFailed)throw Error('No se pueden sobrescribir perfiles que no se han podido leer.');if(!storageMatches())throw Error('Hay cambios guardados desde otra pestaña. Exporta tu sesión en curso y recarga antes de continuar.');const next={...profileStore,activeId:activeProfileId,version:2},raw=JSON.stringify(next);localStorage.setItem(PROFILE_STORAGE_KEY,raw);profileStore=next;observedRaw=raw;committedStore=structuredClone(next);committedActive=activeProfileId;return true}catch(e){rollbackMemory();toast('No se guardó: '+e.message);return false}};
-function revealInvalid(input){let parent=input.parentElement;while(parent){if(parent.tagName==='DETAILS')parent.open=true;if(parent.classList.contains('setOptions')){parent.hidden=false;parent.previousElementSibling.querySelector('button').setAttribute('aria-expanded','true')}parent=parent.parentElement}input.scrollIntoView({block:'center'});input.focus();input.reportValidity()}
+function revealInvalid(input){unfoldInvalid44(input);let parent=input.parentElement;while(parent){if(parent.tagName==='DETAILS')parent.open=true;if(parent.classList.contains('setOptions')){parent.hidden=false;parent.previousElementSibling.querySelector('button').setAttribute('aria-expanded','true')}parent=parent.parentElement}input.scrollIntoView({block:'center'});input.focus();input.reportValidity()}
+function unfoldInvalid44(input){
+ const card=input.closest('.exercise-card');
+ const btn=card?.querySelector('.toggleExercise');
+ if(btn?.getAttribute('aria-expanded')==='false')btn.click();
+}
 function validateInputs(ids){const invalid=ids.map($).find(x=>!x.checkValidity());if(invalid){revealInvalid(invalid);return false}return true}
 ['mWaist','mChest','mNeck','mArm','mThigh','mCalf'].forEach(id=>$(id).min='0.1');
 // Keep a baseline per draft to detect writes from another open tab.
@@ -4403,11 +4756,13 @@ window.addEventListener('pagehide',rememberPosition);
 const goWithPosition=go;
 go=function(page){
   const changing = !$('page-'+page).classList.contains('active');
+  const before44=document.querySelector('.page.active');
   rememberPosition();
   goWithPosition(page);
   if (changing || page === 'dashboard') window.scrollTo({top:0,behavior:'instant'});
   if (page==='log' && changing) resumePosition();
   positionNeedsRestore=false;
+  if(changing)motion44.page(before44,page);
 };
 const savePendingGuarded=persistDraft;
 persistDraft=function(){try{return savePendingGuarded()}finally{syncDraftActions()}};
@@ -4612,13 +4967,13 @@ function initGym(){
  $('otherKind').onchange=()=>{$('sessionSplit').value=$('otherKind').value;syncSplitCards();persistDraft()};
  $('sessionDate').addEventListener('input',refreshPrevious);
  $('exerciseBuilder').addEventListener('input',event=>{
-  if(event.target.dataset.exField||event.target.dataset.field==='type')refreshPrevious()
+  if(event.target.dataset.exField||event.target.dataset.field==='type'){refreshPrevious();updateRows44(event.target.closest('.exercise-card'))}
  });
  $('exerciseBuilder').addEventListener('click',event=>{
   const button=event.target.closest('[data-options]');
   if(!button)return;
   const panel=$(button.getAttribute('aria-controls'));
-  panel.hidden=!panel.hidden;button.setAttribute('aria-expanded',String(!panel.hidden))
+  motion44.fold(panel,motion44.next(panel,!panel.hidden),open=>{panel.hidden=!open;button.setAttribute('aria-expanded',String(open))})
  });
  $('sessionChooser').addEventListener('toggle',()=>{$('sessionChooser').dataset.hasRows=String(!!draftExercises.length)});
  $('sessionDate').addEventListener('change',syncSessionSteps);
@@ -4663,11 +5018,14 @@ $('exerciseBuilder').addEventListener('change',event=>{
  const select=event.target.closest('.orderExercise');
  if(!select)return;
  const from=Number(select.closest('[data-ex-index]').dataset.exIndex),to=Number(select.value);
+ const reflow44=motion44.moves($('exerciseBuilder'));
  const [exercise]=draftExercises.splice(from,1);
  draftExercises.splice(to,0,exercise);
  renderDraft();persistDraft();
+ reflow44();
  const card=document.querySelector('[data-ex-index="'+to+'"]');
  card.scrollIntoView({block:'center'});
+ motion44.flash(card);
  card.querySelector('.orderExercise').focus({preventScroll:true});
 });
 function nearWord(q,w){
@@ -4732,7 +5090,7 @@ $('chooseBackup').onclick=()=>$('importJson').click()
    panel.scrollTop=0;
    if(!back.contains(current))$('modalClose').focus({preventScroll:true});
   }else{
-   if(opener?.isConnected&&opener.getClientRects().length)opener.focus({preventScroll:true});
+   if(!document.activeElement?.closest('#exerciseBuilder')&&opener?.isConnected&&opener.getClientRects().length)opener.focus({preventScroll:true});
    opener=null;
   }
  }).observe(back,{attributes:true,attributeFilter:['class']});
@@ -4743,6 +5101,220 @@ $('chooseBackup').onclick=()=>$('importJson').click()
   if(document.activeElement===(e.shiftKey?items[0]:items.at(-1))||!panel.contains(document.activeElement)){e.preventDefault();target?.focus()}
  });
 }
+// Fast paths share the regular exercise, set and persistence code.
+const folded44=new WeakSet(), completed44=new WeakSet();
+function past44(){
+ const date=$('sessionDate').value;
+ const all=orderedSessions(data.sessions),index=all.findIndex(s=>s.id===editingSessionId&&s.date===date);
+ return (index<0?all:all.slice(0,index)).filter(s=>s.id!==editingSessionId&&s.date<=date).reverse();
+}
+function recent44(){
+ const root=$('quickExercises');
+ root.replaceChildren();
+ if(draftExercises.length||editingSessionId||!draftLoaded)return;
+ const list=new Map(),pins=new Map((data.pins||[]).map(e=>[exerciseKey(e),e])),split=$('sessionSplit').value;
+ for(const session of past44()){
+  for(const e of session.exercises){
+   const key=exerciseKey(e);
+   if(!list.has(key))list.set(key,{e,session,pin:pins.has(key),score:(pins.has(key)?4:0)+(session.split===split?2:0)});
+  }
+ }
+ for(const [key,e] of pins)if(!list.has(key))list.set(key,{e,pin:true,score:4});
+ const items=[...list.values()].sort((a,b)=>b.score-a.score).slice(0,3);
+ if(!items.length)return;
+ const head=document.createElement('h3');
+ head.textContent=items.some(x=>x.pin)?'Favoritos y recientes':'Recientes';
+ root.append(head);
+ for(const {e,session,pin} of items){
+  const btn=document.createElement('button');
+  btn.type='button';btn.dataset.rapid='';
+  const sub=[machineLabel(e.machineId),e.setup,e.loadBasis].filter(Boolean).join(' · ');
+  const sets=session?setsForReuse(e,session):[];
+  const best=sets[0];
+  const unit=measureUnit(e);
+  const mark=best&&best.load!=null&&best.reps?fmt(+best.load)+' × '+best.reps+(unit==='rep'?'':' '+unit):'';
+  btn.innerHTML='<span class="fastName"><strong>'+(pin?'<span class="fastStar">★ </span>':'')+escapeHtml(titleFor(e))+'</strong><small>'+escapeHtml(sub)+'</small></span><span class="fastMark">'+escapeHtml(mark)+'</span><span class="fastPlus" aria-hidden="true">+</span>';
+  btn.onclick=()=>finishExercise(session?reuseExercise(e,session):{...e,id:uid(),sets:[emptySet44()]},null);
+  root.append(btn);
+ }
+}
+function emptySet44(last={}){
+ return {type:last.type||'work',load:last.load??'',reps:'',rir:'',rpe:'',notes:'',rest:last.rest??''};
+}
+function ready44(e,s){
+ const v=s.load;
+ return Number.isInteger(+s.reps)&&+s.reps>0&&+s.reps<=1000&&
+ ((v==null||v==='')?loadMode(e)==='body'||measureUnit(e)!=='rep':Number.isFinite(+v)&&+v>=0&&+v<=9999);
+}
+// A repeat may complete the next prepared row, but must never overwrite
+// a distinct load, a change of set type or an entry already in progress.
+function repeatTarget44(e){
+ const i=e.sets.findIndex(s=>!ready44(e,s));
+ if(i<=0)return null;
+ const a=e.sets[i-1],b=e.sets[i];
+ if((a.type||'work')!==(b.type||'work')||b.reps!==''&&b.reps!=null)return null;
+ if(b.load!==''&&b.load!=null&&Number(a.load)!==Number(b.load))return null;
+ if(b.rpe||b.rir||b.notes)return null;
+ return {i,a,b};
+}
+function updateRows44(card,feedback=false){
+ if(!card)return;
+ const ex=card.exerciseRef;
+ if(!ex)return;
+ let filled=0;
+ card.querySelectorAll('.set-card').forEach((row,j)=>{
+  const set=ex.sets[j],yes=ready44(ex,set),change=yes&&!row.classList.contains('hasValues');
+  if(yes)filled++;
+  row.classList.toggle('hasValues',yes);
+  row.querySelector('[data-options]').textContent=(set.type==='warmup'?'C':String(j+1))+(yes?'':' ›');
+  if(feedback&&change)motion44.pop(row.querySelector('[data-options]'));
+  if(!feedback&&yes)completed44.add(set);
+  if(!yes)completed44.delete(set);
+ });
+ const meter=card.querySelector('.setCount');
+ meter.textContent=filled+' / '+ex.sets.length;
+ meter.classList.toggle('full',!!filled&&filled===ex.sets.length);
+ meter.setAttribute('aria-label',filled+' de '+ex.sets.length+' series con datos');
+ const target=repeatTarget44(ex),last=target?.a||ex.sets.at(-1),duplicate=card.querySelector('.duplicateSet');
+ const label=target?'Repetir':'Duplicar';
+ duplicate.disabled=!last||!ready44(ex,last);
+ duplicate.lastChild.textContent=' '+label;
+ duplicate.setAttribute('aria-label',duplicate.disabled?'Duplicar última serie':label+' '+(last.load||0)+' kg × '+last.reps+' '+(measureUnit(ex)==='rep'?'repeticiones':measureUnit(ex))+(target?' en la serie '+(target.i+1):''));
+}
+function mountCards44(){
+ $('exerciseBuilder').querySelectorAll('[data-ex-index]').forEach((card,i)=>{
+  const e=card.exerciseRef=draftExercises[i];
+  const head=card.querySelector('h4'),name=head.textContent;
+  head.innerHTML='<button class="toggleExercise" aria-controls="exerciseBody'+i+'"><span>'+escapeHtml(name)+'</span><span class="setCount"></span><span class="foldIcon" aria-hidden="true"></span></button>';
+  const toggle=head.firstElementChild,body=document.createElement('div');
+  body.id='exerciseBody'+i;body.className='setGroup';
+  const header=card.querySelector('.exercise-card-head');
+  while(header.nextSibling)body.append(header.nextSibling);
+  card.append(body);
+  const apply=open=>{
+   toggle.setAttribute('aria-expanded',String(open));body.hidden=!open;
+   if(open)folded44.delete(e);else folded44.add(e);
+  };
+  apply(!folded44.has(e));
+  toggle.onclick=()=>motion44.fold(body,motion44.next(body,!body.hidden),apply);
+  const actions=document.createElement('div');
+  actions.className='seriesActions';
+  const add=body.querySelector('.add-set');
+  actions.append(add);
+  const dup=document.createElement('button');
+  dup.className='btn duplicateSet';dup.dataset.action='duplicate';dup.dataset.i=i;
+  dup.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M5 16a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2"/></svg> Duplicar';
+  actions.append(dup);body.append(actions);
+  updateRows44(card);
+ });
+ recent44();
+}
+function visibleField44(input){
+ if(!input||document.activeElement!==input||!input.closest('#page-log'))return;
+ const view=window.visualViewport;
+ const r=input.getBoundingClientRect(),top=(view?.offsetTop||0)+10;
+ const bottom=top+(view?.height||innerHeight)-($('dock')?.offsetHeight||0)-24;
+ if(r.bottom>bottom||r.top<top)window.scrollBy({top:r.top-(top+bottom-r.height)/2,behavior:'instant'});
+}
+function aim44(input){
+ if(!input)return;
+ input.focus({preventScroll:true});
+ if(input.type==='number'&&input.value)input.select();
+ requestAnimationFrame(()=>visibleField44(input));
+}
+$('exerciseBuilder').addEventListener('focusin',ev=>{
+ const input=ev.target;
+ if(!input.matches('input'))return;
+ requestAnimationFrame(()=>visibleField44(input));
+});
+window.visualViewport?.addEventListener('resize',()=>requestAnimationFrame(()=>visibleField44(document.activeElement)));
+function autoRest44(set){
+ if(!set||completed44.has(set))return;
+ const ex=draftExercises.find(e=>e.sets.includes(set));
+ if(!ex||!ready44(ex,set))return;
+ completed44.add(set);
+ if(editingSessionId||!data.autoRest44||String(set.rest)==='0'||!$('page-log').classList.contains('active'))return;
+ restingSet=set;placeRestClock();startRest(+set.rest||120);persistDraft();
+}
+function bindSet44(ev){
+ const input=ev.target,f=input.dataset.field;if(!f)return;
+ const i=+input.dataset.i,j=+input.dataset.j,set=draftExercises[i].sets[j];
+ set[f]=input.value;
+ if(f==='load'||f==='reps'){
+  updateRows44(input.closest('.exercise-card'),true);
+  if(ev.type==='change'&&ready44(draftExercises[i],set)){
+   // Let a tap finish on the intended control before opening the clock.
+   setTimeout(()=>{if(input.isConnected&&$('accountGate').hidden&&restingSet!==set)autoRest44(set)},140);
+  }
+ }
+}
+$('exerciseBuilder').addEventListener('keydown',ev=>{
+ const input=ev.target;if(ev.key!=='Enter'||ev.isComposing||input.dataset.field!=='reps')return;
+ ev.preventDefault();
+ const card=input.closest('.exercise-card'),ex=card.exerciseRef,i=+input.dataset.j;
+ if(!ready44(ex,ex.sets[i])){
+  const load=input.closest('.gymRow').querySelector('[data-field=load]');
+  aim44(!load.value||!load.checkValidity()?load:input);return;
+ }
+ autoRest44(ex.sets[i]);
+ const next=card.querySelectorAll('.gymRow')[i+1];
+ if(!next)input.blur();
+ else aim44(next.querySelector('[data-field=load]').value?next.querySelector('[data-field=reps]'):next.querySelector('[data-field=load]'));
+});
+function followSet44(node,copy){
+ const row=node.querySelector('.gymRow');
+ if(!row)return;
+ const load=row.querySelector('[data-field=load]');
+ if(!copy)aim44(load.value?row.querySelector('[data-field=reps]'):load);
+ else{
+  const set=row.querySelector('[data-options]').gymSet;
+  completed44.delete(set);autoRest44(set);
+  motion44.flash(row);
+ }
+}
+$('autoRest44').onclick=()=>{
+ data.autoRest44=!data.autoRest44;
+ saveData();
+ $('autoRest44').setAttribute('aria-pressed',String(!!data.autoRest44));
+ toast(data.autoRest44?'Descanso automático activado':'Descanso manual');
+};
+function restMeter44(seconds){
+ const line=$('restProgress44');
+ line.style.transform='scaleX(1)';
+ line.getAnimations().forEach(a=>a.cancel());
+ if(motion44.enabled())line.animate([{transform:'scaleX(1)'},{transform:'scaleX(0)'}],{duration:Math.max(1,seconds)*1000,fill:'forwards'});
+ $('autoRest44').setAttribute('aria-pressed',String(!!data.autoRest44));
+ markRest44();
+ motion44.lift($('restClock'),0,5);
+}
+function resetClock44(){
+ $('exerciseBuilder').querySelectorAll('.clockBtn[aria-pressed]').forEach(b=>b.removeAttribute('aria-pressed'));
+ $('restProgress44').getAnimations().forEach(a=>a.cancel());
+ $('restProgress44').style.transform='scaleX(0)';
+}
+function markRest44(){
+ for(const b of $('exerciseBuilder').querySelectorAll('.clockBtn')){
+  const active=restUntil>Date.now()&&restingSet===draftExercises[b.dataset.i]?.sets[b.dataset.j];
+  b.setAttribute('aria-pressed',String(active));
+ }
+}
+function swapExercise44(index){
+ const old=draftExercises[index];
+ openExerciseModal(null,index);
+ $('modalTitle').textContent='Sustituir ejercicio';
+ $('exerciseSearch').placeholder='Buscar sustituto de '+titleFor(old);
+}
+function choose44(ex,index){
+ if(index!=null){
+  const old=draftExercises[index];
+  if(!old)return;
+  if(exerciseKey(old)===exerciseKey(ex)){closeModal();return}
+  if(old.sets.some(s=>s.reps||s.load!==''||s.notes||s.rpe||s.rir||s.rest)&&!confirm('¿Sustituir '+titleFor(old)+' y retirar sus series de esta sesión?'))return;
+ }
+ finishExercise(ex,index);
+}
+
+
 initGym();
 const introGate=$('accountGate'),reduceIntro=matchMedia('(prefers-reduced-motion: reduce)');
 const entryEase='cubic-bezier(.22,.82,.22,1)';
@@ -4842,6 +5414,51 @@ if(canMove()){
   }));
   if(document.hidden)document.addEventListener('visibilitychange',begin,{once:true});
   else begin();
+ });
+}
+
+// Secondary feedback is scoped to the controls that changed, never to the whole document.
+{
+ const marker=document.createElement('span');
+ marker.id='routeMarker44';marker.setAttribute('aria-hidden','true');$('dock').append(marker);
+ const align=()=>{
+  const active=$('dock').querySelector('[aria-current]');
+  if(!active?.getClientRects().length){marker.style.visibility='hidden';return}
+  marker.style.visibility='visible';
+  marker.style.left=active.offsetLeft+(active.offsetWidth-22)/2+'px';
+ };
+ new ResizeObserver(align).observe($('dock'));
+ new MutationObserver(align).observe($('dock'),{subtree:true,attributes:true,attributeFilter:['aria-current']});
+ const animateValue=node=>{
+  if(!node||!node.getClientRects().length)return;
+  motion44.play(node,[{opacity:.5,transform:'translateY(4px)'},{opacity:1,transform:'none'}],210);
+ };
+ for(const el of document.querySelectorAll('#unifiedValue,#mgWake .value,#mgWake .big,#page-dashboard .metric-value,#historyCount')){
+  let last=el.textContent;
+  new MutationObserver(()=>{
+   if(last===el.textContent)return;
+   last=el.textContent;
+   if(!el.closest('#mgWake')||!document.activeElement?.matches('input[type=range]'))animateValue(el);
+  }).observe(el,{childList:true,characterData:true,subtree:true});
+ }
+ new MutationObserver(()=>{
+  if($('modalBack').classList.contains('show'))motion44.lift($('modalContent'),0,6);
+ }).observe($('modalContent'),{childList:true});
+ document.addEventListener('change',ev=>{
+  if(ev.target.matches('#statsPeriod,#statsOptions input'))motion44.stagger($('statsCards').children);
+  if(ev.target.matches('#pickTool,#pickGroup'))motion44.stagger(document.querySelectorAll('.pickRow'));
+  if(ev.target.matches('#brandFilter,#machineGroup'))motion44.stagger($('machineGrid').children);
+  if(ev.target.matches('#unifiedRegion,#unifiedExercise,#lastCount,#unifiedExerciseMetric'))motion44.plot($('unifiedChart'));
+  if(ev.target.matches('#changeVariant,#modalMachine'))motion44.flash(ev.target);
+ });
+ document.addEventListener('click',ev=>{
+  const b=ev.target.closest('button');
+  if(!b)return;
+  if(b.matches('[data-months],#older,#newer,#resetTrend'))motion44.plot($('unifiedChart'));
+  if(b.matches('#mgWake .keys button,#mgWake .quality button,#mgWake .battery button,[data-context-value],#restLess,#restMore'))motion44.pop(b);
+  if(b.matches('#saveMeasurement,#saveProfile')&&$('profileSavedHint').textContent)motion44.flash(b);
+  if(b.matches('.moreVariants'))motion44.lift($('exerciseResults'),0,4);
+  if(b.matches('#createProfileButton,#backToAccounts'))motion44.lift($('accountView'));
  });
 }
 
