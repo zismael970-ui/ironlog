@@ -1200,7 +1200,7 @@ body .mgWord{display:block;color:#f5fbf8;line-height:0}
 <path d="M135 15L126 24C122 19 117 17 111 17C102 17 97 23 97 31S103 45 112 45C117 45 120 44 123 42V37H110V27H136V48C130 54 121 57 111 57C94 57 83 46 83 31C83 15 95 4 111 4C122 4 129 8 135 15Z"/>
 <path d="M137 18H151L160 41L168 18H182L165 59Q160 71 148 71Q141 71 136 68L140 58Q148 62 151 57L152 55Z"/>
 <path d="M185 56V18H198V23Q202 17 210 17Q218 17 222 24Q227 17 236 17Q250 17 250 32V56H237V35Q237 28 231 28Q225 28 225 35V56H212V35Q212 28 206 28Q198 28 198 36V56Z"/>
-</g></svg></strong><small>4.4</small></div></div>
+</g></svg></strong><small>4.4.1</small></div></div>
     <div id="accountView"></div>
   </div>
 </div>
@@ -1341,6 +1341,9 @@ body .page.active,body [data-performance-panel]:not([hidden]),body .just-added,b
  body .modalback .modal{transform:translateY(32px)}
  body #sidebar{transition:left .28s var(--ease44)}
 }
+#page-log #restClock.finished{justify-content:center}
+#page-log #restClock.finished #restOutput{flex:1 0 100%;text-align:center;line-height:1.35}
+@media(max-width:440px){.pickerFilters:has(option:checked:not([value=""])){grid-template-columns:1fr}}
 </style>
 <script>
 // Motion is decorative. State changes never depend on an entry animation ending.
@@ -1648,9 +1651,10 @@ $('repeatLastSession').onclick=()=>{
  if(last&&(!draftExercises.length||confirm('¿Sustituir los ejercicios del borrador?')))repeatExercises(last)
 };
 function comparableSplit44(split){
+ if(editingSessionId)return past44().find(s=>s.split===split);
  const d=$('sessionDate').value;let last;
  for(const s of data.sessions)if(s.split===split&&s.id!==editingSessionId&&s.date<=d&&
-  (!last||s.date>last.date||s.date===last.date&&String(s.createdAt||'')>=String(last.createdAt||'')))last=s;
+  (!last||s.date>last.date||s.date===last.date&&compareStamp(s.createdAt,last.createdAt)>=0))last=s;
  return last;
 }
 
@@ -1665,16 +1669,23 @@ function getSessionVol(s){
  },0),0)
 }
 function sessionExerciseCount(s){return (s.exercises||[]).length}
+function compareStamp(a,b){
+ const number=t=>typeof t==='number'?t:typeof t==='string'&&/^\d+$/.test(t)?Number(t):Date.parse(t);
+ const x=number(a),y=number(b);
+ return Number.isFinite(x)&&Number.isFinite(y)?x-y:String(a??'').localeCompare(String(b??''));
+}
+function weightTime(s){return Object.hasOwn(s,'weightRecordedAt')?s.weightRecordedAt:s.updatedAt||s.createdAt||null}
+function newerWeight(time,other){return !time||!other||compareStamp(time,other)>=0}
 function datedWeights() {
   const entries = [
-    ...data.sessions.map(s => ({date:s.date, weight:s.bodyWeight, time:s.updatedAt || s.createdAt})),
+    ...data.sessions.map(s => ({date:s.date, weight:s.bodyWeight, time:weightTime(s)})),
     ...data.measurements.map(m => ({date:m.date, weight:m.values?.peso, time:m.recordedAt}))
   ];
   const byDay = new Map();
   for (const entry of entries) {
     if (!(Number(entry.weight) > 0) || !Number.isFinite(Number(entry.weight)) || !validDate(entry.date) || entry.date > today()) continue;
     const latest=byDay.get(entry.date);
-    if (!latest || !entry.time || !latest.time || entry.time >= latest.time) byDay.set(entry.date,entry);
+    if (!latest || newerWeight(entry.time,latest.time)) byDay.set(entry.date,entry);
 
   }
   return [...byDay.values()].sort((a,b)=>a.date.localeCompare(b.date));
@@ -1948,7 +1959,7 @@ function renderDashboard() {
   start.setDate(start.getDate() - 6);
   const firstDay = localDate(start);
   const sessions = data.sessions.filter(s => s.date <= end)
-    .sort((a,b) => b.date.localeCompare(a.date) || (b.createdAt || '').localeCompare(a.createdAt || ''));
+    .sort((a,b) => b.date.localeCompare(a.date) || compareStamp(b.createdAt,a.createdAt));
   const last = sessions[0];
   const reading = latestWeight();
   const kg = Number(reading.weight);
@@ -1983,18 +1994,42 @@ function revealAddition(element) {
 
 // Builder
 function resetDraft(){draftExercises=[];renderDraft();}
-function previousExercise(e,type,ordered){
- const key=exerciseKey(e);
- const date=$('sessionDate').value;
- const editing=ordered.findIndex(s=>s.id===editingSessionId&&s.date===date);
- for(let i=(editing<0?ordered.length:editing)-1;i>=0;i--){
-  const session=ordered[i];
-  if(session.id===editingSessionId||session.date>date)continue;
-  const matches=session.exercises.filter(x=>exerciseKey(x)===key);
-  const sets=matches.flatMap(x=>setsForReuse(x,session)).filter(t=>(t.type||"work")===type);
-  if(sets.length)return {date:session.date,sets}
+function previousRows(keys){
+ const pending=new Map(),found=new Map();
+ draftExercises.forEach((e,i)=>{
+  const key=keys[i];if(!pending.has(key))pending.set(key,new Set());
+  for(const s of e.sets)pending.get(key).add(s.type||'work');
+ });
+ for(const session of past44()){
+  const used=new Set();
+  for(const e of session.exercises){
+   const key=exerciseKey(e),types=pending.get(key);if(!types)continue;
+   for(const set of setsForReuse(e,session)){
+    const type=set.type||'work';if(!types.has(type))continue;
+    if(!found.has(key))found.set(key,new Map());
+    const groups=found.get(key);if(!groups.has(type))groups.set(type,{date:session.date,sets:[]});
+    groups.get(type).sets.push(set);used.add(key);
+   }
+  }
+  for(const key of used){
+   const types=pending.get(key);for(const type of found.get(key).keys())types.delete(type);
+   if(!types.size)pending.delete(key);
+  }
+  if(!pending.size)break;
  }
+ return found;
 }
+
+
+
+
+
+
+
+
+
+
+
 let restingSet = null;
 function placeRestClock() {
   if (!restingSet) return;
@@ -2729,6 +2764,7 @@ function openExerciseModal(machine=null,replacing=null){
   $('modalContent').innerHTML='<input class="control" type="search" autocomplete="off" id="exerciseSearch" aria-label="Buscar ejercicio" placeholder="Buscar ejercicio o variante">'+
     '<div class="pickerFilters"><select id="pickGroup" aria-label="Grupo"><option value="">Todos los grupos</option>'+selectOptions(Object.keys(EXERCISE_GROUPS))+'</select><select id="pickTool" aria-label="Material"><option value="">Todo el material</option>'+selectOptions([...new Set(EXERCISE_CATALOG.map(equipmentFor))].sort())+'</select></div>'+
     '<div id="exerciseResults" class="exercise-results"></div><button class="btn ghost" id="createExercise">＋ Crear ejercicio</button>';
+  if(matchMedia('(max-width:440px)').matches){$('pickGroup').options[0].text='Grupos';$('pickTool').options[0].text='Material'}
   const input=$('exerciseSearch'),root=$('exerciseResults'),recent=new Map(),expanded=new Set();
   for(const session of past44()){
     for(const e of session.exercises){
@@ -2868,15 +2904,16 @@ function repeatExercises(session){
  renderDraft();persistDraft();motion44.stagger(document.querySelectorAll("#exerciseBuilder .exercise-card"));toast('Rutina preparada')
 }
 function refreshPrevious(){
- const ordered=orderedSessions(data.sessions);
+ if(!draftExercises.length)return;
+ const keys=draftExercises.map(e=>exerciseKey(e)),previousByKey=previousRows(keys);
  draftExercises.forEach((exercise,i)=>{
   const card=document.querySelector('[data-ex-index="'+i+'"]');if(!card)return;
-  const historyByType={};
+  const historyByType=previousByKey.get(keys[i]);
   const counters={work:0,warmup:0};
   exercise.sets.forEach((set,j)=>{
    const type=set.type||'work',ordinal=counters[type]++;
-   if(!(type in historyByType))historyByType[type]=previousExercise(exercise,type,ordered);
-   const last=historyByType[type],previous=last?.sets[ordinal];
+
+   const last=historyByType?.get(type),previous=last?.sets[ordinal];
    const ref=card.querySelector('[data-prev="'+j+'"]');if(!ref)return;
    ref.textContent=previous&&previous.load!=null&&previous.load!==''&&previous.reps?fmt(+previous.load)+' × '+previous.reps:'—';
     ref.disabled=ref.textContent==='—';
@@ -2981,14 +3018,16 @@ $('exerciseBuilder').addEventListener('input',bindSet44);
 $('sessionDate').value=today();$('measureDate').value=today();
 function clearGymDraft(){editingSessionId=null;$('saveSession').textContent='Guardar sesión ✓';['sessionNotes','sessionSleep','sessionRpe','sessionPain'].forEach(id=>$(id).value='');$('sessionDate').value=today();$('sessionSplit').value='push';syncSplitCards();$('sessionWeight').value=data.profile.weight||'';$('sessionEnergy').value='';$('sessionFatigue').value='';resetDraft();syncSessionContext();removeDraft();stopRest()}
 $('clearSession').onclick=()=>{if(confirm('¿Descartar el borrador y perder los cambios sin guardar?'))clearGymDraft()};
-$('saveSession').onclick=()=>{if(!validateSession())return;const before=structuredClone(data),oldEditing=editingSessionId;const date=$('sessionDate').value;if(!date){toast('Indica la fecha de la sesión');return}if(!draftExercises.length){toast('Añade al menos un ejercicio');return}let valid=0;const exercises=draftExercises.map(e=>({...e,sets:e.sets.filter(s=>s.reps!==''&&s.load!=='').map(s=>({type:s.type||'work',load:Number(s.load),reps:Number(s.reps),rir:s.rir==null||s.rir===''?null:Number(s.rir),rpe:s.rpe==null||s.rpe===''?null:Number(s.rpe),rest:s.rest==null||s.rest===''?null:Number(s.rest),notes:s.notes||''}))})).filter(e=>e.sets.length);valid=exercises.reduce((a,e)=>a+e.sets.length,0);if(!valid){toast('Introduce carga y repeticiones en al menos una serie');return}const s={id:uid(),date,split:$('sessionSplit').value,bodyWeight:$('sessionWeight').value===''?null:Number($('sessionWeight').value),sleep:$('sessionSleep').value===''?null:Number($('sessionSleep').value),energy:$('sessionEnergy').value===''?null:Number($('sessionEnergy').value),fatigue:$('sessionFatigue').value===''?null:Number($('sessionFatigue').value),rpe:$('sessionRpe').value===''?null:Number($('sessionRpe').value),pain:$('sessionPain').value===''?null:Number($('sessionPain').value),notes:$('sessionNotes').value,exercises,createdAt:new Date().toISOString()};const wasEditing=!!editingSessionId;if(wasEditing){const ix=data.sessions.findIndex(x=>x.id===editingSessionId);if(ix>=0){s.id=editingSessionId;s.createdAt=data.sessions[ix].createdAt||s.createdAt;data.sessions[ix]=s;}editingSessionId=null;$('saveSession').textContent='Guardar sesión ✓';}else{data.sessions.push(s);}if(!wasEditing&&(s.sleep!=null||s.energy!=null)){const legacy=migrateDaily({sessions:[s]})[date];if(legacy)data.daily[date]={...legacy,...data.daily[date]}}s.updatedAt = new Date().toISOString();data.profile.weight = latestWeight().weight;if(!saveData()){data=before;const a=profileStore.accounts.find(a=>a.id===activeProfileId);if(a){a.data=structuredClone(before);a.name=before.profile.name;}editingSessionId=oldEditing;$('saveSession').textContent=oldEditing?'Actualizar sesión ✓':'Guardar sesión ✓';persistDraft();alert('La sesión NO se ha guardado. Conservamos el formulario. Exporta una copia y libera espacio antes de volver a guardar.');return}resetDraft();$('sessionNotes').value='';$('sessionSleep').value='';$('sessionRpe').value='';$('sessionPain').value='';$('sessionWeight').value=data.profile.weight||'';$('sessionEnergy').value='';$('sessionFatigue').value='';$('sessionDate').value=today();$('sessionSplit').value='push';$('sessionWeight').value=data.profile.weight??'';syncSplitCards();syncSessionContext();removeDraft();stopRest();toast(`Sesión ${wasEditing?'actualizada':'guardada'} · ${valid} series registradas`);go('dashboard');};
+$('saveSession').onclick=()=>{if(!validateSession())return;const before=structuredClone(data),oldEditing=editingSessionId;const date=$('sessionDate').value;if(!date){toast('Indica la fecha de la sesión');return}if(!draftExercises.length){toast('Añade al menos un ejercicio');return}let valid=0;const exercises=draftExercises.map(e=>({...e,sets:e.sets.filter(s=>s.reps!==''&&s.load!=='').map(s=>({type:s.type||'work',load:Number(s.load),reps:Number(s.reps),rir:s.rir==null||s.rir===''?null:Number(s.rir),rpe:s.rpe==null||s.rpe===''?null:Number(s.rpe),rest:s.rest==null||s.rest===''?null:Number(s.rest),notes:s.notes||''}))})).filter(e=>e.sets.length);valid=exercises.reduce((a,e)=>a+e.sets.length,0);if(!valid){toast('Introduce carga y repeticiones en al menos una serie');return}const s={id:uid(),date,split:$('sessionSplit').value,bodyWeight:$('sessionWeight').value===''?null:Number($('sessionWeight').value),sleep:$('sessionSleep').value===''?null:Number($('sessionSleep').value),energy:$('sessionEnergy').value===''?null:Number($('sessionEnergy').value),fatigue:$('sessionFatigue').value===''?null:Number($('sessionFatigue').value),rpe:$('sessionRpe').value===''?null:Number($('sessionRpe').value),pain:$('sessionPain').value===''?null:Number($('sessionPain').value),notes:$('sessionNotes').value,exercises,createdAt:new Date().toISOString()};const wasEditing=!!editingSessionId;if(wasEditing){const ix=data.sessions.findIndex(x=>x.id===editingSessionId);if(ix>=0){const old=data.sessions[ix];s.id=editingSessionId;s.createdAt=old.createdAt??s.createdAt;
+if(s.bodyWeight!=null&&date===old.date&&sameWeight(s.bodyWeight,old.bodyWeight))s.weightRecordedAt=weightTime(old);
+data.sessions[ix]=s;}editingSessionId=null;$('saveSession').textContent='Guardar sesión ✓';}else{data.sessions.push(s);}if(!wasEditing&&(s.sleep!=null||s.energy!=null)){const legacy=migrateDaily({sessions:[s]})[date];if(legacy)data.daily[date]={...legacy,...data.daily[date]}}s.updatedAt = new Date().toISOString();data.profile.weight = latestWeight().weight;if(!saveData()){data=before;const a=profileStore.accounts.find(a=>a.id===activeProfileId);if(a){a.data=structuredClone(before);a.name=before.profile.name;}editingSessionId=oldEditing;$('saveSession').textContent=oldEditing?'Actualizar sesión ✓':'Guardar sesión ✓';persistDraft();alert('La sesión NO se ha guardado. Conservamos el formulario. Exporta una copia y libera espacio antes de volver a guardar.');return}resetDraft();$('sessionNotes').value='';$('sessionSleep').value='';$('sessionRpe').value='';$('sessionPain').value='';$('sessionWeight').value=data.profile.weight||'';$('sessionEnergy').value='';$('sessionFatigue').value='';$('sessionDate').value=today();$('sessionSplit').value='push';$('sessionWeight').value=data.profile.weight??'';syncSplitCards();syncSessionContext();removeDraft();stopRest();toast(`Sesión ${wasEditing?'actualizada':'guardada'} · ${valid} series registradas`);go('dashboard');};
 function closeModal(){$('modalBack').classList.remove('show')} $('modalClose').onclick=closeModal;$('modalBack').addEventListener('click',e=>{if(e.target===$('modalBack'))closeModal()});
 // History / details
 $('historySearch').oninput=$('historyFilter').onchange=$('historyMonth').onchange=()=>{historyLimit=40;renderHistory();motion44.stagger($('historyList').querySelectorAll('.historyEntry'))};
 $('moreHistory').onclick=()=>{const n=historyLimit;historyLimit+=40;renderHistory();$('historyList').querySelectorAll('[data-detail]')[n]?.focus()};
 $('historyList').addEventListener('click',e=>{const button=e.target.closest('[data-detail]');if(button)showSession(button.dataset.detail)});
 function showSession(id){const s=data.sessions.find(x=>x.id===id);if(!s)return;const obs=data.daily?.[s.date]||{};$('modalTitle').textContent=`${splitName(s.split)} · ${dateFmt(s.date)}`;$('modalContent').innerHTML=`<details class="sessionActions"><summary>Opciones ···</summary><div class="toolbar"><button class="btn primary" data-edit-session="${s.id}">Editar sesión</button><button class="btn ghost" data-repeat="${s.id}">Repetir sesión</button><button class="btn danger" data-remove-history="${s.id}">Eliminar</button></div></details><div class="bodymap">${s.bodyWeight?`<span class="tag">Peso ${fmt(s.bodyWeight)} kg</span>`:''}${obs.sleep!=null?`<span class="tag">Sueño ${fmt(obs.sleep)} h</span>`:''}${obs.energy?`<span class="tag">Energía ${obs.energy}/5</span>`:''}${s.rpe?`<span class="tag">RPE sesión ${s.rpe}/10</span>`:''}${s.pain?`<span class="tag ${s.pain>=4?'red':'orange'}">Molestias ${s.pain}/10</span>`:''}</div>${s.notes?`<p class="hint">${escapeHtml(s.notes)}</p>`:''}<div class="divider"></div>${s.exercises.map(ex=>{const m=machineById(ex.machineId);return `<div style="margin-bottom:15px"><b>${escapeHtml(titleFor(ex))}</b><div class="subline">${escapeHtml(m.brand)} · ${escapeHtml(m.line)} ${m.code!=='—'?'· '+escapeHtml(m.code):''} · ${escapeHtml(bodyConvention(ex).loadBasis||'')}</div>${ex.setup?`<div class="hint">Ajustes: ${escapeHtml(ex.setup)}</div>`:''}<div class="tablewrap"><table class="settable"><thead><tr><th>Serie</th><th>Tipo</th><th>${loadMode(ex)==='body'?'Lastre':'Carga'} kg</th><th>${measureUnit(ex)==="rep"?"Reps":measureUnit(ex)}</th><th>RIR</th><th>RPE</th><th>Descanso</th></tr></thead><tbody>${setsForReuse(ex,s).map((st,i)=>`<tr><td>${i+1}</td><td>${st.type==='warmup'?'Calent.':'Trabajo'}</td><td>${fmt(st.load)}</td><td>${st.reps}</td><td>${st.rir??'—'}</td><td>${st.rpe??'—'}</td><td>${st.rest??'—'} s</td></tr>`).join('')}</tbody></table></div></div>`}).join('')}`;$('modalBack').classList.add('show');}
-$('modalContent').addEventListener('click',e=>{const b=e.target.closest('[data-edit-session]');if(!b)return;const s=data.sessions.find(x=>x.id===b.dataset.editSession);if(!s)return;if(draftHasContent()&&!confirm('¿Sustituir el borrador en curso para editar esta sesión?'))return;editingSessionId=s.id;changedDate=changedWeight=false;$('sessionDate').value=s.date;$('sessionSplit').value=s.split;syncSplitCards();$('sessionWeight').value=s.bodyWeight??'';$('sessionSleep').value=s.sleep??'';$('sessionEnergy').value=s.energy??'';$('sessionFatigue').value=s.fatigue??'';$('sessionRpe').value=s.rpe??'';$('sessionPain').value=s.pain??'';$('sessionNotes').value=s.notes||'';draftExercises=(s.exercises||[]).map(e=>({...structuredClone(bodyConvention(e)),loadEntry:'added',sets:setsForReuse(e,s)}));$('saveSession').textContent='Actualizar sesión ✓';renderDraft();syncSessionContext();persistDraft();closeModal();go('log');toast('Editando sesión existente');});
+$('modalContent').addEventListener('click',e=>{const b=e.target.closest('[data-edit-session]');if(!b)return;const s=data.sessions.find(x=>x.id===b.dataset.editSession);if(!s)return;if(draftHasContent()&&!confirm('¿Sustituir el borrador en curso para editar esta sesión?'))return;editingSessionId=s.id;changedDate=changedWeight=false;$('sessionDate').value=s.date;$('sessionSplit').value=s.split;syncSplitCards();$('sessionWeight').value=s.bodyWeight??'';$('sessionSleep').value=s.sleep??'';$('sessionEnergy').value=s.energy??'';$('sessionFatigue').value=s.fatigue??'';$('sessionRpe').value=s.rpe??'';$('sessionPain').value=s.pain??'';$('sessionNotes').value=s.notes||'';draftExercises=(s.exercises||[]).map(e=>({...structuredClone(bodyConvention(e)),loadEntry:'added',sets:setsForReuse(e,s)}));$('saveSession').textContent='Actualizar sesión ✓';normalizeOptionalFields();renderDraft();syncSessionContext();persistDraft();closeModal();go('log');toast('Editando sesión existente');});
 // Performance series
 
 
@@ -3203,7 +3242,7 @@ function reviewLinks(){
 }
 
 function orderedSessions(sessions){
- return sessions.slice().sort((a,b)=>a.date.localeCompare(b.date)||String(a.createdAt||'').localeCompare(String(b.createdAt||'')))
+ return sessions.slice().sort((a,b)=>a.date.localeCompare(b.date)||compareStamp(a.createdAt,b.createdAt))
 }
 function exerciseKey(e){return JSON.stringify([originalKey(linkedExercise(e)),measureUnit(e)])}
 function originalKey(e){
@@ -3220,8 +3259,13 @@ function suggestedBasis(name){
 }
 function sessionMass(session,measurements){
  if(+session.bodyWeight>0)return +session.bodyWeight;
- const entries=measurements.filter(m=>m.date===session.date&&+m.values?.peso>0);
- return +entries.at(-1)?.values.peso||null
+ let last;
+ for(const m of measurements){
+  if(m.date!==session.date||!(+m.values?.peso>0)||!Number.isFinite(+m.values.peso))continue;
+  if(!last||newerWeight(m.recordedAt,last.recordedAt))last=m;
+ }
+ return last?Number(last.values.peso):null
+
 }
 function loadMode(e){
  const basis=normExercise(e.loadBasis),name=normExercise(e.name);
@@ -4563,14 +4607,14 @@ $('addCustomMachine').onclick=()=>{$('modalTitle').textContent='Añadir máquina
 $('showSources').onclick=()=>{$('modalTitle').textContent='Fuentes oficiales y criterios del catálogo';$('modalContent').innerHTML=`<p class="hint">Se priorizan catálogos, páginas de producto y soporte de los propios fabricantes. La presencia de una marca o una gama no garantiza que cada modelo listado esté instalado en tu gimnasio.</p><div class="source-list">${SOURCES.map(s=>`<a href="${s.url}" target="_blank" rel="noopener">${escapeHtml(s.brand)} — ${escapeHtml(s.title)} ↗</a>`).join('')}</div><div class="divider"></div><p class="footnote">Referencias exactas: se conserva el código cuando aparece asociado al producto en la fuente oficial (ej. Life Fitness SS-CP, Precor DPL0540, Panatta 1SC001). Cuando la fuente solo confirma la serie o la familia de producto, se deja el código como «—» y se indica «SKU pendiente». No se normalizan kilos entre modelos o marcas.</p>`;$('modalBack').classList.add('show')};
 // Profile and measurements
 function renderProfile(){const p=data.profile;$('profileName').value=p.name||'';$('profileSex').value=p.sex||'male';$('profileAge').value=p.age??'';$('profileHeight').value=p.height??'';$('profileWeight').value=p.weight??'';$('profileGoal').value=p.goal||'hypertrophy';$('profileContext').value=p.context||'';renderMeasures()}function renderMeasures(){$('measureHistory').innerHTML=data.measurements.length?[...data.measurements].sort((a,b)=>b.date.localeCompare(a.date)).map(m=>`<div class="workoutrow"><div><div class="dayname">${dateFmt(m.date)}</div><div class="subline">${Object.entries(m.values).filter(([k,v])=>v!==null).map(([k,v])=>`${escapeHtml(k)}: ${fmt(v)}${k==='grasa'?'%':k==='peso'?' kg':' cm'}`).join(' · ')||'Sin medidas corporales'}</div></div><div class="rowright">${m.notes?`<span class="subline">${escapeHtml(m.notes)}</span>`:''}<div class="measureActions"><button class="btn ghost" data-measure-edit="${data.measurements.indexOf(m)}">Editar</button><button class="btn danger" data-measure-delete="${data.measurements.indexOf(m)}">Eliminar</button></div></div></div>`).join(''):'<div class="empty">Todavía no hay medidas guardadas.</div>';}
-$('saveProfile').onclick=()=>{const idle=!draftHasContent();$('profileSavedHint').textContent='';if(!validateInputs(['profileAge','profileHeight','profileWeight']))return;const previousWeight=data.profile.weight;const p={...data.profile,name:$('profileName').value.trim()||'Deportista',sex:$('profileSex').value,age:Number($('profileAge').value)||null,height:Number($('profileHeight').value)||null,weight:Number($('profileWeight').value)||null,goal:$('profileGoal').value,context:$('profileContext').value};data.profile=p;if(p.weight&&p.weight!==previousWeight)data.measurements.push({id:uid(),date:today(),recordedAt:new Date().toISOString(),values:{peso:p.weight},notes:'Peso actualizado desde el perfil'});if(!saveData())return;if(idle)$('sessionWeight').value=data.profile.weight??'';updateAccountHeader();$('profileSavedHint').textContent='Guardado correctamente';toast('Perfil actualizado');renderMeasures();renderDashboard();renderProgress()};
-$('saveMeasurement').onclick=()=>{const idle=!draftHasContent();if(!validateInputs(['measureDate','mWeight','measureBf','mWaist','mChest','mNeck','mArm','mThigh','mCalf'])||!validDate($('measureDate').value)||$('measureDate').value>today()){toast('Revisa la fecha y las medidas');return}const vals={peso:numOrNull('mWeight'),grasa:numOrNull('measureBf'),cintura:numOrNull('mWaist'),pecho:numOrNull('mChest'),cuello:numOrNull('mNeck'),brazo:numOrNull('mArm'),muslo:numOrNull('mThigh'),gemelo:numOrNull('mCalf')};if(Object.values(vals).every(v=>v===null)){toast('Introduce al menos una medida');return}data.measurements.push({id:uid(),date:$('measureDate').value||today(),recordedAt:new Date().toISOString(),values:vals,notes:$('measureNotes').value});if(vals.peso!==null)data.profile.weight=latestWeight().weight;if(!saveData())return;if(idle)$('sessionWeight').value=data.profile.weight??'';['mWeight','measureBf','mWaist','mChest','mNeck','mArm','mThigh','mCalf','measureNotes'].forEach(id=>$(id).value='');$('profileWeight').value=data.profile.weight??'';renderMeasures();renderDashboard();renderProgress();toast('Medición guardada')};
+$('saveProfile').onclick=()=>{const idle=!draftHasContent();$('profileSavedHint').textContent='';if(!validateInputs(['profileAge','profileHeight','profileWeight']))return;const previousWeight=data.profile.weight;const p={...data.profile,name:$('profileName').value.trim()||'Deportista',sex:$('profileSex').value,age:Number($('profileAge').value)||null,height:Number($('profileHeight').value)||null,weight:Number($('profileWeight').value)||null,goal:$('profileGoal').value,context:$('profileContext').value};data.profile=p;if(p.weight&&p.weight!==previousWeight)data.measurements.push({id:uid(),date:today(),recordedAt:new Date().toISOString(),values:{peso:p.weight},notes:'Peso actualizado desde el perfil'});if(!saveData())return;if(idle)$('sessionWeight').value=data.profile.weight??'';updateAccountHeader();$('profileSavedHint').textContent='Guardado correctamente';toast('Perfil actualizado');renderMeasures();renderDashboard();};
+$('saveMeasurement').onclick=()=>{const idle=!draftHasContent();if(!validateInputs(['measureDate','mWeight','measureBf','mWaist','mChest','mNeck','mArm','mThigh','mCalf'])||!validDate($('measureDate').value)||$('measureDate').value>today()){toast('Revisa la fecha y las medidas');return}const vals={peso:numOrNull('mWeight'),grasa:numOrNull('measureBf'),cintura:numOrNull('mWaist'),pecho:numOrNull('mChest'),cuello:numOrNull('mNeck'),brazo:numOrNull('mArm'),muslo:numOrNull('mThigh'),gemelo:numOrNull('mCalf')};if(Object.values(vals).every(v=>v===null)){toast('Introduce al menos una medida');return}data.measurements.push({id:uid(),date:$('measureDate').value||today(),recordedAt:new Date().toISOString(),values:vals,notes:$('measureNotes').value});if(vals.peso!==null)data.profile.weight=latestWeight().weight;if(!saveData())return;if(idle)$('sessionWeight').value=data.profile.weight??'';['mWeight','measureBf','mWaist','mChest','mNeck','mArm','mThigh','mCalf','measureNotes'].forEach(id=>$(id).value='');$('profileWeight').value=data.profile.weight??'';renderMeasures();renderDashboard();toast('Medición guardada')};
 function numOrNull(id){return $(id).value===''?null:Number($(id).value)}
 // Exports / import
 function download(name,content,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
 function csvEscape(x){const s=String(x??'');return '"'+s.replace(/"/g,'""')+'"'}function makeCsv(){const rows=[['fecha','tipo_sesion','ejercicio','marca','serie','codigo','grupo','sistema_carga','convencion_carga','tipo_serie','carga_kg','repeticiones','RIR','RPE','descanso_s','notas_serie','peso_corporal_kg','sueno_h','energia_1_5','fatiga_1_5','RPE_sesion','molestias_0_10','notas_sesion','ajustes','id_equipo','variante','unidad']];data.sessions.forEach(s=>s.exercises.forEach(e=>{const m=machineById(e.machineId);e.sets.forEach((st,i)=>rows.push([s.date,s.split,e.name,m.brand,i+1,m.code,unifiedMuscle(e),loadLabel(m.loading),e.loadBasis,st.type||'work',st.load,st.reps,st.rir,st.rpe,st.rest,st.notes,s.bodyWeight,data.daily?.[s.date]?.sleep,data.daily?.[s.date]?.energy,s.fatigue,s.rpe,s.pain,s.notes,e.setup,e.machineId,e.variantId,measureUnit(e)]))}));return '\ufeff'+rows.map(r=>r.map(csvEscape).join(';')).join('\n')}
 $('exportCsv').onclick=()=>download(`MiGym_series_${today()}.csv`,makeCsv(),'text/csv;charset=utf-8');$('exportAllCsv').onclick=$('exportCsv').onclick;
-function validProfileData(x){return !!x&&typeof x.profile==='object'&&x.profile!==null&&Array.isArray(x.sessions)&&x.sessions.every(s=>s&&typeof s.id==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s.date)&&Array.isArray(s.exercises)&&s.exercises.every(e=>e&&typeof e.name==='string'&&typeof e.machineId==='string'&&Array.isArray(e.sets)&&e.sets.every(st=>st&&Number.isFinite(Number(st.load))&&Number(st.load)>=0&&Number.isInteger(Number(st.reps))&&Number(st.reps)>0)))&&(!x.measurements||Array.isArray(x.measurements))&&(!x.customMachines||Array.isArray(x.customMachines))}
+
 $('importJson').onchange=async event=>{const input=event.target,file=input.files[0];if(!file)return;try{
  const incoming=JSON.parse(await file.text()),multi=incoming.format==='ironlog-profiles';
  if(multi){if(!Array.isArray(incoming.accounts)||!incoming.accounts.length||!incoming.accounts.every(a=>record(a)&&safeId(a.id)&&textOrEmpty(a.name)&&validProfileData(a.data)&&validPending(a.pendingSession))||new Set(incoming.accounts.map(a=>a.id)).size!==incoming.accounts.length)throw Error('Copia de perfiles no válida');}
@@ -4588,10 +4632,10 @@ $('importJson').onchange=async event=>{const input=event.target,file=input.files
  const previous=new Map([...changes.keys()].map(key=>[key,localStorage.getItem(key)])),written=[];
  try{for(const [key,value] of changes){if(value===previous.get(key))continue;if(value===null)localStorage.removeItem(key);else localStorage.setItem(key,value);written.push(key)}}catch(e){const failed=[];for(const key of written.reverse()){try{const old=previous.get(key);if(old===null)localStorage.removeItem(key);else localStorage.setItem(key,old)}catch(err){failed.push(key)}}throw Error(failed.length?'No se completó la importación ni la restauración. Conserva la copia descargada y recupera los datos.':'No se pudo guardar la importación. Se conserva el estado anterior.')}
  profileStore=candidate;activeProfileId=nextId;data=normalizeData(candidate.accounts.find(a=>a.id===nextId).data);storageReadFailed=false;observedRaw=localStorage.getItem(PROFILE_STORAGE_KEY);committedStore=structuredClone(profileStore);committedActive=activeProfileId;
- clearMeasureForm();restoreDraft();updateAccountHeader();renderDashboard();renderProfile();renderLibrary();renderProgress();go('dashboard');toast('Copia restaurada correctamente');
+ clearMeasureForm();restoreDraft();updateAccountHeader();renderDashboard();renderProfile();renderLibrary();go('dashboard');toast('Copia restaurada correctamente');
  }catch(e){alert('No se pudo importar: '+e.message)}finally{input.value=''}};
 
-$('resetAll').onclick=()=>{if(confirm('Vas a borrar todas las sesiones, registros de bienestar, medidas y máquinas personalizadas de ESTE PERFIL. Los demás perfiles no se modificarán. ¿Estás seguro?')){if(confirm('Última confirmación: esta acción no se puede deshacer.')){data=structuredClone(defaults);if(!saveData())return;removeDraft();clearMeasureForm();restoreDraft();renderProfile();renderDashboard();renderProgress();toast('Datos eliminados')}}};
+$('resetAll').onclick=()=>{if(confirm('Vas a borrar todas las sesiones, registros de bienestar, medidas y máquinas personalizadas de ESTE PERFIL. Los demás perfiles no se modificarán. ¿Estás seguro?')){if(confirm('Última confirmación: esta acción no se puede deshacer.')){data=structuredClone(defaults);if(!saveData())return;removeDraft();clearMeasureForm();restoreDraft();renderProfile();renderDashboard();toast('Datos eliminados')}}};
 const DRAFT_FIELDS=['sessionDate','sessionSplit','sessionWeight','sessionSleep','sessionEnergy','sessionFatigue','sessionRpe','sessionPain','sessionNotes'];
 function localDate(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
 function backupStore(){const snapshot=structuredClone(profileStore);for(const a of snapshot.accounts){a.pendingSession=JSON.parse(localStorage.getItem('ironlog_draft_v21_'+a.id)??'null')}return {...snapshot,format:'ironlog-profiles',exportedAt:new Date().toISOString()}}
@@ -4632,7 +4676,9 @@ for(const type of ['input','change']){
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshEmptyDate()});
 window.addEventListener('pageshow',refreshEmptyDate);
-function persistDraft(){if(restoringDraft||!draftLoaded||!activeProfileId)return;try{if(storageReadFailed)throw Error('Almacenamiento protegido');if(!draftHasContent()){if(localStorage.getItem(draftKey())!==null)localStorage.removeItem(draftKey());$('draftStatus').textContent='';return}const fields=Object.fromEntries(DRAFT_FIELDS.map(id=>[id,$(id).value]));localStorage.setItem(draftKey(),JSON.stringify({fields,changedDate,changedWeight,exercises:draftExercises,editingSessionId,timer:timerSnapshot(),updatedAt:Date.now()}));$('draftStatus').textContent='Borrador guardado · '+new Date().toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});}catch(e){$('draftStatus').textContent='No se ha guardado el borrador. Exporta antes de cerrar.'}}
+function persistDraft(current){if(restoringDraft||!draftLoaded||!activeProfileId)return;try{if(storageReadFailed)throw Error('Almacenamiento protegido');if(!draftHasContent()){if(localStorage.getItem(draftKey())!==null)localStorage.removeItem(draftKey());$('draftStatus').textContent='';return}const fields=Object.fromEntries(DRAFT_FIELDS.map(id=>[id,$(id).value]));const next={fields,changedDate,changedWeight,exercises:draftExercises,editingSessionId,timer:timerSnapshot()};
+if(current&&JSON.stringify({...next,updatedAt:JSON.parse(current).updatedAt})===current&&!$('draftStatus').textContent.startsWith('No se'))return;
+localStorage.setItem(draftKey(),JSON.stringify({...next,updatedAt:Date.now()}));$('draftStatus').textContent='Borrador guardado · '+new Date().toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});}catch(e){$('draftStatus').textContent='No se ha guardado el borrador. Exporta antes de cerrar.'}}
 function removeDraft(){changedDate=changedWeight=false;try{localStorage.removeItem(draftKey())}catch(e){}$('draftStatus').textContent=''}
 function resetSessionFields() {
  changedDate=changedWeight=false;
@@ -4645,19 +4691,19 @@ function resetSessionFields() {
 function restoreDraft(){restoringDraft=true;resetSessionFields();try{const raw=localStorage.getItem(draftKey());if(raw){const d=JSON.parse(raw);if(!Array.isArray(d.exercises)||!d.fields)throw Error('Borrador no válido');draftExercises=d.exercises.map(e=>legacyDips(e)?{...bodyConvention(e),loadEntry:'added',sets:setsForReuse(e,{bodyWeight:d.fields.sessionWeight,date:d.fields.sessionDate})}:e);editingSessionId=d.editingSessionId||null;DRAFT_FIELDS.forEach(id=>{if(d.fields[id]!==undefined)$(id).value=d.fields[id]});changedDate=d.changedDate??(!!d.fields.sessionDate&&d.fields.sessionDate!==today()&&(!d.updatedAt||d.fields.sessionDate!==localDate(new Date(d.updatedAt))));
  changedWeight=d.changedWeight??(!!d.fields.sessionWeight&&!sameWeight(d.fields.sessionWeight,String(data.profile.weight??'')));
  if(!draftHasContent())resetSessionFields();
- resumeTimer(d.timer);$('draftStatus').textContent='Borrador recuperado';}else $('draftStatus').textContent=''}catch(e){$('draftStatus').textContent='No se pudo recuperar el borrador'}finally{restoringDraft=false;draftLoaded=true}$('saveSession').textContent=editingSessionId?'Actualizar sesión ✓':'Guardar sesión ✓';syncSplitCards();renderDraft();syncSessionContext();$('sessionContext').open=false}
+ resumeTimer(d.timer);$('draftStatus').textContent='Borrador recuperado';}else $('draftStatus').textContent=''}catch(e){$('draftStatus').textContent='No se pudo recuperar el borrador'}finally{restoringDraft=false;draftLoaded=true}$('saveSession').textContent=editingSessionId?'Actualizar sesión ✓':'Guardar sesión ✓';normalizeOptionalFields();syncSplitCards();renderDraft();syncSessionContext();$('sessionContext').open=false}
 // Saving on every input also protects the final keystroke before locking the phone.
 $('page-log').addEventListener('input',persistDraft);
 $('page-log').addEventListener('change',persistDraft);
-$('exerciseBuilder').addEventListener('change',event=>{if(event.target.dataset.exField){refreshPrevious();persistDraft()}});
+
 $('exportDraft').onclick=()=>{const pendingSession={fields:Object.fromEntries(DRAFT_FIELDS.map(id=>[id,$(id).value])),exercises:draftExercises,editingSessionId,timer:timerSnapshot(),updatedAt:Date.now()};download('MiGym_sesion_en_curso_'+today()+'.json',JSON.stringify({...data,pendingSession,version:2},null,2),'application/json')};
 document.querySelectorAll('[data-fast-split]').forEach(b=>b.addEventListener('click',persistDraft));
 document.addEventListener('visibilitychange',()=>{if(document.hidden)persistDraft();else updateRest()});
 window.addEventListener('pagehide',persistDraft);
 window.addEventListener('beforeunload',e=>{persistDraft();if(draftHasContent()&&$('draftStatus').textContent.startsWith('No se')){e.preventDefault();e.returnValue=''}});
-function startRest(seconds){restUntil=Date.now()+Math.max(1,Number(seconds))*1000;$('restClock').hidden=false;clearInterval(restInterval);restInterval=setInterval(updateRest,500);restMeter44(seconds);updateRest()}
-function updateRest(){if(!restUntil)return;const left=Math.max(0,Math.ceil((restUntil-Date.now())/1000));$('restOutput').textContent=left?`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`:'¡A por la siguiente!';if(!left){resetClock44();motion44.flash($('restClock'));clearInterval(restInterval);restInterval=null;restUntil=0}}
-function stopRest(){resetClock44();restingSet=null;clearInterval(restInterval);restUntil=0;$('restClock').hidden=true}
+function startRest(seconds){clockRevision++;$('restClock').classList.remove('finished');restUntil=Date.now()+Math.max(1,Number(seconds))*1000;$('restClock').hidden=false;clearInterval(restInterval);restInterval=setInterval(updateRest,500);restMeter44(seconds);updateRest()}
+function updateRest(){if(!restUntil)return;const left=Math.max(0,Math.ceil((restUntil-Date.now())/1000));$('restOutput').textContent=left?`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`:'¡A por la siguiente!';if(!left){$('restClock').classList.add('finished');resetClock44();motion44.flash($('restClock'));clearInterval(restInterval);restInterval=null;restUntil=0}}
+function stopRest(){clockRevision++;$('restClock').classList.remove('finished');resetClock44();restingSet=null;clearInterval(restInterval);restUntil=0;$('restClock').hidden=true}
 function timerSnapshot(){
  if(restUntil<=Date.now()||!restingSet)return null;
  const exercise=draftExercises.findIndex(e=>e.sets.includes(restingSet));
@@ -4683,10 +4729,12 @@ function validateSession(){const date=$('sessionDate').value;if(!/^\d{4}-\d{2}-\
  if(input){unfoldInvalid44(input);aim44(input);motion44.flash(input,'#ffb299')}
  toast('Falta la carga en una serie con repeticiones');return false}}if(!Number.isFinite(Number(s.load))||Number(s.load)<0||!Number.isInteger(Number(s.reps))||Number(s.reps)<1){toast('Revisa las cargas y repeticiones');return false}}}if(incomplete&&!confirm(`${incomplete} serie(s) sin repeticiones no se guardarán. ¿Finalizar igualmente?`))return false;if(editingSessionId&&!data.sessions.some(s=>s.id===editingSessionId)){alert('La sesión que estabas editando ya no existe. Exporta el borrador antes de continuar.');return false}return true}
 // Make legacy null optional values editable without turning them into zero.
-const originalRestoreDraft=restoreDraft;
-restoreDraft=function(){originalRestoreDraft();draftExercises.forEach(e=>e.sets.forEach(s=>['rir','rpe','rest','load','reps'].forEach(k=>{if(s[k]==null)s[k]=''})));renderDraft()};
-const editSessionHandler=$('modalContent');
-editSessionHandler.addEventListener('click',e=>{if(!e.target.closest('[data-edit-session]'))return;draftExercises.forEach(ex=>ex.sets.forEach(s=>['rir','rpe','rest'].forEach(k=>{if(s[k]==null)s[k]=''})));persistDraft();renderDraft()});
+function normalizeOptionalFields(){
+ for(const e of draftExercises)for(const s of e.sets)for(const k of ['rir','rpe','rest','load','reps'])if(s[k]==null)s[k]='';
+}
+
+
+
 // Give every existing static field a programmatic accessible name.
 document.querySelectorAll('.field').forEach(field=>{const label=field.querySelector('label'),input=field.querySelector('input,select,textarea');if(label&&input&&input.id)label.htmlFor=input.id});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
@@ -4710,7 +4758,7 @@ function validateInputs(ids){const invalid=ids.map($).find(x=>!x.checkValidity()
 const draftBaselines=new Map();
 const oldPersistDraft=persistDraft,oldRestore=restoreDraft,oldRemove=removeDraft;
 restoreDraft=function(){oldRestore();try{draftBaselines.set(draftKey(),localStorage.getItem(draftKey()))}catch(e){}};
-persistDraft=function(){if(restoringDraft||!draftLoaded)return;const key=draftKey();try{const current=localStorage.getItem(key);if(draftBaselines.has(key)&&current!==draftBaselines.get(key)){ $('draftStatus').textContent='No se guardó: hay otro borrador en otra pestaña. Exporta esta sesión.';return false}oldPersistDraft();draftBaselines.set(key,localStorage.getItem(key));return !$('draftStatus').textContent.startsWith('No se')}catch(e){$('draftStatus').textContent='No se guardó el borrador. Exporta esta sesión.';return false}};
+persistDraft=function(){if(restoringDraft||!draftLoaded)return;const key=draftKey();try{const current=localStorage.getItem(key);if(draftBaselines.has(key)&&current!==draftBaselines.get(key)){ $('draftStatus').textContent='No se guardó: hay otro borrador en otra pestaña. Exporta esta sesión.';return false}oldPersistDraft(current);draftBaselines.set(key,localStorage.getItem(key));return !$('draftStatus').textContent.startsWith('No se')}catch(e){$('draftStatus').textContent='No se guardó el borrador. Exporta esta sesión.';return false}};
 removeDraft=function(){if(unreadableDraft)return false;const key=draftKey();try{const current=localStorage.getItem(key);if(draftBaselines.has(key)&&current!==draftBaselines.get(key))return false;oldRemove();draftBaselines.set(key,localStorage.getItem(key));return true}catch(e){return false}};
 // Existing event listeners that captured earlier functions must use the new guarded functions.
 $('page-log').removeEventListener('input',oldPersistDraft);$('page-log').removeEventListener('change',oldPersistDraft);
@@ -4997,7 +5045,7 @@ function initGym(){
    if (!saveData()) return;
    if (idle) $('sessionWeight').value = data.profile.weight ?? '';
 
-   closeModal();renderHistory();renderDashboard();renderProgress();refreshPrevious();toast('Sesión eliminada')
+   closeModal();renderHistory();renderDashboard();if($('page-progress').classList.contains('active'))renderProgress();refreshPrevious();toast('Sesión eliminada')
   }
  });
  initTrend()
@@ -5056,7 +5104,7 @@ $('measureHistory').onclick=e=>{
   if(before!==after&&(after!=null||Number(previous)===Number(before)))data.profile.weight=after??null;
   if(!saveData()){closeModal();renderProfile();return}
   if(idle)$('sessionWeight').value=data.profile.weight??'';if($('profileWeight').value===String(previous??''))$('profileWeight').value=data.profile.weight??'';
-  closeModal();renderMeasures();renderDashboard();renderProgress();toast(next?'Medición actualizada':'Medición eliminada');
+  closeModal();renderMeasures();renderDashboard();toast(next?'Medición actualizada':'Medición eliminada');
  }
  if(b.hasAttribute('data-measure-delete')){if(confirm('¿Eliminar esta medición?'))commit(null);return}
  const form=document.createElement('form');form.className='measureEdit';
@@ -5154,7 +5202,7 @@ function repeatTarget44(e){
  const a=e.sets[i-1],b=e.sets[i];
  if((a.type||'work')!==(b.type||'work')||b.reps!==''&&b.reps!=null)return null;
  if(b.load!==''&&b.load!=null&&Number(a.load)!==Number(b.load))return null;
- if(b.rpe||b.rir||b.notes)return null;
+ if([b.rpe,b.rir,b.notes].some(v=>v!=null&&v!==''))return null;
  return {i,a,b};
 }
 function updateRows44(card,feedback=false){
@@ -5236,15 +5284,18 @@ function autoRest44(set){
  if(editingSessionId||!data.autoRest44||String(set.rest)==='0'||!$('page-log').classList.contains('active'))return;
  restingSet=set;placeRestClock();startRest(+set.rest||120);persistDraft();
 }
+let clockRevision=0;
 function bindSet44(ev){
  const input=ev.target,f=input.dataset.field;if(!f)return;
  const i=+input.dataset.i,j=+input.dataset.j,set=draftExercises[i].sets[j];
  set[f]=input.value;
+ if(['notes','rir','rpe'].includes(f))updateRows44(input.closest('.exercise-card'),true);
  if(f==='load'||f==='reps'){
   updateRows44(input.closest('.exercise-card'),true);
   if(ev.type==='change'&&ready44(draftExercises[i],set)){
    // Let a tap finish on the intended control before opening the clock.
-   setTimeout(()=>{if(input.isConnected&&$('accountGate').hidden&&restingSet!==set)autoRest44(set)},140);
+   const revision=clockRevision;
+   setTimeout(()=>{if(revision===clockRevision&&input.isConnected&&$('accountGate').hidden&&restingSet!==set)autoRest44(set)},140);
   }
  }
 }
@@ -5274,7 +5325,7 @@ function followSet44(node,copy){
 }
 $('autoRest44').onclick=()=>{
  data.autoRest44=!data.autoRest44;
- saveData();
+ if(!saveData())return;
  $('autoRest44').setAttribute('aria-pressed',String(!!data.autoRest44));
  toast(data.autoRest44?'Descanso automático activado':'Descanso manual');
 };
@@ -5462,7 +5513,7 @@ if(canMove()){
  });
 }
 
-$('sessionDate').value=today();$('measureDate').value=today();$('sessionWeight').value=data.profile.weight??'';$('profileAge').value=data.profile.age;$('profileHeight').value=data.profile.height;updateAccountHeader();renderDashboard();renderProfile();renderLibrary();syncSplitCards();syncSessionContext();syncSessionSteps();showAccountGate('choose');if(storageReadFailed)alert('No se han podido leer los perfiles existentes. No se sobrescribirán. Recupera una copia JSON desde Perfil y medidas.');
+$('sessionDate').value=today();$('measureDate').value=today();$('sessionWeight').value=data.profile.weight??'';$('profileAge').value=data.profile.age;$('profileHeight').value=data.profile.height;updateAccountHeader();renderDashboard();renderProfile();renderLibrary();syncSplitCards();syncSessionContext();showAccountGate('choose');if(storageReadFailed)alert('No se han podido leer los perfiles existentes. No se sobrescribirán. Recupera una copia JSON desde Perfil y medidas.');
 </script>
 </body>
 </html>
