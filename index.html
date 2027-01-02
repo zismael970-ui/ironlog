@@ -843,7 +843,7 @@ body .mgWord{display:block;color:#f5fbf8;line-height:0}
   </section>
 
   <section class="page" id="page-history">
-    <div class="card" id="book45"><div id="cal45"><div class="mxApp"><div id="historyTop45"></div></div>
+    <div id="book45"><div id="cal45"><div class="mxApp"><div id="historyTop45"></div></div>
     <div id="filters45" hidden>
       <div class="searchrow" id="historyControls"><div class="field"><label for="historySearch">Buscar</label><input id="historySearch" placeholder="Ejercicio, máquina o nota..." /></div><div class="field" style="max-width:210px"><label for="historyFilter">División</label><select id="historyFilter"><option value="all">Todas</option><option value="push">Empuje</option><option value="pull">Tirón</option><option value="legs">Pierna</option><option value="full">Cuerpo completo</option><option value="other">Otro</option></select></div><div class="field"><label for="historyMonth">Mes</label><select id="historyMonth"><option value="">Todos</option></select></div></div><div class="filterActions"><small id="historyCount" role="status"></small><button type="button" class="btn ghost tiny" id="resetHistory">Limpiar</button><button class="btn ghost tiny" id="exportCsv" hidden>Exportar CSV</button></div>
     </div>
@@ -1203,7 +1203,7 @@ body .mgWord{display:block;color:#f5fbf8;line-height:0}
 <path d="M135 15L126 24C122 19 117 17 111 17C102 17 97 23 97 31S103 45 112 45C117 45 120 44 123 42V37H110V27H136V48C130 54 121 57 111 57C94 57 83 46 83 31C83 15 95 4 111 4C122 4 129 8 135 15Z"/>
 <path d="M137 18H151L160 41L168 18H182L165 59Q160 71 148 71Q141 71 136 68L140 58Q148 62 151 57L152 55Z"/>
 <path d="M185 56V18H198V23Q202 17 210 17Q218 17 222 24Q227 17 236 17Q250 17 250 32V56H237V35Q237 28 231 28Q225 28 225 35V56H212V35Q212 28 206 28Q198 28 198 36V56Z"/>
-</g></svg></strong><small>4.6</small></div></div>
+</g></svg></strong><small>4.6.1</small></div></div>
     <div id="accountView"></div>
   </div>
 </div>
@@ -1676,7 +1676,7 @@ body .page.active,body [data-performance-panel]:not([hidden]),body .just-added,b
 #mg45 .mxApp .mxHome>article .face{transition:background .22s}
 #page-dashboard #resumeHome,#page-dashboard .homeHistory{width:100%;margin:12px auto 0;max-width:860px;display:block}
 #page-dashboard #resumeHome[hidden]{display:none}
-#book45{background:none;box-shadow:none;border:none;padding:0;display:flex;flex-direction:column}
+#book45{min-width:0;display:flex;flex-direction:column}
 #filters45{background:#202623;padding:12px;border-radius:15px;margin-bottom:12px}
 #filters45[hidden],#historyList[hidden],#calendar45[hidden],#moreHistory[hidden]{display:none!important}
 #cal45 .month .dots45{display:flex;gap:3px;height:7px;align-items:center;justify-content:center}
@@ -1767,10 +1767,15 @@ body .page.active,body [data-performance-panel]:not([hidden]),body .just-added,b
  #page-log .logTools #sessionDate{width:100%}
  #page-log .logTools #draftStatus{grid-column:1/-1;grid-row:2}
 }
-#cal45 .mxApp .filterBar{gap:6px;flex-wrap:wrap}
-#cal45 .mxApp .filterBar button{min-height:44px}
-#cal45 .mxApp .filterBar .period{gap:2px}
-#cal45 .mxApp .filterBar .period button{padding-inline:10px}
+/* Historial · controles separados de la tarjeta del mes */
+#cal45 .mxApp .filterBar{gap:10px;flex-wrap:wrap}
+#cal45 .mxApp .filterBar .period{flex:1 1 176px;max-width:320px;display:grid;grid-template-columns:1.2fr 1fr;gap:3px;padding:3px;border-radius:15px;background:var(--panel);border:1px solid var(--edge)}
+#cal45 .mxApp .filterBar button{min-height:44px;font-size:14px;border-radius:11px}
+#cal45 .mxApp .filterBar .period button{padding:6px 4px;color:#c4d0c9}
+#cal45 .mxApp .filterBar .period button[aria-pressed=true]{color:var(--lime);background:#394731}
+#cal45 .mxApp .filterBar .ghost{min-height:52px;border-radius:15px;background:var(--panel);border-color:var(--edge)}
+#cal45 .mxApp .filterBar .ghost[aria-expanded=true]{border-color:var(--mint)}
+#cal45 .mxApp .historyGrid>.panel{border-color:#ffffff14;background:linear-gradient(135deg,#252f2b,#1d2421)}
 #cal45 .mxApp .filterBar .ghost[aria-pressed=true]{color:var(--mint)}
 #filters45{border:1px solid #394640}
 #filters45 .filterActions{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap}
@@ -1798,9 +1803,14 @@ body .page.active,body [data-performance-panel]:not([hidden]),body .just-added,b
 #cal45 .mxApp .stack>.mutedText,#book45 #historyList>.hint{display:block;text-align:center;padding:16px;line-height:1.5;font-size:14px;color:#becdc6}
 #cal45 .mxApp .histRow>svg{margin:0}
 #cal45 .mxApp .monthRecap .link{min-height:44px}
-#cal45 .mxApp .month button:disabled{opacity:.55}
+#cal45 .mxApp .month button:disabled{color:#8f9d96;opacity:1}
+@container app (max-width:356px){
+ #cal45 .mxApp .filterBar{gap:8px}
+ #cal45 .mxApp .filterBar button{font-size:13px;gap:4px}
+ #cal45 .mxApp .filterBar .ghost{padding-inline:9px}
+}
 @container app (max-width:330px){
- #cal45 .mxApp .filterBar .period button{padding-inline:6px}
+ #cal45 .mxApp .filterBar .period{grid-template-columns:1.15fr 1fr}
  #cal45 .mxApp .filterBar .period button svg{display:none}
  #cal45 .mxApp .panel{padding:10px 6px}
  #cal45 .mxApp .calTitle{margin-inline:4px}
@@ -6670,7 +6680,7 @@ group46('Ajustes y datos',[
  ['accounts','Gestionar perfiles','M14 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M3 20a7 6 0 0 1 14 0M19 7v6m-3-3h6'],
  ['copies','Copias y datos','M4 14v6h16v-6M12 3v12m-5-5 5 5 5-5']
 ]);
-more46.insertAdjacentHTML('beforeend','<small>MiGym 4.6</small>');
+more46.insertAdjacentHTML('beforeend','<small>MiGym 4.6.1</small>');
 const copy46=page46('copies'),backup46=document.querySelector('.backupActions');
 copy46.append(backup46.previousElementSibling,backup46);
 const measures46=page46('measures','<div class="card" id="latest46"></div><details class="card dis46" id="newMeasure46"><summary>＋ Registrar medición</summary></details><div id="past46" class="card"><h3>Historial de medidas</h3></div><button id="older46" class="btn ghost">Ver más</button>');
