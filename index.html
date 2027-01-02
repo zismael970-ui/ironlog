@@ -744,12 +744,12 @@ body .mgWord{display:block;color:#f5fbf8;line-height:0}
   </nav></div>
   <div><div class="navlabel">CONFIGURACIÓN</div><nav class="nav">
 
-    <button data-page="profile"><span class="ico">◎</span>Perfil y medidas</button>
+    <button data-page="profile"><span class="ico">◎</span>Mi perfil</button><button data-page="more"><span class="ico"></span>Más</button>
   </nav></div>
   <div class="sidebottom"><b>Tu registro, bajo tu control</b><p>Perfiles independientes en este navegador. Cambia de deportista desde la esquina superior derecha y exporta copias JSON.</p></div>
 </aside>
 <main class="main">
-  <header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="btn ghost mobilemenu" id="mobileMenu" aria-label="Abrir menú" aria-controls="sidebar" aria-expanded="false">☰</button><div><div class="eyebrow" id="eyebrow">MiGym</div><h1 class="pagetitle" id="pageTitle">Resumen</h1><small id="wakeDate" aria-live="polite"></small></div></div><div class="topright"><div class="pill" id="todayPill">● PERFIL LOCAL</div><button class="btn ghost profile-switch" id="profileSwitch" title="Cambiar de perfil"><span class="avatar" id="headerAvatar">IS</span><span class="profile-text"><strong id="headerName">Ismael</strong><small id="profileCount">1 perfil guardado</small></span><span aria-hidden="true">⌄</span></button></div></header>
+  <header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="btn ghost mobilemenu" id="mobileMenu" aria-label="Abrir menú" aria-controls="sidebar" aria-expanded="false">☰</button><div><div class="eyebrow" id="eyebrow">MiGym</div><h1 class="pagetitle" id="pageTitle">Resumen</h1><span class="date46"><label><span id="wakeDate" aria-live="polite"></span>⌄<input type="date" id="day46" aria-label="Fecha de bienestar"></label><button id="today46">Hoy</button></span></div></div><div class="topright"><div class="pill" id="todayPill">● PERFIL LOCAL</div><button class="btn ghost profile-switch" id="profileSwitch" title="Cambiar de perfil"><span class="avatar" id="headerAvatar">IS</span><span class="profile-text"><strong id="headerName">Ismael</strong><small id="profileCount">1 perfil guardado</small></span><span aria-hidden="true">⌄</span></button></div></header>
 
   <section class="page active" id="page-dashboard">
 <div id="mg45"><div class="mxApp"><div id="home45"></div></div></div>
@@ -789,7 +789,7 @@ body .mgWord{display:block;color:#f5fbf8;line-height:0}
 
 
 
-<button class="btn primary" id="resumeHome" data-go="log" hidden>Continuar sesión</button><button class="btn ghost homeHistory" onclick="go('history')">Ver historial →</button>
+<button id="resumeHome" data-go="log" hidden>Continuar sesión</button>
   </section>
 
   <section class="page" id="page-log">
@@ -837,7 +837,7 @@ body .mgWord{display:block;color:#f5fbf8;line-height:0}
       <div class="field context-notes"><label>Notas de la sesión</label><textarea id="sessionNotes" placeholder="Sensaciones, cambios de técnica, molestias, incidencias, duración..."></textarea></div></details>
     </div>
     
-    <div id="plan45" hidden><div><span id="planName45"></span><span id="planCount45"></span></div><progress aria-label="Series completadas" max="1" value="0"></progress></div><div class="exercisebuilder" id="exerciseBuilder"></div><div class="logCommit"><button class="btn" id="addExercise">＋ Añadir ejercicio</button><button class="btn primary" id="saveSession">Guardar sesión ✓</button></div><div id="quickExercises"></div><button class="btn" id="manageEquipment" data-go="library">Equipamiento y ajustes</button>
+    <div class="exercisebuilder" id="exerciseBuilder"></div><div class="logCommit"><button class="btn" id="addExercise">＋ Añadir ejercicio</button><button class="btn primary" id="saveSession">Guardar sesión ✓</button></div><div id="quickExercises"></div><button class="btn" id="manageEquipment" data-go="library">Equipamiento y ajustes</button>
 
     <button class="btn ghost" id="clearSession" hidden>Descartar borrador</button>
   </section>
@@ -845,7 +845,7 @@ body .mgWord{display:block;color:#f5fbf8;line-height:0}
   <section class="page" id="page-history">
     <div class="card" id="book45"><div id="cal45"><div class="mxApp"><div id="historyTop45"></div></div>
     <div id="filters45" hidden>
-      <div class="searchrow" id="historyControls"><div class="field"><label for="historySearch">Buscar</label><input id="historySearch" placeholder="Ejercicio, máquina o nota..." /></div><div class="field" style="max-width:210px"><label for="historyFilter">División</label><select id="historyFilter"><option value="all">Todas</option><option value="push">Empuje</option><option value="pull">Tirón</option><option value="legs">Pierna</option><option value="full">Cuerpo completo</option><option value="other">Otro</option></select></div><div class="field"><label for="historyMonth">Mes</label><select id="historyMonth"><option value="">Todos</option></select></div></div><div class="filterActions"><small id="historyCount" role="status"></small><button type="button" class="btn ghost tiny" id="resetHistory">Limpiar</button><button class="btn ghost tiny" id="exportCsv">Exportar CSV</button></div>
+      <div class="searchrow" id="historyControls"><div class="field"><label for="historySearch">Buscar</label><input id="historySearch" placeholder="Ejercicio, máquina o nota..." /></div><div class="field" style="max-width:210px"><label for="historyFilter">División</label><select id="historyFilter"><option value="all">Todas</option><option value="push">Empuje</option><option value="pull">Tirón</option><option value="legs">Pierna</option><option value="full">Cuerpo completo</option><option value="other">Otro</option></select></div><div class="field"><label for="historyMonth">Mes</label><select id="historyMonth"><option value="">Todos</option></select></div></div><div class="filterActions"><small id="historyCount" role="status"></small><button type="button" class="btn ghost tiny" id="resetHistory">Limpiar</button><button class="btn ghost tiny" id="exportCsv" hidden>Exportar CSV</button></div>
     </div>
       <div class="mxApp"><div id="calendar45" hidden></div></div></div>
       <div class="list" id="historyList"><div class="empty">Aún no hay sesiones guardadas.</div></div><button hidden class="btn ghost" id="moreHistory">Ver más sesiones</button>
@@ -870,13 +870,13 @@ body .mgWord{display:block;color:#f5fbf8;line-height:0}
       <div class="chart-card-head"><div><div class="eyebrow">DIMENSIÓN CORPORAL</div><h2 style="margin-top:5px">Evolución antropométrica</h2><p>Peso, perímetros y porcentaje graso registrados a lo largo del tiempo.</p></div><div class="field" style="min-width:180px"><label>Medida a visualizar</label><select id="bodyMetric"><option value="peso">Peso corporal</option><option value="grasa">Grasa corporal</option><option value="cintura">Cintura</option><option value="pecho">Pecho</option><option value="cuello">Cuello</option><option value="brazo">Brazo</option><option value="muslo">Muslo</option><option value="gemelo">Gemelo</option></select></div></div>
       <div class="chartbox"><canvas id="bodyChart"></canvas></div>
       <div class="chart-kpis"><div class="analytics-mini"><div class="statlabel">Primer registro</div><div class="statvalue" id="bodyFirst">—</div><div class="statnote" id="bodyFirstDate">—</div></div><div class="analytics-mini"><div class="statlabel">Último registro</div><div class="statvalue" id="bodyLast">—</div><div class="statnote" id="bodyLastDate">—</div></div><div class="analytics-mini"><div class="statlabel">Cambio total</div><div class="statvalue" id="bodyDelta">—</div><div class="statnote" id="bodyDeltaNote">Desde el primer dato</div></div></div>
-      <p class="chart-empty-note" id="bodyChartNote">Introduce medidas fechadas desde Perfil y medidas. No se interpolan datos ni se inventan valores.</p>
+      <p class="chart-empty-note" id="bodyChartNote">Introduce medidas fechadas desde Medidas corporales. No se interpolan datos ni se inventan valores.</p>
     </div>
 
 </div><div data-performance-panel="analysis" hidden><div id="trainingAnalysis"></div></div>
 <div data-performance-panel="level"><div class="card analytics-section" id="unifiedPerformance">
-<div class="trendFilters"><select id="unifiedRegion" aria-label="Región"><option>Global</option><option>Empuje</option><option>Tirón</option><option>Pierna</option><option>Otros</option></select><select aria-label="Músculo" id="unifiedTarget"></select><select aria-label="Ejercicio y equipo" id="unifiedExercise"></select></div>
-<div class="levelHead"><div><small>Desde el inicio</small><strong id="unifiedValue">—</strong></div><div><small id="levelHint"></small><strong id="stepValue"></strong></div></div>
+<details class="dis46"><summary id="scope46">Filtros</summary><div class="trendFilters"><select id="unifiedRegion" aria-label="Región"><option>Global</option><option>Empuje</option><option>Tirón</option><option>Pierna</option><option>Otros</option></select><select aria-label="Músculo" id="unifiedTarget"></select><select aria-label="Ejercicio y equipo" id="unifiedExercise"></select></div></details>
+<div class="levelHead"><div><small>Desde el inicio</small><strong id="unifiedValue">—</strong></div><div><small>Tramo visible</small><strong id="change46">—</strong></div><div><small id="levelHint"></small><strong id="stepValue"></strong></div></div>
 <div id="unifiedChartWrap"><canvas id="unifiedChart" tabindex="0" aria-label="Evolución por sesión. Usa las flechas para consultar puntos."></canvas></div>
 <div id="periods" class="segments"><button data-months="1">1 mes</button><button data-months="3">3 meses</button><button data-months="6">6 meses</button><button data-months="12">1 año</button><button data-months="0">Todo</button></div>
 <div id="progressKey" class="key4"><span>Evolución</span><span id="trendKeyLine">Tendencia</span><small id="windowDates"></small></div>
@@ -1203,7 +1203,7 @@ body .mgWord{display:block;color:#f5fbf8;line-height:0}
 <path d="M135 15L126 24C122 19 117 17 111 17C102 17 97 23 97 31S103 45 112 45C117 45 120 44 123 42V37H110V27H136V48C130 54 121 57 111 57C94 57 83 46 83 31C83 15 95 4 111 4C122 4 129 8 135 15Z"/>
 <path d="M137 18H151L160 41L168 18H182L165 59Q160 71 148 71Q141 71 136 68L140 58Q148 62 151 57L152 55Z"/>
 <path d="M185 56V18H198V23Q202 17 210 17Q218 17 222 24Q227 17 236 17Q250 17 250 32V56H237V35Q237 28 231 28Q225 28 225 35V56H212V35Q212 28 206 28Q198 28 198 36V56Z"/>
-</g></svg></strong><small>4.5.1</small></div></div>
+</g></svg></strong><small>4.6</small></div></div>
     <div id="accountView"></div>
   </div>
 </div>
@@ -1678,7 +1678,7 @@ body .page.active,body [data-performance-panel]:not([hidden]),body .just-added,b
 #page-dashboard #resumeHome[hidden]{display:none}
 #book45{background:none;box-shadow:none;border:none;padding:0;display:flex;flex-direction:column}
 #filters45{background:#202623;padding:12px;border-radius:15px;margin-bottom:12px}
-#filters45[hidden],#historyList[hidden],#calendar45[hidden],#moreHistory[hidden],#plan45[hidden]{display:none!important}
+#filters45[hidden],#historyList[hidden],#calendar45[hidden],#moreHistory[hidden]{display:none!important}
 #cal45 .month .dots45{display:flex;gap:3px;height:7px;align-items:center;justify-content:center}
 #cal45 .mxApp .month button[aria-pressed=true] .dot{background:#1b280b}
 #cal45 .mxApp .month button{padding:0;box-shadow:none}
@@ -1702,12 +1702,7 @@ body .page.active,body [data-performance-panel]:not([hidden]),body .just-added,b
 #timerOptions45 form{display:grid;gap:14px}
 #timerOptions45 label:has(input[type=checkbox]){display:flex;align-items:center;gap:10px}
 #timerOptions45 input[type=checkbox]{width:21px;height:21px;accent-color:var(--lime)}
-#plan45{padding:2px 3px 12px}
-#plan45>div{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:600}
-#plan45 #planCount45{color:#c6d9ce;font-weight:500;font-variant-numeric:tabular-nums}
-#plan45 progress{display:block;width:100%;height:5px;border:none;border-radius:8px;overflow:hidden;background:#374138;margin-top:9px;accent-color:var(--lime)}
-#plan45 progress::-webkit-progress-bar{background:#374138}
-#plan45 progress::-webkit-progress-value{background:var(--lime);border-radius:6px;transition:width .34s}
+
 #page-log .exercise-card.current45{background:linear-gradient(145deg,#213632,#1e2723 50%);border-color:#508579}
 #page-log .gymRow button[data-options]{padding:0 1px;display:flex;align-items:center;justify-content:center;gap:2px;line-height:1;font-size:14px;font-weight:650;white-space:nowrap;font-variant-numeric:tabular-nums}
 #page-log .gymRow button[data-options]::after{margin:0;font:700 12px/1 system-ui}
@@ -1877,6 +1872,146 @@ body .page.active,body [data-performance-panel]:not([hidden]),body .just-added,b
  #mg45 .mxHome .week .icoBox{display:none}
 }
 
+/* MiGym 4.6 */
+#page-history #exportCsv,#mg45[hidden],#mg45 .last[hidden],#sessionFields46[hidden],#session46[hidden],#start46[hidden],#prefsForm46 label[hidden],#next46[hidden],#older46[hidden]{display:none!important}
+#dock button{white-space:nowrap;overflow-wrap:normal}
+#page-more,#page-prefs,#page-measures,#page-profile,#page-copies{max-width:740px;margin:auto}
+#page-profile .profilelayout{grid-template-columns:1fr}
+.group46{margin:0 0 22px}
+.group46 h3,.over46{letter-spacing:.1em;text-transform:uppercase;font-size:12px;color:#aabbb3;margin:0 0 9px 5px}
+.group46 button,.options46 button,.options46 label,#prefsForm46 label{display:flex;align-items:center;gap:14px;min-height:58px;width:100%;padding:12px 16px;border:0;border-bottom:1px solid #ffffff0f;color:#f1f7f1;background:#202723;text-align:left;font-size:16px;font-weight:550;border-radius:0}
+.group46 svg{color:#7eead4;width:22px;height:22px}
+.group46 button span{margin-left:auto;color:#afbbb5;font-size:22px}
+.group46 button:first-of-type,.options46 button:first-child{border-radius:18px 18px 0 0}
+.group46 button:last-child,.options46 button:last-child{border-radius:0 0 18px 18px;border:0}
+.group46 button:active,.options46 button:active,.machine46 button:active{background:#37453d}
+#page-more>small{color:#9aa8a0;display:block;text-align:center}
+.options46 label select,#prefsForm46 input{width:85px;margin-left:auto}
+.options46 button:last-child{color:#ffa6a1}
+#prefsForm46 input[type=checkbox]{width:24px;height:24px;accent-color:#cafa69}
+#prefsForm46 label{padding-inline:0;background:transparent}
+#prefsForm46 .btn,#older46,#next46,#browse46{margin-top:16px;width:100%}
+#page-dashboard #resumeHome,#page-log #session46{display:grid;position:relative;gap:8px;color:#f5fbf6;background:linear-gradient(125deg,#20382e,#202924);border:1px solid #4d6753;border-radius:21px;padding:18px;text-align:left;white-space:normal;width:100%;margin:0 auto 13px;box-shadow:none}
+#page-dashboard #resumeHome{max-width:860px}
+#page-dashboard #resumeHome[hidden]{display:none}
+#resumeHome .over46{color:#83ead1;margin:0}
+.title46{display:flex;align-items:center;justify-content:space-between;font-size:24px;gap:4px;flex-wrap:wrap}
+.title46 b{background:#cefa76;color:#152115;padding:12px 16px;border-radius:16px;font-size:15px}
+.info46,#count46{font-weight:500;font-size:14px;color:#c5d5cb}
+:is(#resumeHome,#session46) progress{width:100%;height:5px;border:0;border-radius:6px;overflow:hidden;background:#44564c;accent-color:#cafa74;margin-top:3px}
+:is(#resumeHome,#session46) progress::-webkit-progress-bar{background:#44564c}
+:is(#resumeHome,#session46) progress::-webkit-progress-value{background:#cafa74;border-radius:6px}
+#mg45 .mxHome .week .face{min-height:0;padding:16px 16px 10px}
+#mg45 .week .days{padding:0 14px 14px}
+#mg45 .days button.dayChip{border:0;background:transparent;padding:0;min-width:0;opacity:1}
+#mg45 .days button.dayChip>span{min-height:42px}
+#mg45 .hasDraft46 .week{grid-column:1/-1}
+#start46{display:grid;gap:10px;max-width:550px;margin:auto}
+#page-log #session46{gap:6px;padding:14px 16px;border-radius:18px;background:#202924;border-color:#37443c}
+#sessionName46{font-size:18px;font-weight:680}
+#session46:after{content:'⌄';position:absolute;right:17px;top:17px;color:#8ce5ce;font-size:20px}
+#session46[aria-expanded=true]:after{transform:rotate(180deg)}
+#page-log .exercise-card-head{display:grid;grid-template-columns:minmax(0,1fr) 44px 44px;align-items:start;gap:0 2px!important}
+#page-log .exercise-card-head>div{display:block;grid-column:1;min-width:0}
+#page-log .exercise-card-head :is(.removeExercise,.orderLabel){display:none!important}
+#page-log .exercise-card-head .editEquipment{display:block;text-align:left;line-height:1.35;padding:0;overflow-wrap:anywhere;min-height:44px;font-size:12px}
+#page-log .exercise-card-head .past46,#page-log .exercise-card-head .menu46{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;padding:0;background:#ffffff08;color:#b8d7ce;border:none;font-weight:650}
+#page-log .gymRow button[data-prev]:enabled{background:#78e8d212;box-shadow:inset 0 0 0 1px #78e8d230;border-radius:10px;color:#85e7d2}
+#page-log .toggleExercise{flex-wrap:wrap;min-height:44px}
+.bars46{display:flex;gap:8px;align-items:end;margin:12px 0 24px}
+.bars46 span{flex:1;text-align:center;font-size:13px;color:#c1d9d2}
+.bars46 i{display:block;background:#7adde0;border-radius:5px;margin-top:5px}
+.bars46 span:last-child i{background:#c9f97a}
+.pastRow46,.match46{display:block;color:#a4efd9;margin:8px 0 0;line-height:1.6;font-size:14px;overflow-wrap:anywhere;white-space:normal}
+.pastRow46{padding:10px 0;border-top:1px solid #ffffff16;margin-bottom:8px}
+.pastRow46 b,.match46 b{display:block;color:#edf4ef;font-size:14px}
+#modalContent details.history45{display:block}
+#modalContent details.history45 summary{color:#eaf1ed;min-height:44px;font-weight:500;overflow-wrap:anywhere}
+#modalContent details.history45 summary::marker,.dis46 summary::marker{color:#85e7d2}
+.dis46 summary{min-height:44px;color:#e1ece6;font-size:15px;overflow-wrap:anywhere}
+#unifiedPerformance .levelHead{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:4px;align-items:start}
+#unifiedPerformance .levelHead>div:nth-child(2){text-align:center}
+#unifiedPerformance .levelHead small{font-size:clamp(11px,3vw,13px)}
+#unifiedPerformance .levelHead strong{font-size:clamp(16px,4.7vw,23px);line-height:1.25}
+#change46{color:#87ead4}
+#statsCards .stats-card:has(.rail46){grid-column:1/-1;order:2}
+.rail46{display:flex;gap:3px;border-radius:6px;overflow:hidden;margin:12px 0;height:10px}
+.legend46{display:flex;flex-wrap:wrap;gap:10px 16px;font-size:14px}
+.legend46 span:before{display:inline-block;content:'';background:var(--key);height:8px;width:8px;border-radius:50%;margin-right:5px}
+#tabs46,.machine46,.metric46{display:grid;align-items:center;gap:6px;grid-template-columns:minmax(0,1fr) auto auto}
+#tabs46{grid-template-columns:1.2fr 1fr 1fr;margin:12px 0;gap:3px}
+#tabs46 button,.machine46 button{min-height:44px;padding:6px;border-radius:12px;background:#ffffff08;border:0;color:#d9e3dc;font-size:14px;font-weight:600}
+#tabs46 button[aria-pressed=true]{color:#ccf874;background:#394731}
+#page-library .searchrow,#machineGrid{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+#filters46 .field{margin-bottom:10px;max-width:none!important}
+.machine46,.metric46{padding:10px 0;border-top:1px solid #ffffff14}
+.machine46 button.infoMachine46{text-align:left;padding:0;background:transparent;overflow-wrap:anywhere;font-size:15px}
+.machine46 small,.metric46 span small{display:block;color:#acbdb4;line-height:1.45;font-size:13px;margin-top:4px;font-weight:400}
+.machine46 button.star46{font-size:24px;background:transparent;width:44px}
+.star46[aria-pressed=true]{color:#cafa79}
+.machine46 button.btn{padding:10px 14px;color:#8ee4d4}
+.machine46 button.danger{color:#f3a5a1;grid-column:3}
+.metric46>small{color:#9ce7d7;min-width:68px;text-align:right}
+#page-measures .card{margin-bottom:12px}
+#page-measures #newMeasure46{padding-block:8px}
+#page-measures #newMeasure46[open]{padding-bottom:18px}
+@media(max-width:760px){
+ #mg45 .mxHome.hasDraft46.pairedOpen .tile[data-open]{grid-row:2}
+ #page-history #historyControls{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ #historyControls .field:first-child{grid-column:1/-1}
+ #historyControls .field{min-width:0}
+ #page-log .exercise-card-head>div{display:contents}
+ #page-log .exercise-card-head h4{grid-area:1/1}
+ #page-log .exercise-card-head .editEquipment{grid-area:2/1/3/-1}
+ #page-log .exercise-card-head:has([aria-expanded=false]) .editEquipment{display:none}
+ #page-log .exercise-card-head .past46{grid-area:1/2}
+ #page-log .exercise-card-head .menu46{grid-area:1/3}
+ #page-library .sectionhead h2,#page-library .sectionhead p{display:none}
+ #page-library #addCustomMachine{width:100%}
+ #tabs46 button{padding:3px;font-size:clamp(12px,3.55vw,15px)}
+ #page-measures .workoutrow{display:block}
+ #page-measures .rowright{text-align:left;margin-top:8px}
+ #page-measures .measureActions{justify-content:flex-start}
+}
+@media(max-width:365px){
+ #mg45 .week .days{padding-inline:9px;gap:3px}
+ #mg45 .mxHome .week .face{padding-inline:11px}
+ #unifiedPerformance .levelHead{grid-template-columns:1fr 1fr}
+ #unifiedPerformance .levelHead>div:nth-child(2){text-align:right}
+ #unifiedPerformance .levelHead>div:last-child{margin:0;grid-column:1/-1;display:flex;align-items:center;gap:10px}
+ #unifiedPerformance .levelHead #levelHint{max-width:none;margin:0;text-align:left}
+}
+#page-dashboard #resumeHome{justify-items:stretch;grid-template-columns:1fr;cursor:pointer}
+#mg45 .week .days .dayChip{justify-items:stretch;text-align:center;min-height:60px}
+#mg45 .week .days button.dayChip{grid-template-columns:100%;width:100%;justify-content:stretch;justify-items:stretch}
+#mg45 .week .days button.dayChip>span{width:100%;max-width:none}
+#unifiedPerformance .levelHead:has(#change46:only-of-type):has([hidden]){grid-template-columns:1fr 1fr}
+#unifiedPerformance .levelHead #unifiedValue{font-size:clamp(22px,6vw,32px)}
+#unifiedPerformance .levelHead:has([hidden]) #unifiedValue{font-size:clamp(26px,8vw,40px)}
+#unifiedPerformance .levelHead #change46{font-size:clamp(16px,4.7vw,23px)}
+.date46{display:none}
+body:has(#page-wellness.active) .date46{display:inline-flex;gap:6px;align-items:center;margin-left:10px;vertical-align:middle}
+body:has(#page-wellness.active) .date46 #wakeDate{margin:0 6px 0 0;color:#b8ecde;font-size:14px}
+.date46 label,.date46 button{position:relative;display:inline-flex;align-items:center;min-height:44px;background:#1f2b25;border-radius:12px;padding:5px 10px;color:#a6e9d8;white-space:nowrap;border:none}
+.date46 label:focus-within{outline:2px solid #bcf6d8}
+.date46 input{position:absolute;inset:0;cursor:pointer;opacity:0;width:100%;min-width:0;height:100%}
+.date46 input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;margin:0}
+.date46 button:disabled{display:none}
+@media(max-width:760px){
+ #statsCards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #statsCards .stats-card:nth-last-child(1 of .stats-card:not(:has(.rail46))):nth-child(odd of .stats-card:not(:has(.rail46))){grid-column:1/-1}
+ #statsCards .statnote{color:#bac8c0}
+ #page-measures .workoutrow .subline,#latest46 .hint{font-size:13px;color:#bac8c0}
+}
+#start46 h2,#start46 p{margin:0 0 6px}
+#start46 .hint,#prefsForm46 .hint{color:#bdcdc5;line-height:1.55;font-size:14px}
+#prefsForm46 #seconds46{border-radius:12px;border:1px solid #53675c;text-align:center;padding:8px;min-height:44px}
+#prefsForm46 label{gap:8px}
+#prefsForm46 input[type=checkbox]{appearance:none;display:block;cursor:pointer;background:#455149;border:0;border-radius:20px;min-width:46px;width:46px;height:28px;min-height:28px;padding:4px}
+#prefsForm46 input[type=checkbox]:before{display:block;content:'';border-radius:50%;height:20px;width:20px;background:#fff}
+#prefsForm46 input[type=checkbox]:checked{background:#b4ed7e}
+#prefsForm46 input[type=checkbox]:checked:before{transform:translateX(18px);background:#193627}
+@media(prefers-reduced-motion:no-preference){#prefsForm46 input[type=checkbox]:before{transition:transform .16s ease}}
 </style>
 <script>
 // Motion is decorative. State changes never depend on an entry animation ending.
@@ -1949,7 +2084,7 @@ const motion44=(()=>{
  }
  for(const name of ['pointerdown','focusin','change'])document.addEventListener(name,settleControl,true);
  function sweep(node,dir){
-  play(node,[{opacity:.12,transform:'translateX('+dir*19+'px)'},{opacity:1,transform:'none'}],285);
+  play(node,[{opacity:.12,transform:'translateX('+dir*(innerWidth<=760?5:15)+'px)'},{opacity:1,transform:'none'}],285);
  }
  function stagger(nodes){
   if(!enabled())return;
@@ -1961,7 +2096,7 @@ const motion44=(()=>{
   const mask={maskImage:'linear-gradient(90deg,black 33.4%,rgba(0,0,0,.2) 61%)',maskSize:'300% 100%'};
   play(el,[{...mask,maskPosition:'100% 0'},{...mask,maskPosition:'0% 0'}],390,0,'draw');
  }
- const pages=['dashboard','wellness','log','progress','history','library','profile'];
+ const pages=['dashboard','history','log','progress','more','profile','measures','wellness','library','prefs','copies'];
  function page(before,key){
   const current=$('page-'+key);
   if(!before||before===current||!enabled()||!$('accountGate').hidden)return;
@@ -2103,7 +2238,7 @@ let activeProfileId=profileStore.accounts.some(a=>a.id===profileStore.activeId)?
 let data=normalizeData(profileStore.accounts.find(a=>a.id===activeProfileId)?.data||defaults);
 let draftExercises=[];let currentLoading='all';let editingSessionId=null;
 function persistProfileStore(){profileStore.activeId=activeProfileId;profileStore.version=2;try{if(storageReadFailed)throw Error('No se sobrescribirán datos que no se han podido leer. Recupera una copia JSON.');localStorage.setItem(PROFILE_STORAGE_KEY,JSON.stringify(profileStore));return true;}catch(e){console.error(e);toast('No se pudo guardar. Exporta una copia JSON antes de cerrar.');return false;}}
-function saveData(){historyText=new WeakMap();const account=profileStore.accounts.find(a=>a.id===activeProfileId);if(account){account.name=data.profile.name||account.name;account.data=structuredClone(data);return persistProfileStore();}return false;}
+function saveData(){cache46=null;historyText=new WeakMap();const account=profileStore.accounts.find(a=>a.id===activeProfileId);if(account){account.name=data.profile.name||account.name;account.data=structuredClone(data);return persistProfileStore();}return false;}
 function allMachines(){return [...M,...(data.customMachines||[])];}
 function machineById(id){return M.find(m=>m.id===id)||data.customMachines?.find(m=>m.id===id)||genericMachine(id)||{id,brand:'Equipo propio',line:'Personalizado',code:'—',name:'Equipo no disponible',group:'General',loading:'stack',certainty:'No identificado'}}
 function escapeHtml(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -2126,7 +2261,7 @@ function showAccountGate(mode='choose'){
     $('backToAccounts').onclick=()=>showAccountGate('choose');return;
   }
   const rows=profileStore.accounts.map(a=>'<div class="account-item"><button class="enterRow" data-enter-profile="'+a.id+'"><span class="avatar">'+escapeHtml(initials(a.name))+'</span><span class="account-meta"><strong>'+escapeHtml(a.name)+'</strong><small>'+(a.data?.sessions||[]).length+((a.data?.sessions||[]).length===1?' sesión':' sesiones')+'</small></span><span aria-hidden="true">›</span></button>'+(profileStore.accounts.length>1?'<button hidden class="btn danger" data-remove-profile="'+a.id+'">Eliminar '+escapeHtml(a.name)+'</button>':'')+'</div>').join('');
-  root.innerHTML='<div class="welcomeLabel">PERFILES EN ESTE DISPOSITIVO</div><h2>¿Quién entrena hoy?</h2><div class="account-list">'+rows+'</div><div class="account-actions"><button class="btn" id="createProfileButton">＋ Crear perfil</button>'+(profileStore.accounts.length>1?'<button class="btn" id="manageLocal" aria-expanded="false">Gestionar</button>':'')+'</div><p class="hint">Tus datos se guardan en este navegador. Puedes exportarlos en Perfil y medidas.</p>';
+  root.innerHTML='<div class="welcomeLabel">PERFILES EN ESTE DISPOSITIVO</div><h2>¿Quién entrena hoy?</h2><div class="account-list">'+rows+'</div><div class="account-actions"><button class="btn" id="createProfileButton">＋ Crear perfil</button>'+(profileStore.accounts.length>1?'<button class="btn" id="manageLocal" aria-expanded="false">Gestionar</button>':'')+'</div><p class="hint">Tus datos se guardan en este navegador. Puedes exportarlos en Medidas corporales.</p>';
   if($('manageLocal'))$('manageLocal').onclick=()=>{
    const open=$('manageLocal').getAttribute('aria-expanded')!=='true';
    $('manageLocal').setAttribute('aria-expanded',String(open));
@@ -2137,10 +2272,10 @@ function showAccountGate(mode='choose'){
   root.querySelectorAll('[data-enter-profile]').forEach(b=>b.onclick=()=>enterWithMotion(b));
   root.querySelectorAll('[data-remove-profile]').forEach(b=>b.onclick=()=>{const id=b.dataset.removeProfile;const acc=profileStore.accounts.find(a=>a.id===id);if(!acc||!confirm(`¿Eliminar el perfil de ${acc.name} y todos sus datos locales? Esta acción no se puede deshacer.`))return;profileStore.accounts=profileStore.accounts.filter(a=>a.id!==id);if(!profileStore.accounts.length){profileStore.accounts.push({id:uid(),name:'Nuevo deportista',createdAt:new Date().toISOString(),data:structuredClone(defaults)})}if(activeProfileId===id){activeProfileId=profileStore.accounts[0].id;data=normalizeData(profileStore.accounts[0].data);restoreDraft()}if(!persistProfileStore())return;try{localStorage.removeItem('ironlog_draft_v21_'+id)}catch(e){}showAccountGate('choose');updateAccountHeader();});
 }
-function activateProfile(id){if(persistDraft()===false){alert('No se pudo guardar el borrador. Exporta la sesión antes de cambiar de perfil.');return false;}const account=profileStore.accounts.find(a=>a.id===id);if(!account)return;activeProfileId=id;data=normalizeData(account.data);account.name=data.profile.name||account.name;if(!persistProfileStore())return false;$('accountGate').hidden=true;updateAccountHeader();$('sessionDate').value=today();$('measureDate').value=today();$('sessionWeight').value=data.profile.weight||'';clearMeasureForm();restoreDraft();renderDashboard();renderProfile();renderLibrary();go('dashboard');return true;}
+function activateProfile(id){if(persistDraft()===false){alert('No se pudo guardar el borrador. Exporta la sesión antes de cambiar de perfil.');return false;}const account=profileStore.accounts.find(a=>a.id===id);if(!account)return;activeProfileId=id;data=normalizeData(account.data);account.name=data.profile.name||account.name;if(!persistProfileStore())return false;$('accountGate').hidden=true;updateAccountHeader();$('sessionDate').value=today();$('measureDate').value=today();$('sessionWeight').value=data.profile.weight||'';clearMeasureForm();restoreDraft();reset46();renderProfile();go('dashboard');return true;}
 $('profileSwitch').onclick=()=>showAccountGate('choose');
 
-function go(page){updateDock(page);document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$('page-'+page).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));const names={dashboard:['MiGym','Inicio'],log:['REGISTRO DE SESIÓN','Registrar entrenamiento'],history:['TU HISTÓRICO','Historial'],progress:['TU PROGRESO','Rendimiento'],wellness:['MiGym','Bienestar'],library:['BASE DE EQUIPAMIENTO','Equipamiento'],profile:['DATOS DEL DEPORTISTA','Perfil y medidas']};$('eyebrow').textContent=names[page][0];$('pageTitle').textContent=names[page][1];closeSidebar();if(page==='dashboard')renderDashboard();syncDraftActions();if(page==='log'){refreshEmptyDate();recent44();syncSessionSteps();refreshPrevious()}if(page==='history'){historyText=new WeakMap();renderHistory()}if(page==='progress')renderProgress();if(page==='wellness')renderWellness(true);if(page==='library')renderLibrary();if(page==='profile')renderProfile();}
+function go(page){updateDock(page);document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$('page-'+page).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));const names={dashboard:['MiGym','Inicio'],log:['REGISTRO DE SESIÓN','Registrar entrenamiento'],history:['TU HISTÓRICO','Historial'],progress:['TU PROGRESO','Rendimiento'],wellness:['MiGym','Bienestar'],library:['BASE DE EQUIPAMIENTO','Equipamiento'],profile:['MiGym','Mi perfil'],more:['MiGym','Más'],measures:['MiGym','Medidas corporales'],prefs:['MiGym','Preferencias'],copies:['MiGym','Copias y datos']};$('eyebrow').textContent=names[page][0];$('pageTitle').textContent=names[page][1];closeSidebar();if(page==='dashboard')renderDashboard();else syncDraftActions();if(page==='log'){refreshEmptyDate();recent44();syncSessionSteps();refreshPrevious()}if(page==='history')renderHistory();if(page==='progress')renderProgress();if(page==='wellness')renderWellness(true);if(page==='library')renderLibrary();if(page==='profile')renderProfile();if(page==='measures')renderMeasures();if(page==='prefs')prefs46();}
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));function setSidebarOpen(open){
  const enabled=window.matchMedia('(max-width:760px)').matches;
  const active=Boolean(open&&enabled);
@@ -3415,7 +3550,7 @@ function openExerciseModal(machine=null,replacing=null){
 
 function updateDock(page){
  document.querySelectorAll('#dock button').forEach(b=>{
-  const active=b.dataset.dest===page||(b.dataset.dest==='more'&&!['dashboard','wellness','log','progress'].includes(page));
+  const active=b.dataset.dest===page||(b.dataset.dest==='more'&&!['dashboard','history','log','progress'].includes(page));
   if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')
  })
 }
@@ -3424,6 +3559,7 @@ function sessionSymbol(split){
  return '<span class="sessionSymbol '+key+'">'+document.querySelector('[data-fast-split="'+key+'"] svg').outerHTML+'</span>'
 }
 function syncSessionSteps(){
+ compact46();
  const chooser=$('sessionChooser'),has=!!draftExercises.length;
  if(chooser.dataset.hasRows!==String(has)){chooser.open=!has;chooser.dataset.hasRows=String(has)}
  const split=$('sessionSplit').value;
@@ -3505,7 +3641,7 @@ function renderHistory(){
   const key=s.date.slice(0,7),heading=key===month?'':'<h3 class="month">'+new Date(s.date+'T12:00:00').toLocaleDateString('es-ES',{month:'long',year:'numeric'})+'</h3>';
   month=key;
   const count=s.exercises.length,sets=s.exercises.reduce((n,e)=>n+e.sets.length,0);
-  return heading+'<button class="historyEntry" data-detail="'+escapeHtml(s.id)+'">'+sessionSymbol(s.split)+'<span><span class="histTitle"><strong>'+escapeHtml(splitName(s.split))+'</strong><time datetime="'+s.date+'">'+dateFmt(s.date)+'</time></span><small>'+count+' ejercicio'+(count===1?'':'s')+' · '+sets+' serie'+(sets===1?'':'s')+'</small></span><span aria-hidden="true">›</span></button>'
+  return heading+'<button class="historyEntry" data-detail="'+escapeHtml(s.id)+'">'+sessionSymbol(s.split)+'<span><span class="histTitle"><strong>'+escapeHtml(splitName(s.split))+'</strong><time datetime="'+s.date+'">'+dateFmt(s.date)+'</time></span><small>'+count+' ejercicio'+(count===1?'':'s')+' · '+sets+' serie'+(sets===1?'':'s')+'</small>'+match46(s,q)+'</span><span aria-hidden="true">›</span></button>'
  }).join('')||'<p class="hint">'+(data.sessions.length?'Sin sesiones para esta selección.':'Aún no hay sesiones guardadas.')+'</p>';
 $('moreHistory').hidden=sessions.length<=historyLimit;
  $('historyCount').textContent=(sessions.length>historyLimit?historyLimit+' de ':'')+sessions.length+(sessions.length===1?' sesión':' sesiones');
@@ -3604,7 +3740,7 @@ function bodySeries(metric){
  return [...days].sort(([a],[b])=>a.localeCompare(b)).map(([date,m])=>({date,value:Number(m.values[metric])}));
 }
 function drawTrend(canvas,points,unit,label,references=[]){const rect=canvas.getBoundingClientRect(),dpr=window.devicePixelRatio||1,w=Math.max(280,rect.width),h=Math.max(150,rect.height);canvas.width=w*dpr;canvas.height=h*dpr;const c=canvas.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,w,h);const pad={l:48,r:18,t:22,b:35};if(!points.length){c.fillStyle='#91a3c1';c.font='12px system-ui';c.textAlign='center';c.fillText(`Todavía no hay registros de ${label.toLowerCase()}`,w/2,h/2);return}const vals=points.map(p=>p.value).concat(references.map(r=>r.value));let min=Math.min(...vals),max=Math.max(...vals);if(min===max){const spread=Math.max(Math.abs(min)*.04,.8);min-=spread;max+=spread}const extra=(max-min)*.18;min-=extra;max+=extra;const x=i=>pad.l+(points.length===1?(w-pad.l-pad.r)/2:i*(w-pad.l-pad.r)/(points.length-1));const y=v=>pad.t+(max-v)*(h-pad.t-pad.b)/(max-min);c.strokeStyle='#54625a';c.lineWidth=1;c.font='10px system-ui';c.fillStyle='#91a4c4';for(let k=0;k<4;k++){const val=min+(max-min)*k/3,yy=y(val);c.beginPath();c.moveTo(pad.l,yy);c.lineTo(w-pad.r,yy);c.stroke();c.textAlign='right';c.fillText(`${fmt(val)} ${unit}`,pad.l-7,yy+3)}references.forEach(ref=>{const yy=y(ref.value);c.save();c.strokeStyle=ref.color||'#aabbd5';c.lineWidth=1.4;c.setLineDash([6,5]);c.beginPath();c.moveTo(pad.l,yy);c.lineTo(w-pad.r,yy);c.stroke();c.setLineDash([]);c.font='10px system-ui';c.textAlign='right';c.fillStyle=ref.color||'#aabbd5';if(canvas.id!=="wellnessChart")c.fillText(ref.label,w-pad.r-3,yy-5);c.restore()});if(points.length>1){c.strokeStyle='#5ed7cb';c.lineWidth=2.8;c.beginPath();points.forEach((p,i)=>i?c.lineTo(x(i),y(p.value)):c.moveTo(x(i),y(p.value)));c.stroke()}points.forEach((p,i)=>{c.beginPath();c.arc(x(i),y(p.value),4,0,Math.PI*2);c.fillStyle='#75e6df';c.fill()});drawDates(c,points,x,w,h);}
-function renderBodyProgress(){const key=$('bodyMetric').value,meta=BODY_METRICS[key],series=bodySeries(key);drawTrend($('bodyChart'),series,meta.unit,meta.label);const f=series[0],l=series[series.length-1],v=x=>x?`${fmt(x.value)} ${meta.unit}`:'—';$('bodyFirst').textContent=v(f);$('bodyLast').textContent=v(l);$('bodyFirstDate').textContent=f?dateFmt(f.date):'—';$('bodyLastDate').textContent=l?dateFmt(l.date):'—';if(f&&l&&series.length>1){const d=l.value-f.value;$('bodyDelta').textContent=`${d>0?'+':''}${fmt(d)} ${meta.unit}`;$('bodyDelta').style.color=d>0?'var(--cyan)':d<0?'var(--orange)':'var(--text)';$('bodyDeltaNote').textContent=`${series.length} registros · ${dateFmt(f.date)} → ${dateFmt(l.date)}`;}else{$('bodyDelta').textContent='—';$('bodyDelta').style.color='var(--text)';$('bodyDeltaNote').textContent='Necesitas al menos dos registros'}$('bodyChartNote').textContent=series.length?`${series.length} registros. Se muestran únicamente mediciones introducidas; en peso se incluyen también los pesos corporales anotados en las sesiones.`:`Aún no hay datos de ${meta.label.toLowerCase()}. Añádelos en Perfil y medidas.`;}
+function renderBodyProgress(){const key=$('bodyMetric').value,meta=BODY_METRICS[key],series=bodySeries(key);drawTrend($('bodyChart'),series,meta.unit,meta.label);const f=series[0],l=series[series.length-1],v=x=>x?`${fmt(x.value)} ${meta.unit}`:'—';$('bodyFirst').textContent=v(f);$('bodyLast').textContent=v(l);$('bodyFirstDate').textContent=f?dateFmt(f.date):'—';$('bodyLastDate').textContent=l?dateFmt(l.date):'—';if(f&&l&&series.length>1){const d=l.value-f.value;$('bodyDelta').textContent=`${d>0?'+':''}${fmt(d)} ${meta.unit}`;$('bodyDelta').style.color=d>0?'var(--cyan)':d<0?'var(--orange)':'var(--text)';$('bodyDeltaNote').textContent=`${series.length} registros · ${dateFmt(f.date)} → ${dateFmt(l.date)}`;}else{$('bodyDelta').textContent='—';$('bodyDelta').style.color='var(--text)';$('bodyDeltaNote').textContent='Necesitas al menos dos registros'}$('bodyChartNote').textContent=series.length?`${series.length} registros. Se muestran únicamente mediciones introducidas; en peso se incluyen también los pesos corporales anotados en las sesiones.`:`Aún no hay datos de ${meta.label.toLowerCase()}. Añádelos en Medidas corporales.`;}
 function effectiveSets(s){return (s.exercises||[]).reduce((a,e)=>a+(e.sets||[]).filter(x=>(x.type||'work')!=='warmup').length,0)}
 function weekKey(d){const x=new Date(d+'T12:00:00');const day=(x.getDay()+6)%7;x.setDate(x.getDate()-day);return localDate(x)}
 function drawWeeklyBars(canvas,points){
@@ -4026,6 +4162,7 @@ function renderUnifiedPerformance(history){
  for(const [id,r] of choices)choices.set(id,exerciseLabel(r));
  selectChoices($('unifiedExercise'),[['','Todos los ejercicios'],...[...choices].sort((a,b)=>a[1].localeCompare(b[1]))]);
  const key=$('unifiedExercise').value;
+ $('scope46').textContent=[$('unifiedRegion').value,target==='General'?'':target,choices.get(key)||''].filter(Boolean).join(' · ')+'  ·  Filtros';
  if(key)for(const p of filtered)p.rows=p.rows.filter(r=>r.key===key);
  trend.observations=filtered.filter(p=>p.rows.length);
  trend.points=evolution(trend.observations);
@@ -4054,6 +4191,9 @@ function paintTrend(){
 const infoKey=[selected,start,size].join('/');
  if(!p||trend.summaryPoint!==p||trend.infoKey!==infoKey){
   trend.summaryPoint=p;trend.infoKey=infoKey;
+  const startValue=visible[0]?.value;
+  $('change46').parentElement.hidden=!p||visible.length===points.length;
+  $('change46').textContent=visible.length>1&&startValue>-100?progressPercent(100*(visible.at(-1).value-startValue)/(100+startValue)):'—';
   $('unifiedValue').textContent=p?progressPercent(p.value):'—';
   $('pointLink').hidden=$('unifiedChartWrap').hidden=$('progressKey').hidden=!p;
   $('windowDates').textContent=$('pointNote').textContent=$('stepValue').textContent='';
@@ -4062,9 +4202,9 @@ const infoKey=[selected,start,size].join('/');
    $('levelHint').textContent=trend.observations?.length?'Repite un ejercicio para comparar':'Sin sesiones para este filtro';
    return;
   }
-  $('levelHint').textContent=index===0?'Primera comparación':'Vs. punto anterior';
+  $('levelHint').textContent=index===0?'Primer cambio':selected==null&&index===points.length-1?'Último cambio':'Vs. anterior';
   $('trendKeyLine').hidden=points.length<2;
-  $('stepValue').textContent=index===0?'':progressPercent(p.change);
+  $('stepValue').textContent=progressPercent(p.change);
   $('stepValue').dataset.sign=+p.change.toFixed(2)>0?'up':+p.change.toFixed(2)<0?'down':'flat';
   $('pointLink').textContent=dateFmt(p.session.date)+' · '+splitName(p.session.split)+' ›';
   $('pointLink').onclick=()=>showSession(p.session.id);
@@ -4596,7 +4736,8 @@ function render(){
 
 
 
- $('wakeDate').textContent=(selected===today()?'Hoy · ':'')+short(selected);
+ $('day46').value=selected;$('day46').max=today();$('today46').disabled=selected===today();
+ $('wakeDate').textContent=(selected===today()?'Hoy · ':'')+short(selected)+(selected.slice(0,4)!==today().slice(0,4)?' '+selected.slice(0,4):'');
  chart(true);
 }
 const seriesFields=['sleep','quality','energy'];
@@ -4712,6 +4853,12 @@ const scrollDays=chartPan({
 });
 let drag=null,suppress=0;
 function stopMotion(){scrollDays.cancel();drag=null}
+$('day46').onclick=ev=>{try{if(ev.currentTarget.showPicker){ev.currentTarget.showPicker();ev.preventDefault()}}catch{}};
+$('day46').onchange=()=>{
+ const d=$('day46').value;
+ if(validDate(d)&&d<=today()){rightDay=Math.max(dayNumber('0001-01-07'),dayNumber(d));chooseDate(d)}else $('day46').value=selected
+};
+$('today46').onclick=()=>{end=today();rightDay=dayNumber(end);chooseDate(end)};
 function chooseDate(date){
  stopMotion();
  selected=date;
@@ -5070,12 +5217,12 @@ function exerciseFindings(history){
   if(sameLoad&&diff){
    tag=(diff>0?'Más ':'Menos ')+(r.unit==='rep'?'repeticiones':r.unit);
    value=(diff>0?'+':'')+diff+' '+r.unit;summary=reps(previous.sets)+' → '+reps(r.sets);
-  }else if(b.reps===a.reps&&b.load!==a.load){
+  }else if(b.reps===a.reps&&fmt(b.load)!==fmt(a.load)){
    tag=b.load>a.load?'Más carga':'Menor carga';summary=fmt(a.load)+' → '+fmt(b.load)+' kg efectivos';
   }
   const preceding=series.slice(-8,-1).map(x=>x.delta).filter(Number.isFinite);
   const unusual=preceding.length>=4&&Math.abs(r.delta-middle(preceding))>Math.max(.12,3*middle(preceding.map(v=>Math.abs(v-middle(preceding)))));
-  if(flat){tag='Estable · cuatro sesiones';priority=30}
+  if(flat){tag='Últimas cuatro sesiones';if(value===signedChange(change))value='Estable';priority=30}
   else if(repeatDrop){tag='Dos descensos seguidos';priority=100}
   else if(unusual){tag=change<0?'Bajada inusual':'Subida inusual';priority=89}
   else if(sustained){tag='Tres mejoras seguidas';priority=86}
@@ -5086,7 +5233,7 @@ function exerciseFindings(history){
   const common=Math.min(previous.sets.length,r.sets.length);
   const bars=[previous.sets,r.sets].map(sets=>sets.slice(0,common).map(t=>t.value));
   cards.push({title:titleFor(r.exercise),tag,value,summary,bars,priority:priority-(end-dayNumber(r.session.date))*.8,
-   tone:change<0?'down':flat?'flat':'up',detail:[exerciseLabel(r),describe(previous.sets),describe(r.sets),...(r.retained?['Se conservan las últimas marcas de las series omitidas.']:[])],sessions:[previous.session,r.session]});
+   tone:flat?'flat':change<0?'down':'up',detail:[exerciseLabel(r),describe(previous.sets),describe(r.sets),...(r.retained?['Se conservan las últimas marcas de las series omitidas.']:[])],sessions:[previous.session,r.session]});
  }
  return cards;
 }
@@ -5096,12 +5243,12 @@ function renderTrainingAnalysis(history){
  root.replaceChildren();
  if(!items.length){root.textContent='Repite ejercicios para comparar tus sesiones.';return}
  const more=document.createElement('details'),toggle=document.createElement('summary');
- toggle.textContent='Ver más ('+(items.length-4)+')';more.append(toggle);
+ toggle.textContent='Ver más ('+(items.length-3)+')';more.append(toggle);
  items.forEach((item,i)=>{
   const box=document.createElement('details'),head=document.createElement('summary');
   box.className='finding '+item.tone;
   const add=(parent,tag,text)=>{const node=document.createElement(tag);node.textContent=text;parent.append(node);return node};
-  add(head,'small',item.tag);add(head,'strong',item.title);add(head,'b',item.value);
+  add(head,'small',item.tag);add(head,'strong',item.title);add(head,'b',/^[+−-]?0([.,]0+)?\s*%$/.test(item.value)?'Estable':item.value);
   if(item.summary)add(head,'span',item.summary);
   if(item.bars){
    const graph=add(head,'span','');
@@ -5121,9 +5268,9 @@ function renderTrainingAnalysis(history){
    if(s){const button=add(box,'button',shortDate(s.date)+' ›');button.className='btn';button.onclick=()=>showSession(s.id)}
    add(box,'p',line);
   }
-  (i<4?root:more).append(box);
+  (i<3?root:more).append(box);
  });
- if(items.length>4)root.append(more);
+ if(items.length>3)root.append(more);
 }
 
 function drawVisibleStats(){
@@ -5132,7 +5279,7 @@ function drawVisibleStats(){
 }
 function renderProgress(){
  if(performanceTab==='stats'){renderStats();drawVisibleStats();return}
- const history=performanceHistory(data.sessions,data.measurements);
+ const history=history46();
  if(performanceTab==='analysis')renderTrainingAnalysis(history);
  else renderUnifiedPerformance(history);
 }
@@ -5146,15 +5293,14 @@ window.addEventListener('resize',()=>{
 
 // Library
 function renderLibrary(){const brands=[...new Set(equipmentList().map(m=>m.brand))].sort();const bf=$('brandFilter');const old=bf.value;bf.innerHTML='<option value="all">Todas las marcas</option>'+brands.map(b=>`<option value="${escapeHtml(b)}">${escapeHtml(b)}</option>`).join('');if(brands.includes(old))bf.value=old;renderMachines();$('brandTags').innerHTML=brands.filter(b=>b!=='Peso libre / genérico').map(b=>`<span class="tag">${escapeHtml(b)}</span>`).join('');}
-function renderMachines(){const q=normExercise($('machineSearch').value),brand=$('brandFilter').value,group=$('groupFilter').value;const list=equipmentList().filter(m=>(brand==='all'||m.brand===brand)&&(group==='all'||m.group===group)&&(currentLoading==='all'||m.loading===currentLoading)&&normExercise(`${m.name} ${m.brand} ${m.line} ${m.code} ${m.group}`).includes(q));$('machineGrid').innerHTML=list.length?list.map(m=>`<div class="machine-card"><div class="machine-top"><span class="tag">${escapeHtml(m.brand)}</span><span class="machine-code">${escapeHtml(m.code||'—')}</span></div><h4>${escapeHtml(m.name)}</h4><p>${escapeHtml(m.line)} · ${escapeHtml(m.group)}<br>${loadLabel(m.loading)} · ${escapeHtml(m.certainty)}</p><div class="toolbar" style="margin-top:auto"><button class="btn tiny" data-use-machine="${escapeHtml(m.id)}">Usar</button><button class="btn ghost tiny" data-machine-info="${m.id}">Ficha</button>${m.kind==='custom'?'<button class="btn danger tiny" data-machine-delete="'+m.id+'">Eliminar</button>':''}</div></div>`).join(''):`<div class="empty" style="grid-column:1/-1"><b>No hay coincidencias</b>Prueba a quitar filtros o añade la máquina que tienes delante.</div>`;}
 $('machineSearch').oninput=renderMachines;$('brandFilter').onchange=renderMachines;$('groupFilter').onchange=renderMachines;$('loadingFilters').onclick=e=>{const b=e.target.closest('[data-loading]');if(!b)return;currentLoading=b.dataset.loading;document.querySelectorAll('[data-loading]').forEach(x=>x.classList.toggle('active',x===b));renderMachines()};
 $('machineGrid').addEventListener('click',e=>{const b=e.target.closest('[data-machine-info]'),del=e.target.closest('[data-machine-delete]');if(b){const m=machineById(b.dataset.machineInfo);$('modalTitle').textContent=m.name;$('modalContent').innerHTML=`<div class="bodymap"><span class="tag">${escapeHtml(m.brand)}</span><span class="tag">${escapeHtml(m.line)}</span><span class="tag">${escapeHtml(m.group)}</span><span class="tag">${loadLabel(m.loading)}</span></div><p><b>Referencia:</b> ${escapeHtml(m.code||'—')}</p><p class="hint">${escapeHtml(m.certainty||'')}</p><p class="hint">En el registro, selecciona la convención que corresponda a cómo se muestra o carga el peso en esta unidad. Si el modelo del gimnasio tiene una revisión o variante, crea una ficha personalizada.</p>`;$('modalBack').classList.add('show')}if(del&&[...draftExercises,...data.sessions.flatMap(s=>s.exercises),...(data.pins||[]),...Object.values(data.ipsLinks||{})].some(e=>e.machineId===del.dataset.machineDelete)){toast("Equipo vinculado a un ejercicio");return}if(del&&confirm('¿Eliminar esta máquina personalizada? Los ejercicios ya registrados conservarán el nombre y los datos históricos.')){data.customMachines=data.customMachines.filter(m=>m.id!==del.dataset.machineDelete);if(!saveData())return;renderLibrary();toast('Máquina eliminada')}});
-$('addCustomMachine').onclick=()=>{$('modalTitle').textContent='Añadir máquina de tu gimnasio';$('modalContent').innerHTML=`<div class="formgrid two"><div class="field"><label>Marca</label><input id="cmBrand" placeholder="Ej. Technogym" /></div><div class="field"><label>Gama / serie</label><input id="cmLine" placeholder="Ej. Selection 900" /></div><div class="field"><label>Modelo / código exacto</label><input id="cmCode" placeholder="Ej. código de placa o referencia" /></div><div class="field"><label>Nombre de la máquina</label><input id="cmName" placeholder="Ej. Incline Chest Press" /></div><div class="field"><label>Grupo muscular</label><select id="cmGroup"><option>Pecho</option><option>Espalda</option><option>Hombros</option><option>Bíceps</option><option>Tríceps</option><option>Pierna</option><option>Glúteos</option><option>Core</option><option>General</option></select></div><div class="field"><label>Sistema de carga</label><select id="cmLoading"><option value="stack">Torre de placas</option><option value="plate">Discos / plate-loaded</option><option value="free">Peso libre</option><option value="cable">Poleas</option><option value="body">Peso corporal / asistida</option></select></div></div><div class="field" style="margin-top:10px"><label>Notas para identificarla (opcional)</label><textarea id="cmNotes" placeholder="Color, foto que tienes, número de serie, ajustes, placa identificativa..."></textarea></div><div class="toolbar" style="justify-content:flex-end;margin-top:14px"><button class="btn ghost" id="cancelCustom">Cancelar</button><button class="btn primary" id="saveCustom">Guardar máquina</button></div>`;$('modalBack').classList.add('show');$('cancelCustom').onclick=closeModal;$('saveCustom').onclick=()=>{const name=$('cmName').value.trim(),brand=$('cmBrand').value.trim();if(!name||!brand){toast('Marca y nombre de máquina son obligatorios');return}const m={id:'custom_'+uid(),brand,line:$('cmLine').value.trim()||'Sin serie',code:$('cmCode').value.trim()||'—',name,group:$('cmGroup').value,loading:$('cmLoading').value,source:'custom',certainty:'Añadida por el usuario; revisar modelo',kind:'custom',notes:$('cmNotes').value};data.customMachines.push(m);if(!saveData())return;closeModal();renderLibrary();toast('Máquina añadida al catálogo local')}};
+$('addCustomMachine').onclick=()=>{$('modalTitle').textContent='Añadir máquina de tu gimnasio';$('modalContent').innerHTML=`<div class="formgrid two"><div class="field"><label>Marca</label><input id="cmBrand" placeholder="Ej. Technogym" /></div><div class="field"><label>Gama / serie</label><input id="cmLine" placeholder="Ej. Selection 900" /></div><div class="field"><label>Modelo / código exacto</label><input id="cmCode" placeholder="Ej. código de placa o referencia" /></div><div class="field"><label>Nombre de la máquina</label><input id="cmName" placeholder="Ej. Incline Chest Press" /></div><div class="field"><label>Grupo muscular</label><select id="cmGroup"><option>Pecho</option><option>Espalda</option><option>Hombros</option><option>Bíceps</option><option>Tríceps</option><option>Pierna</option><option>Glúteos</option><option>Core</option><option>General</option></select></div><div class="field"><label>Sistema de carga</label><select id="cmLoading"><option value="stack">Torre de placas</option><option value="plate">Discos / plate-loaded</option><option value="free">Peso libre</option><option value="cable">Poleas</option><option value="body">Peso corporal / asistida</option></select></div></div><div class="field" style="margin-top:10px"><label>Notas para identificarla (opcional)</label><textarea id="cmNotes" placeholder="Color, foto que tienes, número de serie, ajustes, placa identificativa..."></textarea></div><div class="toolbar" style="justify-content:flex-end;margin-top:14px"><button class="btn ghost" id="cancelCustom">Cancelar</button><button class="btn primary" id="saveCustom">Guardar máquina</button></div>`;$('modalBack').classList.add('show');$('cancelCustom').onclick=closeModal;$('saveCustom').onclick=()=>{const name=$('cmName').value.trim(),brand=$('cmBrand').value.trim();if(!name||!brand){toast('Marca y nombre de máquina son obligatorios');return}const m={id:'custom_'+uid(),brand,line:$('cmLine').value.trim()||'Sin serie',code:$('cmCode').value.trim()||'—',name,group:$('cmGroup').value,loading:$('cmLoading').value,source:'custom',certainty:'Añadida por el usuario; revisar modelo',kind:'custom',notes:$('cmNotes').value};data.customMachines.push(m);if(!saveData())return;closeModal();resetMachines46();renderLibrary();toast('Máquina añadida al catálogo local')}};
 $('showSources').onclick=()=>{$('modalTitle').textContent='Fuentes oficiales y criterios del catálogo';$('modalContent').innerHTML=`<p class="hint">Se priorizan catálogos, páginas de producto y soporte de los propios fabricantes. La presencia de una marca o una gama no garantiza que cada modelo listado esté instalado en tu gimnasio.</p><div class="source-list">${SOURCES.map(s=>`<a href="${s.url}" target="_blank" rel="noopener">${escapeHtml(s.brand)} — ${escapeHtml(s.title)} ↗</a>`).join('')}</div><div class="divider"></div><p class="footnote">Referencias exactas: se conserva el código cuando aparece asociado al producto en la fuente oficial (ej. Life Fitness SS-CP, Precor DPL0540, Panatta 1SC001). Cuando la fuente solo confirma la serie o la familia de producto, se deja el código como «—» y se indica «SKU pendiente». No se normalizan kilos entre modelos o marcas.</p>`;$('modalBack').classList.add('show')};
 // Profile and measurements
-function renderProfile(){const p=data.profile;$('profileName').value=p.name||'';$('profileSex').value=p.sex||'male';$('profileAge').value=p.age??'';$('profileHeight').value=p.height??'';$('profileWeight').value=p.weight??'';$('profileGoal').value=p.goal||'hypertrophy';$('profileContext').value=p.context||'';renderMeasures()}function renderMeasures(){$('measureHistory').innerHTML=data.measurements.length?[...data.measurements].sort((a,b)=>b.date.localeCompare(a.date)).map(m=>`<div class="workoutrow"><div><div class="dayname">${dateFmt(m.date)}</div><div class="subline">${Object.entries(m.values).filter(([k,v])=>v!==null).map(([k,v])=>`${escapeHtml(k)}: ${fmt(v)}${k==='grasa'?'%':k==='peso'?' kg':' cm'}`).join(' · ')||'Sin medidas corporales'}</div></div><div class="rowright">${m.notes?`<span class="subline">${escapeHtml(m.notes)}</span>`:''}<div class="measureActions"><button class="btn ghost" data-measure-edit="${data.measurements.indexOf(m)}">Editar</button><button class="btn danger" data-measure-delete="${data.measurements.indexOf(m)}">Eliminar</button></div></div></div>`).join(''):'<div class="empty">Todavía no hay medidas guardadas.</div>';}
-$('saveProfile').onclick=()=>{const idle=!draftHasContent();$('profileSavedHint').textContent='';if(!validateInputs(['profileAge','profileHeight','profileWeight']))return;const previousWeight=data.profile.weight;const p={...data.profile,name:$('profileName').value.trim()||'Deportista',sex:$('profileSex').value,age:Number($('profileAge').value)||null,height:Number($('profileHeight').value)||null,weight:Number($('profileWeight').value)||null,goal:$('profileGoal').value,context:$('profileContext').value};data.profile=p;if(p.weight&&p.weight!==previousWeight)data.measurements.push({id:uid(),date:today(),recordedAt:new Date().toISOString(),values:{peso:p.weight},notes:'Peso actualizado desde el perfil'});if(!saveData())return;if(idle)$('sessionWeight').value=data.profile.weight??'';updateAccountHeader();$('profileSavedHint').textContent='Guardado correctamente';toast('Perfil actualizado');renderMeasures();renderDashboard();};
-$('saveMeasurement').onclick=()=>{const idle=!draftHasContent();if(!validateInputs(['measureDate','mWeight','measureBf','mWaist','mChest','mNeck','mArm','mThigh','mCalf'])||!validDate($('measureDate').value)||$('measureDate').value>today()){toast('Revisa la fecha y las medidas');return}const vals={peso:numOrNull('mWeight'),grasa:numOrNull('measureBf'),cintura:numOrNull('mWaist'),pecho:numOrNull('mChest'),cuello:numOrNull('mNeck'),brazo:numOrNull('mArm'),muslo:numOrNull('mThigh'),gemelo:numOrNull('mCalf')};if(Object.values(vals).every(v=>v===null)){toast('Introduce al menos una medida');return}data.measurements.push({id:uid(),date:$('measureDate').value||today(),recordedAt:new Date().toISOString(),values:vals,notes:$('measureNotes').value});if(vals.peso!==null)data.profile.weight=latestWeight().weight;if(!saveData())return;if(idle)$('sessionWeight').value=data.profile.weight??'';['mWeight','measureBf','mWaist','mChest','mNeck','mArm','mThigh','mCalf','measureNotes'].forEach(id=>$(id).value='');$('profileWeight').value=data.profile.weight??'';renderMeasures();renderDashboard();toast('Medición guardada')};
+function renderProfile(){const p=data.profile;$('profileName').value=p.name||'';$('profileSex').value=p.sex||'male';$('profileAge').value=p.age??'';$('profileHeight').value=p.height??'';$('profileWeight').value=p.weight??'';$('profileGoal').value=p.goal||'hypertrophy';$('profileContext').value=p.context||'';if($('page-measures').classList.contains('active'))renderMeasures()}function renderMeasures(){summaryMeasures46();$('measureHistory').innerHTML=data.measurements.length?[...data.measurements].reverse().sort((a,b)=>b.date.localeCompare(a.date)||String(b.recordedAt||'').localeCompare(a.recordedAt||'')).slice(0,limit46).map(m=>`<div class="workoutrow"><div><div class="dayname">${dateFmt(m.date)}</div><div class="subline">${Object.entries(m.values).filter(([k,v])=>v!==null).map(([k,v])=>`${escapeHtml(k)}: ${fmt(v)}${k==='grasa'?'%':k==='peso'?' kg':' cm'}`).join(' · ')||'Sin medidas corporales'}</div></div><div class="rowright">${m.notes?`<span class="subline">${escapeHtml(m.notes)}</span>`:''}<div class="measureActions"><button class="btn ghost" data-measure-edit="${data.measurements.indexOf(m)}">Editar</button><button class="btn danger" data-measure-delete="${data.measurements.indexOf(m)}">Eliminar</button></div></div></div>`).join(''):'<div class="empty">Todavía no hay medidas guardadas.</div>';}
+$('saveProfile').onclick=()=>{const idle=!draftHasContent();$('profileSavedHint').textContent='';if(!validateInputs(['profileAge','profileHeight','profileWeight']))return;const previousWeight=data.profile.weight;const p={...data.profile,name:$('profileName').value.trim()||'Deportista',sex:$('profileSex').value,age:Number($('profileAge').value)||null,height:Number($('profileHeight').value)||null,weight:Number($('profileWeight').value)||null,goal:$('profileGoal').value,context:$('profileContext').value};data.profile=p;if(p.weight&&p.weight!==previousWeight)data.measurements.push({id:uid(),date:today(),recordedAt:new Date().toISOString(),values:{peso:p.weight},notes:'Peso actualizado desde el perfil'});if(!saveData())return;if(idle)$('sessionWeight').value=data.profile.weight??'';updateAccountHeader();$('profileSavedHint').textContent='Guardado correctamente';toast('Perfil actualizado');};
+$('saveMeasurement').onclick=()=>{const idle=!draftHasContent();if(!validateInputs(['measureDate','mWeight','measureBf','mWaist','mChest','mNeck','mArm','mThigh','mCalf'])||!validDate($('measureDate').value)||$('measureDate').value>today()){toast('Revisa la fecha y las medidas');return}const vals={peso:numOrNull('mWeight'),grasa:numOrNull('measureBf'),cintura:numOrNull('mWaist'),pecho:numOrNull('mChest'),cuello:numOrNull('mNeck'),brazo:numOrNull('mArm'),muslo:numOrNull('mThigh'),gemelo:numOrNull('mCalf')};if(Object.values(vals).every(v=>v===null)){toast('Introduce al menos una medida');return}data.measurements.push({id:uid(),date:$('measureDate').value||today(),recordedAt:new Date().toISOString(),values:vals,notes:$('measureNotes').value});if(vals.peso!==null)data.profile.weight=latestWeight().weight;if(!saveData())return;if(idle)$('sessionWeight').value=data.profile.weight??'';['mWeight','measureBf','mWaist','mChest','mNeck','mArm','mThigh','mCalf','measureNotes'].forEach(id=>$(id).value='');$('profileWeight').value=data.profile.weight??'';$('newMeasure46').open=false;renderMeasures();toast('Medición guardada')};
 function numOrNull(id){return $(id).value===''?null:Number($(id).value)}
 // Exports / import
 function download(name,content,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
@@ -5178,10 +5324,10 @@ $('importJson').onchange=async event=>{const input=event.target,file=input.files
  const previous=new Map([...changes.keys()].map(key=>[key,localStorage.getItem(key)])),written=[];
  try{for(const [key,value] of changes){if(value===previous.get(key))continue;if(value===null)localStorage.removeItem(key);else localStorage.setItem(key,value);written.push(key)}}catch(e){const failed=[];for(const key of written.reverse()){try{const old=previous.get(key);if(old===null)localStorage.removeItem(key);else localStorage.setItem(key,old)}catch(err){failed.push(key)}}throw Error(failed.length?'No se completó la importación ni la restauración. Conserva la copia descargada y recupera los datos.':'No se pudo guardar la importación. Se conserva el estado anterior.')}
  profileStore=candidate;activeProfileId=nextId;data=normalizeData(candidate.accounts.find(a=>a.id===nextId).data);storageReadFailed=false;observedRaw=localStorage.getItem(PROFILE_STORAGE_KEY);committedStore=structuredClone(profileStore);committedActive=activeProfileId;
- clearMeasureForm();restoreDraft();updateAccountHeader();renderDashboard();renderProfile();renderLibrary();go('dashboard');toast('Copia restaurada correctamente');
+ clearMeasureForm();restoreDraft();updateAccountHeader();reset46();renderProfile();go('dashboard');toast('Copia restaurada correctamente');
  }catch(e){alert('No se pudo importar: '+e.message)}finally{input.value=''}};
 
-$('resetAll').onclick=()=>{if(confirm('Vas a borrar todas las sesiones, registros de bienestar, medidas y máquinas personalizadas de ESTE PERFIL. Los demás perfiles no se modificarán. ¿Estás seguro?')){if(confirm('Última confirmación: esta acción no se puede deshacer.')){data=structuredClone(defaults);if(!saveData())return;removeDraft();clearMeasureForm();restoreDraft();renderProfile();renderDashboard();toast('Datos eliminados')}}};
+$('resetAll').onclick=()=>{if(confirm('Vas a borrar todas las sesiones, registros de bienestar, medidas y máquinas personalizadas de ESTE PERFIL. Los demás perfiles no se modificarán. ¿Estás seguro?')){if(confirm('Última confirmación: esta acción no se puede deshacer.')){data=structuredClone(defaults);if(!saveData())return;removeDraft();clearMeasureForm();restoreDraft();reset46();renderProfile();renderDashboard();toast('Datos eliminados')}}};
 const DRAFT_FIELDS=['sessionDate','sessionSplit','sessionWeight','sessionSleep','sessionEnergy','sessionFatigue','sessionRpe','sessionPain','sessionNotes'];
 function localDate(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
 function backupStore(){const snapshot=structuredClone(profileStore);for(const a of snapshot.accounts){a.pendingSession=JSON.parse(localStorage.getItem('ironlog_draft_v21_'+a.id)??'null')}return {...snapshot,format:'ironlog-profiles',exportedAt:new Date().toISOString()}}
@@ -5201,6 +5347,7 @@ function draftHasContent(){
   (changedWeight&&!sameWeight($('sessionWeight').value,String(data.profile.weight??'')));
 }
 function syncDraftActions(){
+ if($('sessionFields46')&&$('draftStatus').textContent.startsWith('No se'))expand46(true);
  const pending=draftLoaded&&draftHasContent();
  $('resumeHome').hidden=!pending||!$('page-dashboard').classList.contains('active');
  $('newSessionLabel').hidden=pending||!draftLoaded||!$('page-log').classList.contains('active')||$('draftStatus').textContent.startsWith('No se');
@@ -5270,7 +5417,7 @@ $('restStop').onclick=()=>{stopRest();persistDraft()};
 $('restMore').onclick=()=>changeRest(30);
 $('restLess').onclick=()=>changeRest(-30);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateRest()});
-function validateSession(){const date=$('sessionDate').value;if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||date>today()){toast('Introduce una fecha válida, hasta hoy');return false}const invalid=[...$('page-log').querySelectorAll('input')].find(x=>!x.checkValidity());if(invalid){revealInvalid(invalid);return false}let incomplete=0;for(const ex of draftExercises){for(const s of ex.sets){const hasLoad=s.load!==''&&s.load!==null&&s.load!==undefined,hasReps=s.reps!==''&&s.reps!==null&&s.reps!==undefined;if(!hasReps){if(hasLoad||s.rir!==''&&s.rir!=null||s.rpe!==''&&s.rpe!=null||s.notes||Number(s.rest)>0)incomplete++;continue}if(!hasLoad){if(loadMode(ex)==='body'||measureUnit(ex)!=='rep')s.load=0;else{const card=$('exerciseBuilder').querySelectorAll('.exercise-card')[draftExercises.indexOf(ex)];
+function validateSession(){const date=$('sessionDate').value;if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||date>today()){expand46(true);toast('Introduce una fecha válida, hasta hoy');return false}const invalid=[...$('page-log').querySelectorAll('input')].find(x=>!x.checkValidity());if(invalid){revealInvalid(invalid);return false}let incomplete=0;for(const ex of draftExercises){for(const s of ex.sets){const hasLoad=s.load!==''&&s.load!==null&&s.load!==undefined,hasReps=s.reps!==''&&s.reps!==null&&s.reps!==undefined;if(!hasReps){if(hasLoad||s.rir!==''&&s.rir!=null||s.rpe!==''&&s.rpe!=null||s.notes||Number(s.rest)>0)incomplete++;continue}if(!hasLoad){if(loadMode(ex)==='body'||measureUnit(ex)!=='rep')s.load=0;else{const card=$('exerciseBuilder').querySelectorAll('.exercise-card')[draftExercises.indexOf(ex)];
  const input=card?.querySelectorAll('[data-field=load]')[ex.sets.indexOf(s)];
  if(input){unfoldInvalid44(input);aim44(input);motion44.flash(input,'#ffb299')}
  toast('Falta la carga en una serie con repeticiones');return false}}if(!Number.isFinite(Number(s.load))||Number(s.load)<0||!Number.isInteger(Number(s.reps))||Number(s.reps)<1){toast('Revisa las cargas y repeticiones');return false}}}if(incomplete&&!confirm(`${incomplete} serie(s) sin repeticiones no se guardarán. ¿Finalizar igualmente?`))return false;if(editingSessionId&&!data.sessions.some(s=>s.id===editingSessionId)){alert('La sesión que estabas editando ya no existe. Exporta el borrador antes de continuar.');return false}return true}
@@ -5292,7 +5439,7 @@ let committedStore=structuredClone(profileStore),committedActive=activeProfileId
 function rollbackMemory(){profileStore=structuredClone(committedStore);activeProfileId=committedActive;data=normalizeData(profileStore.accounts.find(a=>a.id===activeProfileId)?.data||defaults)}
 function storageMatches(){return localStorage.getItem(PROFILE_STORAGE_KEY)===observedRaw}
 persistProfileStore=function(){try{if(storageReadFailed)throw Error('No se pueden sobrescribir perfiles que no se han podido leer.');if(!storageMatches())throw Error('Hay cambios guardados desde otra pestaña. Exporta tu sesión en curso y recarga antes de continuar.');const next={...profileStore,activeId:activeProfileId,version:2},raw=JSON.stringify(next);localStorage.setItem(PROFILE_STORAGE_KEY,raw);profileStore=next;observedRaw=raw;committedStore=structuredClone(next);committedActive=activeProfileId;return true}catch(e){rollbackMemory();toast('No se guardó: '+e.message);return false}};
-function revealInvalid(input){unfoldInvalid44(input);let parent=input.parentElement;while(parent){if(parent.tagName==='DETAILS')parent.open=true;if(parent.classList.contains('setOptions')){parent.hidden=false;parent.previousElementSibling.querySelector('button').setAttribute('aria-expanded','true')}parent=parent.parentElement}input.scrollIntoView({block:'center'});input.focus();input.reportValidity()}
+function revealInvalid(input){if(input.closest('#sessionFields46'))expand46(true);unfoldInvalid44(input);let parent=input.parentElement;while(parent){if(parent.tagName==='DETAILS')parent.open=true;if(parent.classList.contains('setOptions')){parent.hidden=false;parent.previousElementSibling.querySelector('button').setAttribute('aria-expanded','true')}parent=parent.parentElement}input.scrollIntoView({block:'center'});input.focus();input.reportValidity()}
 function unfoldInvalid44(input){
  const card=input.closest('.exercise-card');
  const btn=card?.querySelector('.toggleExercise');
@@ -5342,9 +5489,9 @@ if(!profileStore.accounts.every(a=>validProfileData(a.data))){storageReadFailed=
 let restoringPosition=false,positionNeedsRestore=false;
 function positionKey(){return 'ironlog_position_v1_'+activeProfileId}
 function positionSignature(){return JSON.stringify([editingSessionId,draftExercises.map(e=>e.id)])}
-function rememberPosition(){if(restoringPosition||positionNeedsRestore||!draftLoaded||!$('accountGate').hidden||!$('page-log').classList.contains('active')||!draftExercises.length)return;const cards=[...document.querySelectorAll('#exerciseBuilder .exercise-card')];const card=cards.find(el=>el.getBoundingClientRect().bottom>12);if(!card)return;try{localStorage.setItem(positionKey(),JSON.stringify({signature:positionSignature(),index:+card.dataset.exIndex,offset:Math.max(0,-card.getBoundingClientRect().top+12)}))}catch(e){}}
+function rememberPosition(){clearTimeout(scroll46);if(restoringPosition||positionNeedsRestore||!draftLoaded||!$('accountGate').hidden||!$('page-log').classList.contains('active')||!draftExercises.length)return;const cards=[...document.querySelectorAll('#exerciseBuilder .exercise-card')];const card=cards.find(el=>el.getBoundingClientRect().bottom>12);if(!card)return;try{localStorage.setItem(positionKey(),JSON.stringify({signature:positionSignature(),index:+card.dataset.exIndex,offset:Math.max(0,-card.getBoundingClientRect().top+12)}))}catch(e){}}
 function resumePosition(){let saved;try{saved=JSON.parse(localStorage.getItem(positionKey()))}catch(e){return}if(!saved||saved.signature!==positionSignature()||!Number.isInteger(saved.index))return;restoringPosition=true;requestAnimationFrame(()=>requestAnimationFrame(()=>{try{if(!$('page-log').classList.contains('active'))return;const card=document.querySelectorAll('#exerciseBuilder .exercise-card')[saved.index];if(card)window.scrollTo({top:scrollY+card.getBoundingClientRect().top-12+Math.min(Math.max(0,Number(saved.offset)||0),card.offsetHeight-44),behavior:'instant'})}finally{restoringPosition=false}}))}
-window.addEventListener('scroll',rememberPosition,{passive:true});
+let scroll46;window.addEventListener('scroll',()=>{clearTimeout(scroll46);scroll46=setTimeout(rememberPosition,160)},{passive:true});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)rememberPosition()});
 window.addEventListener('pagehide',rememberPosition);
 const goWithPosition=go;
@@ -5486,13 +5633,12 @@ function renderStats() {
     const previousValues=values(daily?entries.filter(r=>r.date>=previousStart&&r.date<start):previous);
     const average = arr => arr.reduce((sum,n) => sum + n,0) / arr.length;
     const value = average(currentValues);
-    stats[field] = [currentValues.length ? fmt(value) + (meta.unit === 'h' ? ' h' : meta.unit) : '—',
-      currentValues.length ? currentValues.length + (daily?(currentValues.length===1?' día con dato':' días con dato'):(currentValues.length===1?' sesión con dato':' sesiones con dato')) + (previousValues.length ? ' · ' + statsComparison(value,average(previousValues)) : '') : 'Sin datos en este periodo'];
+    stats[field] = [currentValues.length ? (field==='sleep'?hours46(value):fmt(value)+meta.unit) : '—',
+      currentValues.length ? currentValues.length + (daily?(currentValues.length===1?' día con dato':' días con dato'):(currentValues.length===1?' sesión con dato':' sesiones con dato')) + (previousValues.length ? ' · ' + (field==='sleep'?sleepDiff46(value,average(previousValues)):statsComparison(value,average(previousValues))) : '') : 'Sin datos en este periodo'];
   }
   $('statsCards').innerHTML = items.filter(k => k !== 'workload' && k !== 'body').map(k => {
     const content = k === 'splits'
-      ? '<div class="stats-splits">' + splitCounts.filter(([, count]) => count > 0).map(([split,count]) =>
-         '<span><b>' + count + '</b> ' + splitName(split) + '</span>').join('') + '</div>'
+      ? rail46(splitCounts,recent.length)
       : '<div class="statvalue">' + stats[k][0] + '</div>';
     return '<article class="analytics-mini stats-card"><h3 class="statlabel">' + statsCatalog[k].label + '</h3>' +
       (k === 'splits' && !recent.length ? '<div class="statvalue">—</div>' : content) +
@@ -5543,15 +5689,15 @@ function initGym(){
  const icon=k=>`<svg aria-hidden="true" viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="${paths[k]}"/></svg>`;
  document.querySelectorAll('.nav [data-page]').forEach(b=>b.querySelector('.ico').innerHTML=icon(b.dataset.page));
  const nav=document.createElement('nav');nav.id='dock';nav.setAttribute('aria-label','Navegación principal');
- for(const [key,label] of Object.entries({dashboard:'Inicio',wellness:'Bienestar',log:'Registrar',progress:'Rendimiento',more:'Más'})){
+ for(const [key,label] of Object.entries({dashboard:'Inicio',history:'Historial',log:'Registrar',progress:'Progreso',more:'Más'})){
   const button=document.createElement('button');button.dataset.dest=key;button.innerHTML=icon(key)+label;
-  button.onclick=()=>{if(key==='more')setSidebarOpen(true);else go(key)};
+  button.onclick=()=>{go(key)};
   nav.append(button)
  }
  document.body.append(nav);
  $('sidebar').querySelector('.sidebottom').insertAdjacentHTML('beforebegin','<div class="mobileExtras"><button id="manageAccounts">Gestionar perfiles</button><button id="backups">Copias de seguridad</button></div>');
  $('manageAccounts').onclick=()=>{closeSidebar();$('profileSwitch').click()};
- $('backups').onclick=()=>{go('profile');$('exportJson').scrollIntoView({block:'center'})};
+ $('backups').onclick=()=>{go('copies')};
  const keyboardVisibility=()=>{
   syncViewport();const editing=document.activeElement?.matches('input,textarea');
   document.body.classList.toggle('typing',!!editing&&!!window.visualViewport&&window.visualViewport.height<window.innerHeight-110)
@@ -5621,7 +5767,7 @@ $('exerciseBuilder').addEventListener('change',event=>{
  const card=document.querySelector('[data-ex-index="'+to+'"]');
  card.scrollIntoView({block:'center'});
  motion44.flash(card);
- card.querySelector('.orderExercise').focus({preventScroll:true});
+ card.querySelector('.menu46').focus({preventScroll:true});
 });
 function nearWord(q,w){
  if(w.startsWith(q))return true;
@@ -5651,7 +5797,7 @@ $('measureHistory').onclick=e=>{
   if(before!==after&&(after!=null||Number(previous)===Number(before)))data.profile.weight=after??null;
   if(!saveData()){closeModal();renderProfile();return}
   if(idle)$('sessionWeight').value=data.profile.weight??'';if($('profileWeight').value===String(previous??''))$('profileWeight').value=data.profile.weight??'';
-  closeModal();renderMeasures();renderDashboard();toast(next?'Medición actualizada':'Medición eliminada');
+  closeModal();renderMeasures();toast(next?'Medición actualizada':'Medición eliminada');
  }
  if(b.hasAttribute('data-measure-delete')){if(confirm('¿Eliminar esta medición?'))commit(null);return}
  const form=document.createElement('form');form.className='measureEdit';
@@ -5725,9 +5871,9 @@ function recent44(){
   btn.type='button';btn.dataset.rapid='';
   const sub=[machineLabel(e.machineId),e.setup,e.loadBasis].filter(Boolean).join(' · ');
   const sets=session?setsForReuse(e,session):[];
-  const best=sets[0];
+  const best=sets.find(x=>x.type!=='warmup'&&x.reps);
   const unit=measureUnit(e);
-  const mark=best&&best.load!=null&&best.reps?fmt(+best.load)+' × '+best.reps+(unit==='rep'?'':' '+unit):'';
+  const mark=best?mark46(e,best):'';
   btn.innerHTML='<span class="fastName"><strong>'+(pin?'<span class="fastStar">★ </span>':'')+escapeHtml(titleFor(e))+'</strong><small>'+escapeHtml(sub)+'</small></span><span class="fastMark">'+escapeHtml(mark)+'</span><span class="fastPlus" aria-hidden="true">+</span>';
   btn.onclick=()=>finishExercise(session?reuseExercise(e,session):{...e,id:uid(),sets:[emptySet44()]},null);
   root.append(btn);
@@ -5785,7 +5931,7 @@ function mountCards44(){
   head.innerHTML='<button class="toggleExercise" aria-controls="exerciseBody'+i+'"><span>'+escapeHtml(name)+'</span><span class="setCount"></span><span class="foldIcon" aria-hidden="true"></span></button>';
   const toggle=head.firstElementChild,body=document.createElement('div');
   body.id='exerciseBody'+i;body.className='setGroup';
-  const header=card.querySelector('.exercise-card-head');
+  const header=card.querySelector('.exercise-card-head'); tools46(header,e,i);
   while(header.nextSibling)body.append(header.nextSibling);
   card.append(body);
   const apply=open=>{
@@ -6123,7 +6269,7 @@ const symbol=(k,w=20)=>'<span class="icoBox tone '+(['pull','push','legs'].inclu
 const total=s=>s.exercises.reduce((n,e)=>n+e.sets.length,0);
 const amount=(n,s,p)=>n+' '+(n===1?s:p);
 function results(s){
- const rows=performanceHistory(data.sessions,data.measurements).find(v=>v.session.id===s.id)?.rows||[];
+ const rows=history46().find(v=>v.session.id===s.id)?.rows||[];
  const comparable=rows.filter(r=>r.before&&Number.isFinite(r.delta));
  const improved=new Set(comparable.filter(r=>Math.expm1(r.delta)>.0005).map(r=>r.exerciseKey));
  return {wins:improved.size,records:new Set(comparable.filter(r=>r.record).map(r=>r.exerciseKey)).size,has:!!comparable.length}
@@ -6168,7 +6314,7 @@ function rearrange(btn,change){
   closing.inert=true;closing.style.position='absolute';closing.hidden=false;
   run(closing,[{opacity:1},{opacity:0,offset:.55},{opacity:0}])
  }
- const detail=btn.nextElementSibling;
+ const detail=btn.parentElement.querySelector('.compactHome');
  if(!detail.hidden)run(detail,[{opacity:0,transform:'translateY(-5px)'},{opacity:1,transform:'none'}]);
  Promise.allSettled(homeRun.map(a=>a.finished)).then(()=>{if(rev===homeRevision){
   homeRun=[];
@@ -6189,20 +6335,26 @@ function home(){
   return `<article class="tile ${k}" data-detail-kind="${k==='mass'?'weight':k}" style="--hue:${h?.split==='pull'?'#344459':'#24473e'}">${B('expand:'+k,`${k==='last'?art():''}<span class="line cTitle">${ic}${t}${caret}</span>${body}`,'face metric-head','','aria-expanded="false" aria-controls="mx-'+k+'"')}<div class="compactHome metric-detail" id="mx-${k}" hidden></div></article>`
  }
  const days=Array.from({length:7},(_,i)=>{const d=wellnessDate(day,i-6),dt=new Date(d+'T12:00:00'),matches=week.filter(s=>s.date===d),k=matches[0]?.split;
- return `<span class="dayChip">${['D','L','M','X','J','V','S'][dt.getDay()]}<span aria-label="${dateFmt(d)+' '+(k?matches.map(s=>splitName(s.split)).join(', '):'sin sesión')}" class="${k?'filled '+(['push','legs','pull'].includes(k)?k:'mixed45'):''} ${i===6?'today':''}">${k?sessionSymbol(k):dt.getDate()}${matches.length>1?'<sup>'+matches.length+'</sup>':''}</span></span>`}).join('');
+ return `<button type="button" class="dayChip" ${k?'data-do="visit:'+d+'"':'disabled'}>${['D','L','M','X','J','V','S'][dt.getDay()]}<span aria-label="${dateFmt(d)+' '+(k?matches.map(s=>splitName(s.split)).join(', '):'sin sesión')}" class="${k?'filled '+(['push','legs','pull'].includes(k)?k:'mixed45'):''} ${i===6?'today':''}">${k?sessionSymbol(k):dt.getDate()}${matches.length>1?'<sup>'+matches.length+'</sup>':''}</span></button>`}).join('');
  const last=h?`<span class="col"><span class="big">${splitName(h.split)}</span><span class="meta">${h.date===day?'Hoy · ':h.date===wellnessDate(day,-1)?'Ayer · ':''}${dateFmt(h.date)}</span></span><span class="col"><span class="meta">${amount(h.exercises.length,'ejercicio','ejercicios')} · ${amount(total(h),'serie','series')}</span>${lastResult.wins?'<span class="green line thin">'+I('up',16)+' '+amount(lastResult.wins,'mejora','mejoras')+'</span>':''}</span>`:'<span class="col"><strong>Sin sesiones</strong></span>';
  root.innerHTML=`<div class="mxHome">
  ${tile('last','Último entrenamiento',h?symbol(h.split):I('bell'),last)}
- ${tile('week','Actividad semanal','<span class="icoBox violet">'+I('cal')+'</span>',`<span class="weekNumber">${week.length} <small>${week.length===1?'sesión':'sesiones'}</small></span><span class="days">${days}</span>`)}
+ ${tile('week','Actividad semanal','<span class="icoBox violet">'+I('cal')+'</span>',`<span class="weekNumber">${week.length} <small>${week.length===1?'sesión':'sesiones'}</small></span>`)}
  ${tile('mass','Peso corporal','<span class="icoBox green">'+I('weight')+'</span>',`<span class="big">${kg>0?'<b id="homeWeight">'+fmt(kg)+'</b> <span>kg</span>':'<b id="homeWeight">—</b>'}</span>${pts.length>1?spark(pts.map(p=>+p.weight),'#69e6cf','Peso corporal de los últimos treinta días'):''}<span class="meta">${diff!=null?(diff>0?'+':'')+fmt(diff)+' kg · 30 días':read.date?dateFmt(read.date):kg>0?'Peso del perfil':'Añade tu peso'}</span>`)}
  ${tile('mood','Bienestar','<span class="icoBox violet">'+I('heart')+'</span>',`<span class="line green">${I('sleep',19)}<span class="big">${sleep(w.sleep).replace(' h','<span> h</span>').replace(' min','<span> min</span>')}</span></span><span class="between"><span class="line gold">${I('star',18)} Calidad</span><strong>${rating(w.quality)}</strong></span><span class="between"><span class="line violet">${I('bolt',18)} Energía</span><strong>${rating(w.energy)}</strong></span>`)}
  </div>`;
+ root.querySelector('.week .face').insertAdjacentHTML('afterend','<div class="days">'+days+'</div>');
+ welcome46(root);
  root.onclick=ev=>{
  const btn=ev.target.closest('[data-do]');if(!btn)return;
  const [act,k]=btn.dataset.do.split(':');
+ if(act==='visit'){
+ const matches=week.filter(s=>s.date===k);if(matches.length===1)return showSession(matches[0].id);
+ $('historySearch').value=$('historyMonth').value='';$('historyFilter').value='all';selectSession(matches[0].id);go('history');return
+ }
  if(act==='well')return go('wellness');
  if(act==='detail')return openHistoryEntry(h.id);
- if(act==='profile'){go('profile');const input=$(k);for(let p=input.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;input.focus();return}
+ if(act==='profile'){go(k==='mWeight'?'measures':'profile');const input=$(k);for(let p=input.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;input.focus();return}
  if(act==='metric'||act==='period'){
   if(act==='metric')metric=k;else weightPeriod=+k;
   const face=$('mx-mass').previousElementSibling;
@@ -6217,7 +6369,7 @@ function home(){
    const active=open&&face===btn;
    face.setAttribute('aria-expanded',String(active));
    face.parentElement.toggleAttribute('data-open',active);
-   face.nextElementSibling.hidden=!active;
+   face.parentElement.querySelector(".compactHome").hidden=!active;
   }
   if(!open)return;
   if(k==='last')el.innerHTML=h?h.exercises.map(e=>row(esc(titleFor(e)),amount(e.sets.length,'serie','series'))).join('')+B('detail','Ver entrenamiento '+I('right',15),'link full'):'<p class="mutedText">Aquí verás tu primera sesión.</p>';
@@ -6262,7 +6414,7 @@ function detail(s,w){
  const tag=(v,label)=>v!=null&&v!==''?'<span class="tag">'+esc(label)+'</span>':'';
  let html='<div class="bodymap">'+tag(s.bodyWeight,'Peso '+fmt(s.bodyWeight)+' kg')+tag(w.sleep,'Sueño '+sleep(w.sleep))+tag(w.quality,'Calidad '+rating(w.quality))+tag(w.energy,'Energía '+rating(w.energy))+tag(s.fatigue,'Fatiga '+s.fatigue+'/5')+tag(s.rpe,'Esfuerzo '+s.rpe+'/10')+tag(s.pain,'Molestias '+s.pain+'/10')+'</div>';
  if(s.notes)html+='<p class="hint sessionNote">'+esc(s.notes)+'</p>';
- return html+s.exercises.map(e=>{
+ return html+s.exercises.map((e,i)=>{
  const sets=setsForReuse(e,s),unit=measureUnit(e);
  const setup=[machineLabel(e.machineId),e.setup,bodyConvention(e).loadBasis].filter(Boolean).join(' · ');
  const has=v=>v!=null&&v!=='';
@@ -6275,8 +6427,8 @@ function detail(s,w){
    (x.type==='warmup'?'<small>Calentamiento</small>':'')+(notes.length?'<span class="metaSet">'+esc(notes.join(' · '))+'</span>':'')+
    (note?'<span class="note45">'+esc(note)+'</span>':'')+'</li>'
  }).join('');
- return '<div class="history45"><b>'+esc(titleFor(e))+'</b>'+(setup?'<small>'+esc(setup)+'</small>':'')+
-  (e.notes||e.note?'<span class="note45">'+esc(e.notes||e.note)+'</span>':'')+'<ol class="setList">'+lines+'</ol></div>'
+ return '<details class="history45" '+(i===0||s.exercises.length<=2?'open':'')+'><summary><b>'+esc(titleFor(e))+'</b> · '+sets.length+(sets.length===1?' serie':' series')+'</summary>'+(setup?'<small>'+esc(setup)+'</small>':'')+
+  (e.notes||e.note?'<span class="note45">'+esc(e.notes||e.note)+'</span>':'')+'<ol class="setList">'+lines+'</ol></details>'
  }).join('')
 }
 let owner,month,day,mode='cal',filterOpen=false;
@@ -6318,7 +6470,7 @@ function history(sessions,months){
  <div class="stack">${detail||'<span class="mutedText">'+(day?dateFmt(day)+' · Sin sesiones':!data.sessions.length?'Aún no hay sesiones guardadas.':filtered?'Sin sesiones este mes con estos filtros.':'Sin sesiones este mes')+'</span>'}
  ${recap?'<div class="tile monthRecap"><div class="between"><b>Este mes</b><small>'+amount(rows.length,'sesión','sesiones')+'</small></div>'+recap+B('monthList','Ver lista del mes '+I('right',16),'link')+'</div>':''}</div></div>`
 }
-$('historyControls').addEventListener('input',ev=>{day=null;if(ev.target===$('historyMonth'))month=ev.target.value||null;else if(!$('historyMonth').value)month=null},true);
+$('historyControls').addEventListener('input',ev=>{day=null;if(ev.target===$('historySearch')&&ev.target.value.trim())mode='list';if(ev.target===$('historyMonth'))month=ev.target.value||null;else if(!$('historyMonth').value)month=null},true);
 $('historyControls').addEventListener('change',ev=>{if(ev.target===$('historyMonth')){month=ev.target.value||null;day=null}},true);
 $('cal45').onclick=ev=>{
  const b=ev.target.closest('[data-do]');if(!b)return;
@@ -6354,15 +6506,7 @@ function prepare45(){
  active45=draftExercises.find(e=>e.sets.some(s=>!ready44(e,s)))||draftExercises[0]||null;
  for(const e of draftExercises)if(e!==active45)folded44.add(e)
 }
-function progress45(){
- const plan=$('plan45');plan.hidden=!planState45||!draftExercises.length||!!editingSessionId;
- if(plan.hidden)return;
- let n=0,total=0;
- for(const e of draftExercises)for(const s of e.sets){total++;if(ready44(e,s))n++}
- $('planName45').textContent='Series completadas';
- $('planCount45').textContent=n+' / '+total;
- const meter=plan.querySelector('progress');meter.max=total||1;meter.value=n
-}
+function progress45(){compact46()}
 function focusLayout45(){
  if(!draftExercises.includes(active45))active45=draftExercises.find(e=>!folded44.has(e)&&e.sets.some(s=>!ready44(e,s)))||null;
  for(const card of $('exerciseBuilder').querySelectorAll('[data-ex-index]')){
@@ -6427,7 +6571,7 @@ function delta45(ref,s,e){
 $('sessionWeight').addEventListener('input',refreshPrevious);
 let restAnchor45=null,clockFrame45=0,ctx45;
 const floatHost45=document.createElement('div');floatHost45.id='floatHost45';$('page-log').append(floatHost45);
-function duration45(e){const x=data.restTimes45?.[originalKey(e)];return Number.isInteger(x)&&x>=1&&x<=3600?x:120}
+function duration45(e){const x=data.restTimes45?.[originalKey(e)];return Number.isInteger(x)&&x>=1&&x<=3600?x:defaultRest46()}
 function restPlace45(btn){
  const el=$('restClock');
  if(restAnchor45)restAnchor45.style.removeProperty('margin-bottom');
@@ -6462,7 +6606,9 @@ for(const name of ['scroll','resize']){
 const timerOptions45=document.createElement('dialog');timerOptions45.id='timerOptions45';document.body.appendChild(timerOptions45);
 $('restOutput').onclick=()=>{
  const exercise=draftExercises.find(e=>e.sets.includes(restingSet));if(!exercise)return;
- const current=restingSet;
+ restOptions46(exercise,restingSet)
+};
+function restOptions46(exercise,current){
  timerOptions45.innerHTML='<form><h3>Descanso</h3><div class="hint">'+escapeHtml(titleFor(exercise))+'</div><label>Descanso habitual (s)<input type="number" inputmode="numeric" min="1" max="3600" required id="habit45" value="'+duration45(exercise)+'"></label><label><input id="audio45" type="checkbox" '+(data.sound45?'checked':'')+'> Aviso sonoro</label>'+(navigator.vibrate?'<label><input type="checkbox" id="vibrate45" '+(data.buzz45?'checked':'')+'> Vibración</label>':'')+'<div class="toolbar"><button type="button" class="btn ghost">Cancelar</button><button type="submit" class="btn primary">Listo</button></div></form>';
  timerOptions45.querySelector('button').onclick=()=>timerOptions45.close();
  timerOptions45.querySelector('form').onsubmit=event=>{
@@ -6470,7 +6616,7 @@ $('restOutput').onclick=()=>{
   data.restTimes45={...data.restTimes45,[originalKey(exercise)]:n};
   data.sound45=$('audio45').checked;if($('vibrate45'))data.buzz45=$('vibrate45').checked;
   enableSound45();saveData();timerOptions45.close();
-  if(current===restingSet){startRest(n);persistDraft()}
+  if(current&&current===restingSet){startRest(n);persistDraft()}
  };
  timerOptions45.showModal()
 };
@@ -6488,7 +6634,214 @@ function restAlert45(){
 }
 
 
-$('sessionDate').value=today();$('measureDate').value=today();$('sessionWeight').value=data.profile.weight??'';$('profileAge').value=data.profile.age;$('profileHeight').value=data.profile.height;updateAccountHeader();renderDashboard();renderProfile();renderLibrary();syncSplitCards();syncSessionContext();showAccountGate('choose');if(storageReadFailed)alert('No se han podido leer los perfiles existentes. No se sobrescribirán. Recupera una copia JSON desde Perfil y medidas.');
+// MiGym 4.6 · navigation, profile preferences and progressive detail
+let cache46=null,limit46=10,view46='mine',machineLimit46=24;
+function history46(){
+ if(!cache46||cache46.data!==data)cache46={data,items:performanceHistory(data.sessions,data.measurements)};
+ return cache46.items
+}
+function reset46(){
+ cache46=null;limit46=10;historyText=new WeakMap();resetMachines46();expand46(false);
+ $('newMeasure46').open=false;$('prefsForm46').reset()
+}
+function page46(id,html=''){
+ const section=document.createElement('section');section.className='page';section.id='page-'+id;
+ section.innerHTML=html;$('page-profile').after(section);return section
+}
+const more46=page46('more');
+function group46(label,rows){
+ const box=document.createElement('div');box.className='group46';
+ box.innerHTML='<h3>'+label+'</h3>';
+ for(const [key,name,path] of rows){
+  const button=document.createElement('button');
+  button.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+path+'"/></svg>'+name+'<span aria-hidden="true">›</span>';
+  button.onclick=()=>key==='accounts'?$('profileSwitch').click():go(key);box.append(button)
+ }
+ more46.append(box)
+}
+group46('Mi espacio',[
+ ['profile','Mi perfil','M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 7 0 0 1 16 0'],
+ ['measures','Medidas corporales','M3 16 16 3l5 5L8 21zM7 12l2 2m2-6 2 2m2-6 2 2'],
+ ['wellness','Bienestar','M12 21 4 13C-3 5 7 0 12 7c5-7 15-2 8 6Z'],
+ ['library','Equipamiento','M2 10v4m3-8v12m3-9v6m0-3h8m0-3v6m3-9v12m3-8v4']
+]);
+group46('Ajustes y datos',[
+ ['prefs','Preferencias','M3 6h6m4 0h8M3 18h10m4 0h4M9 4h4v4H9zM13 16h4v4h-4z'],
+ ['accounts','Gestionar perfiles','M14 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M3 20a7 6 0 0 1 14 0M19 7v6m-3-3h6'],
+ ['copies','Copias y datos','M4 14v6h16v-6M12 3v12m-5-5 5 5 5-5']
+]);
+more46.insertAdjacentHTML('beforeend','<small>MiGym 4.6</small>');
+const copy46=page46('copies'),backup46=document.querySelector('.backupActions');
+copy46.append(backup46.previousElementSibling,backup46);
+const measures46=page46('measures','<div class="card" id="latest46"></div><details class="card dis46" id="newMeasure46"><summary>＋ Registrar medición</summary></details><div id="past46" class="card"><h3>Historial de medidas</h3></div><button id="older46" class="btn ghost">Ver más</button>');
+const form46=$('measureDate').closest('.card');
+$('past46').append($('measureHistory'));form46.querySelector('.sectionhead').remove();form46.lastElementChild.remove();
+$('newMeasure46').append(...form46.childNodes);form46.remove();
+$('older46').onclick=()=>{limit46+=10;renderMeasures()};
+function summaryMeasures46(){
+ $('older46').hidden=data.measurements.length<=limit46;
+ let lines='';
+ for(const [k,m] of Object.entries(BODY_METRICS)){
+  const series=bodySeries(k),now=series.at(-1),prev=series.at(-2);if(!now)continue;
+  const delta=prev?+(now.value-prev.value).toFixed(2):null;
+  lines+='<div class="metric46"><span>'+m.label+'<small>'+dateFmt(now.date)+'</small></span><b>'+fmt(now.value)+' '+m.unit+'</b><small>'+(prev?(delta>0?'+':'')+fmt(delta)+' '+m.unit:'—')+'</small></div>'
+ }
+ $('latest46').innerHTML=lines?'<h3>Últimas medidas</h3><p class="hint">Cambio respecto al día anterior con registro</p>'+lines:'<h3>Tu primera medición</h3><p class="hint">Empieza con el peso o con cualquier perímetro.</p>';
+ if(!lines)$('newMeasure46').open=true
+}
+page46('prefs','<form class="card" id="prefsForm46"><h2>Descanso entre series</h2><label>Duración por defecto (s)<input type="number" id="seconds46" min="1" max="3600" required inputmode="numeric"></label><p class="hint">Los tiempos que elijas para cada ejercicio o serie tienen prioridad.</p><label>Inicio automático<input type="checkbox" id="auto46"></label><label>Aviso sonoro<input type="checkbox" id="audio46"></label><label id="buzzRow46">Vibración<input type="checkbox" id="buzz46"></label><button class="btn primary">Guardar preferencias</button></form>');
+function defaultRest46(){const v=data.defaultRest46;return Number.isInteger(v)&&v>0&&v<=3600?v:120}
+function prefs46(){
+ $('seconds46').value=defaultRest46();$('auto46').checked=!!data.autoRest44;$('audio46').checked=!!data.sound45;
+ $('buzzRow46').hidden=!navigator.vibrate;$('buzz46').checked=!!data.buzz45
+}
+$('prefsForm46').onsubmit=event=>{
+ event.preventDefault();
+ const prev={defaultRest46:data.defaultRest46,autoRest44:data.autoRest44,sound45:data.sound45,buzz45:data.buzz45};
+ Object.assign(data,{defaultRest46:+$('seconds46').value,autoRest44:$('auto46').checked,sound45:$('audio46').checked,buzz45:$('buzz46').checked});
+ if(!saveData()){Object.assign(data,prev);restoreAccount46();prefs46();return}
+ enableSound45();$('autoRest44').setAttribute('aria-pressed',String(!!data.autoRest44));toast('Preferencias guardadas')
+};
+const resume46=$('resumeHome');
+$('mg45').before(resume46);
+resume46.insertAdjacentHTML('beforebegin','<div class="card" id="start46" hidden><h2>Tu primer entrenamiento</h2><p class="hint">Elige una rutina y anota tu primera serie.</p><button class="btn primary" onclick="go(\'log\')">Registrar entrenamiento</button><button class="btn ghost" onclick="go(\'measures\')">Añadir peso</button><button class="btn ghost" onclick="go(\'wellness\')">Registrar bienestar</button></div>');
+function counts46(){
+ let total=0,n=0;
+ for(const e of draftExercises)for(const set of e.sets){total++;if(ready44(e,set))n++}
+ const count=draftExercises.length;
+ return {total,n,info:count+(count===1?' ejercicio':' ejercicios')+' · '+n+'/'+total+' series'}
+}
+function welcome46(root){
+ const pending=draftLoaded&&draftHasContent(),empty=!pending&&!data.sessions.length&&!data.measurements.length&&!data.profile.weight&&!Object.keys(data.daily).length;
+ $('start46').hidden=!empty;$('mg45').hidden=empty;
+ root.querySelector('.last').hidden=pending;root.firstElementChild.classList.toggle('hasDraft46',pending);
+ if(!pending)return;
+ const {n,total,info}=counts46();
+ resume46.innerHTML='<span class="over46">'+(editingSessionId?'Editando sesión':'Sesión en curso')+'</span><span class="title46">'+splitName($('sessionSplit').value)+'<b>Continuar ›</b></span><span class="info46">'+(total?info:'Completa tu sesión')+'</span><progress aria-label="Series completadas" max="'+(total||1)+'" value="'+n+'"></progress>'
+}
+const log46=$('page-log'),fields46=document.createElement('div');
+fields46.id='sessionFields46';
+fields46.append(log46.querySelector('.logTools'),$('sessionChooser'),log46.querySelector('.contextWrap'));
+log46.prepend(fields46);
+fields46.insertAdjacentHTML('beforebegin','<button id="session46" hidden aria-expanded="false" aria-controls="sessionFields46"><span id="sessionName46"></span><span id="count46"></span><progress aria-label="Series completadas"></progress></button>');
+function expand46(open){
+ $('session46').setAttribute('aria-expanded',String(open));fields46.hidden=!!draftExercises.length&&!open
+}
+function compact46(){
+ const btn=$('session46');if(!btn)return;
+ const date=$('sessionDate').value,has=!!draftExercises.length;
+ btn.hidden=!has;
+ if(!has){expand46(false);return}
+ expand46(btn.getAttribute('aria-expanded')==='true'||$('draftStatus').textContent.startsWith('No se'));
+ const {n,total,info}=counts46();
+ $('sessionName46').textContent=(editingSessionId?'Editar · ':'')+splitName($('sessionSplit').value)+' · '+(date===today()?'Hoy':validDate(date)?dateFmt(date):'Elegir fecha');
+ $('count46').textContent=info;
+ const meter=btn.querySelector('progress');meter.max=total||1;meter.value=n
+}
+$('session46').onclick=()=>{expand46(fields46.hidden);if(!fields46.hidden)motion44.lift(fields46)};
+$('sessionDate').addEventListener('change',compact46);
+function mark46(e,x){
+ const unit=measureUnit(e),mode=loadMode(e),load=x.load;
+ const label=mode==='assist'?' ayuda':mode==='body'?' lastre':'';
+ const weighted=load!=null&&load!==''&&(mode!=='body'||+load!==0);
+ return (weighted?fmt(+load)+' kg'+label+' × ':'')+fmt(+x.reps)+(unit==='rep'?(weighted?'':' rep'):' '+unit)
+}
+function series46(e,s){
+ const all=setsForReuse(e,s),work=all.filter(x=>x.type!=='warmup');
+ return (work.length?'':'Calentamiento · ')+(work.length?work:all).map(x=>mark46(e,x)).join('  ·  ')
+}
+function match46(s,q){
+ if(!q)return '';
+ return s.exercises.filter(e=>{
+  const m=machineById(e.machineId);
+  return normExercise([e.name,titleFor(e),e.group,e.setup,e.notes,e.note,e.loadBasis,m.name,m.brand,m.line,m.code,...e.sets.flatMap(x=>[x.note,x.notes,x.load,x.reps])].join(' ')).includes(q)
+ }).map(e=>'<span class="match46"><b>'+escapeHtml(titleFor(e))+'</b>'+escapeHtml(series46(e,s))+'</span>').join('')
+}
+function tools46(head,e,i){
+ head.insertAdjacentHTML('beforeend','<button class="past46" aria-label="Historial de '+escapeHtml(titleFor(e))+'"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 5v5h5M3 10a9 9 0 1 1 1 7M12 7v5l3 2"/></svg></button><button class="menu46" aria-label="Opciones de ejercicio">•••</button>');
+ head.querySelector('.past46').onclick=()=>pastExercise46(e);
+ head.querySelector('.menu46').onclick=()=>{
+  const order=head.querySelector('.orderExercise');
+  $('modalTitle').textContent=titleFor(e);
+  const panel=$('modalContent');
+  panel.innerHTML='<div class="options46"><button>Ver historial</button><button>Equipo y variante</button><button>Sustituir ejercicio</button><button>Descanso · '+duration45(e)+' s</button>'+(order?'<label>Posición<select aria-label="Posición">'+order.innerHTML+'</select></label>':'')+'<button>Quitar de la sesión</button></div>';
+  const list=[()=>pastExercise46(e),()=>editEquipment(e,i),()=>swapExercise44(i),()=>restOptions46(e,e.sets.includes(restingSet)?restingSet:null),()=>head.querySelector('.removeExercise').click()];
+  panel.querySelectorAll('button').forEach((btn,k)=>btn.onclick=()=>{closeModal();if(draftExercises[i]===e)list[k]()});
+  if(order)panel.querySelector('select').onchange=ev=>{closeModal();order.value=ev.target.value;order.dispatchEvent(new Event('change',{bubbles:true}))};
+  $('modalBack').classList.add('show')
+ }
+}
+function pastExercise46(e){
+ const rows=[],key=originalKey(e);
+ for(const s of past44()){
+  const items=s.exercises.filter(x=>originalKey(bodyConvention(x))===key&&measureUnit(x)===measureUnit(e));
+  if(items.length)rows.push({s,items})
+ }
+ $('modalTitle').textContent=titleFor(e);
+ const panel=$('modalContent');
+ panel.innerHTML='<p class="hint">'+escapeHtml([machineLabel(e.machineId),e.setup,e.loadBasis].filter(Boolean).join(' · '))+'</p>';
+ if(!rows.length)panel.insertAdjacentHTML('beforeend','<p>Sin sesiones previas con este equipo y ajuste.</p>');
+ else{
+  const bits=rows.slice(0,6).reverse().map(({items})=>items.flatMap(x=>x.sets).filter(x=>x.type!=='warmup').reduce((n,x)=>n+(+x.reps||0),0));
+  const max=Math.max(...bits,1);
+  if(bits.length>1)panel.insertAdjacentHTML('beforeend','<p class="hint">Total por sesión · '+escapeHtml(measureUnit(e)==='rep'?'repeticiones':measureUnit(e))+'</p><div class="bars46">'+bits.map(v=>'<span>'+v+'<i style="height:'+35*v/max+'px"></i></span>').join('')+'</div>');
+  const row=({s,items})=>'<div class="pastRow46"><b>'+dateFmt(s.date)+'</b>'+items.map(x=>escapeHtml(series46(x,s))).join('<br>')+'</div>';
+  panel.insertAdjacentHTML('beforeend','<h3>Últimas sesiones</h3>'+rows.slice(0,3).map(row).join(''));
+  if(rows.length>3){
+   const btn=document.createElement('button');btn.className='btn ghost';btn.textContent='Ver anteriores';
+   let shown=3;btn.onclick=()=>{btn.insertAdjacentHTML('beforebegin',rows.slice(shown,shown+10).map(row).join(''));shown+=10;if(shown>=rows.length)btn.remove()};panel.append(btn)
+  }
+ }
+ $('modalBack').classList.add('show');panel.closest('.modal').scrollTop=0;panel.scrollTop=0
+}
+function hours46(v){const n=Math.round(v*60);return Math.floor(n/60)+' h'+(n%60?' '+n%60+' min':'')}
+function sleepDiff46(v,p){const m=Math.round((v-p)*60);return (m>0?'+':'')+m+' min respecto al periodo anterior'}
+function rail46(counts,total){
+ const colors=['#c8fa72','#70e4d1','#b7abfb','#f6c475','#c0cfc7'];
+ const parts=counts.map(([k,n],i)=>({k,n,c:colors[i]})).filter(x=>x.n);
+ return '<div class="rail46">'+parts.map(x=>'<i style="flex:'+x.n+';background:'+x.c+'"></i>').join('')+'</div><div class="legend46">'+parts.map(x=>'<span style="--key:'+x.c+'">'+splitName(x.k)+' <b>'+x.n+'</b></span>').join('')+'</div>'
+}
+const search46=$('machineSearch').closest('.searchrow');
+search46.before(Object.assign(document.createElement('div'),{id:'tabs46',innerHTML:'<button data-list="mine">Mis máquinas</button><button data-list="stars">Favoritas</button><button data-list="all">Catálogo</button>'}));
+search46.insertAdjacentHTML('afterend','<details class="dis46" id="filters46"><summary>Filtros</summary></details>');
+$('filters46').append($('brandFilter').parentElement,$('groupFilter').parentElement,$('loadingFilters'));
+$('machineGrid').insertAdjacentHTML('afterend','<button id="next46" class="btn ghost" hidden>Ver más</button>');
+$('next46').onclick=()=>{machineLimit46+=24;renderMachines()};
+$('tabs46').onclick=e=>{if(e.target.dataset.list){view46=e.target.dataset.list;machineLimit46=24;renderMachines()}};
+function resetMachines46(){
+ view46='mine';machineLimit46=24;currentLoading='all';
+ $('machineSearch').value='';$('brandFilter').value=$('groupFilter').value='all';$('filters46').open=false;
+ $('loadingFilters').querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.loading==='all'))
+}
+function renderMachines(){
+ const q=normExercise($('machineSearch').value),brand=$('brandFilter').value,group=$('groupFilter').value;
+ const fav=new Set(Array.isArray(data.stars46)?data.stars46:[]),count=new Map();
+ for(const s of data.sessions)for(const e of s.exercises)count.set(e.machineId,(count.get(e.machineId)||0)+1);
+ const items=equipmentList().filter(m=>(view46==='all'||(view46==='stars'?fav.has(m.id):count.has(m.id)||m.kind==='custom'))&&(brand==='all'||m.brand===brand)&&(group==='all'||m.group===group)&&(currentLoading==='all'||m.loading===currentLoading)&&normExercise([m.name,m.brand,m.line,m.code,m.group].join(' ')).includes(q));
+ if(view46!=='all')items.sort((a,b)=>(count.get(b.id)||0)-(count.get(a.id)||0));
+ for(const b of $('tabs46').children)b.setAttribute('aria-pressed',String(b.dataset.list===view46));
+ $('filters46').firstElementChild.textContent='Filtros'+(brand!=='all'||group!=='all'||currentLoading!=='all'?' activos':'')+' · '+items.length;
+ $('next46').hidden=items.length<=machineLimit46;
+ const esc=escapeHtml;
+ $('machineGrid').innerHTML=items.slice(0,machineLimit46).map(m=>{
+  const id=esc(m.id),star=fav.has(m.id);
+  return '<article class="machine46"><button class="infoMachine46" data-machine-info="'+id+'"><b>'+esc(m.name)+' ›</b><small>'+esc([m.brand,m.code==='—'?'':m.code,m.group].filter(Boolean).join(' · '))+'</small></button><button class="star46" data-fav="'+id+'" aria-pressed="'+star+'" aria-label="Favorita · '+esc(m.name)+'">'+(star?'★':'☆')+'</button><button class="btn" data-use-machine="'+id+'">Usar</button>'+(m.kind==='custom'?'<button class="btn danger" data-machine-delete="'+id+'">Eliminar</button>':'')+'</article>'
+ }).join('')||'<div class="empty">'+(view46==='all'?'Prueba a quitar los filtros.':view46==='stars'?'Marca una estrella para guardar una máquina.':'Aquí verás las máquinas que uses o añadas.')+(view46==='all'?'':'<button class="btn ghost" id="browse46">Ver catálogo</button>')+'</div>';
+ if($('browse46'))$('browse46').onclick=()=>$('tabs46').lastElementChild.click()
+}
+$('machineGrid').addEventListener('click',ev=>{
+ const btn=ev.target.closest('[data-fav]');if(!btn)return;
+ const old=data.stars46,stars=new Set(Array.isArray(old)?old:[]),id=btn.dataset.fav;
+ if(stars.has(id))stars.delete(id);else stars.add(id);data.stars46=[...stars];
+ if(!saveData()){data.stars46=old;restoreAccount46();return}
+ renderMachines()
+});
+function restoreAccount46(){
+ const account=profileStore.accounts.find(a=>a.id===activeProfileId);
+ if(account)account.data=structuredClone(data)
+}
+
+$('sessionDate').value=today();$('measureDate').value=today();$('sessionWeight').value=data.profile.weight??'';$('profileAge').value=data.profile.age;$('profileHeight').value=data.profile.height;updateAccountHeader();syncSplitCards();syncSessionContext();showAccountGate('choose');if(storageReadFailed)alert('No se han podido leer los perfiles existentes. No se sobrescribirán. Recupera una copia JSON desde Medidas corporales.');
 </script>
 </body>
 </html>
